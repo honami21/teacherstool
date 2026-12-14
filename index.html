@@ -1615,9 +1615,9 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       <canvas id="sCanvas" aria-label="서명 칸. 마우스나 손가락으로 서명합니다."></canvas>
     </div>
     <div class="bar">
-      <div class="count" id="sCount" aria-live="polite">아직 서명하지 않았습니다</div>
+      <div class="count" id="sigCount" aria-live="polite">아직 서명하지 않았습니다</div>
       <button type="button" class="btn ghost" id="sUndo" disabled>되돌리기</button>
-      <button type="button" class="btn ghost" id="sClear" disabled>모두 지우기</button>
+      <button type="button" class="btn ghost" id="sigClear" disabled>모두 지우기</button>
       <button type="button" class="btn primary" id="sSave" disabled>PNG로 저장</button>
     </div>
     <div id="sPreviewWrap" hidden>
@@ -8622,16 +8622,16 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     var has = S.strokes.length > 0;
     $("sHint").hidden = has || !!S.cur;
     $("sUndo").disabled = !has;
-    $("sClear").disabled = !has;
+    $("sigClear").disabled = !has;
     $("sSave").disabled = !has;
     $("sSave").textContent = manual ? "저장할 이미지 보기" : "PNG로 저장";
     $("sPreviewWrap").hidden = !has;
     if (has) {
       var c = sRender();
       $("sOut").src = c.toDataURL("image/png");
-      $("sCount").textContent = "획 " + S.strokes.length + "개 · " + c.width + " × " + c.height + " px";
+      $("sigCount").textContent = "획 " + S.strokes.length + "개 · " + c.width + " × " + c.height + " px";
     } else {
-      $("sCount").textContent = "아직 서명하지 않았습니다";
+      $("sigCount").textContent = "아직 서명하지 않았습니다";
     }
   }
   manualHooks.push(sRefresh);
@@ -8691,7 +8691,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   });
   $("sCrop").addEventListener("change", sRefresh);
   $("sUndo").addEventListener("click", function () { S.strokes.pop(); sRedraw(); sRefresh(); });
-  $("sClear").addEventListener("click", function () { S.strokes = []; sRedraw(); sRefresh(); });
+  $("sigClear").addEventListener("click", function () { S.strokes = []; sRedraw(); sRefresh(); });
   function sName() {
     var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
     return "서명_" + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "_" + z(d.getHours()) + z(d.getMinutes()) + ".png";
