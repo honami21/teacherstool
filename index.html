@@ -1203,6 +1203,66 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 @media (max-width: 470px) {
   .acct { display: none; }
 }
+
+/* ---------- Class photo sorter ---------- */
+.fs-consent strong { color: var(--accent-dark); }
+.fs-stage { background: #fff7e6; color: #6b4a00; }
+.fs-status { margin: 0; color: var(--muted); font-size: 14px; }
+.fs-status.err { color: var(--err); }
+.fs-status .btn { margin-left: 8px; }
+.fs-card { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+.fs-card > h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+.fs-help { margin: 0; color: var(--muted); font-size: 14px; }
+.fs-in { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 15px; }
+.fs-in:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.fs-num { width: 4.6em; text-align: center; font-variant-numeric: tabular-nums; }
+.fs-add { display: flex; flex-wrap: wrap; gap: 8px; }
+.fs-add .fs-in { flex: 1 1 220px; min-width: 0; }
+.fs-students { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fs-st { display: grid; grid-template-columns: minmax(5em, 9em) minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.fs-st-name { font-weight: 700; overflow-wrap: anywhere; }
+.fs-st-name small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 500; }
+.fs-st-name small.warn { color: #a25b00; }
+.fs-refs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.fs-ref { position: relative; width: 52px; height: 52px; }
+.fs-ref img { display: block; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); object-fit: cover; background: var(--sunken); }
+.fs-ref.warn img { border: 2px solid #e08a00; }
+.fs-ref button { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 13px; line-height: 1; cursor: pointer; }
+.fs-ref button:hover { color: var(--err); border-color: var(--err); }
+.fs-st-acts { display: flex; gap: 4px; align-items: center; }
+.fs-empty { margin: 0; padding: 14px 0 2px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.fs-roster-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--subtle); font-size: 13px; }
+.fs-sum { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.fs-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--sunken); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.fs-chip b { font-variant-numeric: tabular-nums; color: var(--accent-dark); }
+.fs-chip.group { background: #edf3ff; color: #1b55b5; }
+.fs-chip.review { background: #fff5e9; color: #a25b00; }
+.fs-chip.name { background: #ebf9f3; color: #0b6b45; }
+.fs-check { margin: 10px 0 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.fs-check b { color: var(--fg); }
+.fs-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; }
+.fs-item { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.fs-pv { position: relative; align-self: start; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--sunken); line-height: 0; }
+.fs-pv img { display: block; width: 100%; height: auto; }
+.fs-pv svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)); }
+.fs-pv .ph { display: grid; place-items: center; min-height: 120px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.fs-body { min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.fs-file { font-weight: 600; overflow-wrap: anywhere; line-height: 1.35; }
+.fs-to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fs-to > span:first-child { color: var(--muted); font-size: 13px; }
+.fs-why { margin: 0; color: var(--muted); font-size: 13.5px; }
+.fs-faces { margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+.fs-faces b { color: var(--fg); font-weight: 600; }
+.fs-vote { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.fs-vote .btn.is-on[data-fs-vote="ok"] { border-color: var(--ok); background: #ebf9f3; color: var(--ok); font-weight: 700; }
+.fs-vote .btn.is-on[data-fs-vote="bad"] { border-color: var(--err); background: #fdeeed; color: var(--err); font-weight: 700; }
+.fs-item.err .fs-why { color: var(--err); }
+@media (max-width: 640px) {
+  .fs-card { padding: 18px 16px; }
+  .fs-st { grid-template-columns: minmax(0, 1fr) auto; }
+  .fs-refs { grid-column: 1 / -1; grid-row: 2; }
+  .fs-item { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -2448,6 +2508,81 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       <li>물체 안까지 지워졌다면 "살리기 브러시"로 문질러 되살리고, 덜 지워진 곳은 "지우기 브러시"로 문지르세요. 두 손가락으로 벌리거나 마우스 휠을 굴리면 확대됩니다.</li>
       <li>AI 기능은 처음 누를 때 AI 실행 파일과 모델 파일(빠르게 약 16MB, 꼼꼼하게 약 55MB)을 공개 저장소(jsDelivr CDN)에서 한 번 내려받습니다. 내려받는 것은 AI 파일뿐이고, 사진은 서버로 보내지 않고 이 기기에서만 처리합니다.</li>
       <li>저장되는 파일은 배경이 투명한 <span class="ext">.png</span>입니다. 원본 파일은 바뀌지 않습니다.</li>
+    </ul>
+  </section>
+  <!-- ===== Class photo sorter (face recognition; step 2: on-screen preview only, nothing is saved or uploaded) ===== -->
+  <section class="panel" id="panel-facesort" hidden>
+    <div>
+      <p class="eyebrow">사진</p>
+      <h2>학급 사진 분류</h2>
+      <p class="sub">학생 얼굴을 등록해 두면, 올린 사진에 누가 찍혔는지 찾아 학생별로 나눕니다.</p>
+    </div>
+    <div class="note fs-consent"><strong>학생·보호자 동의를 받은 학급에서만 사용하세요.</strong> 사진과 얼굴 정보는 이 기기 안에서만 처리하고 서버로 보내지 않습니다.</div>
+    <div class="note fs-stage">지금은 시험 단계입니다. 어느 폴더로 갈지 화면에 미리 보여 주기만 하고, 사진을 옮기거나 저장하지 않습니다. 구글 드라이브 자동 저장은 준비 중입니다.</div>
+    <p class="fs-status" id="fsStatus" role="status" hidden></p>
+
+    <div class="fs-card">
+      <h3>1. 학생 등록</h3>
+      <p class="fs-help">학생마다 얼굴이 정면으로 또렷하게 보이는 사진을 3~5장 넣어 주세요. 한 사진에 여러 명이 있으면 가장 크게 찍힌 얼굴을 씁니다.</p>
+      <form class="fs-add" id="fsAddForm">
+        <input type="text" class="fs-in" id="fsName" maxlength="200" placeholder="학생 이름 (여러 명은 쉼표로 구분)" aria-label="학생 이름" autocomplete="off">
+        <button type="submit" class="btn primary">학생 추가</button>
+      </form>
+      <ul class="fs-students" id="fsStudents"></ul>
+      <p class="fs-empty" id="fsNoStudents">아직 등록한 학생이 없습니다.</p>
+      <div class="fs-roster-foot">
+        <span id="fsOwner"></span>
+        <button type="button" class="btn ghost small" id="fsReset" hidden>등록 정보 모두 지우기</button>
+      </div>
+      <input type="file" id="fsRefInput" multiple accept="image/*" hidden>
+    </div>
+
+    <div class="fs-card">
+      <h3>2. 분류 기준</h3>
+      <div class="settings">
+        <div class="field">
+          <label class="label" for="fsGroupMin">단체 사진</label>
+          <span>얼굴이</span>
+          <input type="number" class="fs-in fs-num" id="fsGroupMin" min="2" max="60" step="1" value="9" inputmode="numeric">
+          <span>개 이상 보이면 단체 사진으로</span>
+        </div>
+        <div class="field">
+          <span class="label" id="fsLevelLabel">일치 기준</span>
+          <div class="seg" role="radiogroup" aria-labelledby="fsLevelLabel">
+            <label><input type="radio" name="fslevel" value="max"><span>매우 엄격</span></label>
+            <label><input type="radio" name="fslevel" value="strict" checked><span>엄격</span></label>
+            <label><input type="radio" name="fslevel" value="normal"><span>보통</span></label>
+          </div>
+        </div>
+      </div>
+      <p class="fs-help">기준이 엄격할수록 잘못 넣는 일은 줄고, 대신 "확인 필요"로 가는 사진이 늘어납니다.</p>
+    </div>
+
+    <div class="fs-card">
+      <h3>3. 사진 분류해 보기</h3>
+      <div class="drop" id="fsDrop" role="group" aria-label="분류할 사진 올리기">
+        <strong>분류할 사진을 여기에 끌어다 놓으세요</strong>
+        <span>여러 장을 한꺼번에 놓아도 됩니다. 사진은 이 기기 밖으로 나가지 않습니다</span>
+        <button type="button" class="pick" id="fsPick">파일 선택</button>
+        <input type="file" id="fsInput" multiple accept="image/*" hidden>
+      </div>
+      <div id="fsResults" hidden>
+        <div class="bar">
+          <div class="count" id="fsCount" aria-live="polite"></div>
+          <button type="button" class="btn ghost" id="fsClear">목록 비우기</button>
+        </div>
+        <div class="fs-sum" id="fsSum"></div>
+        <p class="fs-check" id="fsCheck"></p>
+        <ul class="fs-list" id="fsList"></ul>
+      </div>
+    </div>
+
+    <ul class="foot">
+      <li>사진마다 결과가 맞는지 "맞음" 또는 "틀림"을 눌러 두면, 위쪽에 정확도가 계산됩니다. 일치 기준을 바꾸면 이미 올린 사진도 바로 다시 분류합니다.</li>
+      <li>한 명만 찍힌 사진은 그 학생에게, 여러 명이 찍힌 사진은 알아본 학생 각자에게 갑니다. 긴가민가한 얼굴이 있거나 아무도 알아보지 못한 사진은 "확인 필요"에도 넣습니다. 등록하지 않은 얼굴은 무시합니다.</li>
+      <li>옆모습, 마스크, 흔들린 사진, 멀리서 작게 찍힌 얼굴은 알아보지 못할 수 있습니다. 학생 얼굴은 자라면서 달라지므로 기준 사진은 학기마다 새로 넣는 것이 좋습니다.</li>
+      <li>얼굴 인식 파일(약 14MB)은 이 화면에 처음 들어올 때 공개 저장소(jsDelivr CDN)에서 한 번 내려받습니다. 내려받는 것은 인식 프로그램뿐이고, 사진과 얼굴 정보는 보내지 않습니다.</li>
+      <li>등록한 이름과 얼굴 정보는 이 기기의 이 브라우저에만 보관합니다. 로그인하면 계정별로 따로 보관합니다. 아이폰으로 찍은 <span class="ext">.heic</span> 사진이 열리지 않으면 먼저 JPG로 바꿔서 넣어 주세요.</li>
     </ul>
   </section>
   <!-- Ladder game -->
@@ -10353,6 +10488,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     { id: "bgremove", name: "배경 제거",     desc: "색이나 AI로 배경을 투명하게", category: "photo", tint: "teal", icon: "bgremove", short: "배경 제거", ready: true },
     { id: "shrink",  name: "이미지 용량 줄이기", desc: "화질은 그대로, 용량만 작게", category: "photo",  tint: "green",  icon: "shrink",  short: "용량 줄이기", ready: true },
     { id: "crop",    name: "사진 자르기·크기 조절", desc: "모양 자르기, 표준 크기 맞춤", category: "photo", tint: "purple", icon: "crop", short: "자르기·크기", ready: true },
+    { id: "facesort", name: "학급 사진 분류", desc: "얼굴을 알아보고 학생별로 나누기", category: "photo", tint: "sky", icon: "faces", short: "사진 분류", ready: true },
     { id: "pdf",     name: "PDF 용량 줄이기", desc: "파일 크기 가볍게",          category: "document", tint: "green",  icon: "file",    short: "PDF", ready: true,  featured: true },
     { id: "pdfmerge", name: "PDF 합치기",     desc: "여러 PDF를 하나로",         category: "document", tint: "lilac",  icon: "files",   short: "PDF 합치기", ready: true },
     { id: "pdfsplit", name: "PDF 페이지 추출", desc: "원하는 쪽만 골라내기", category: "document", tint: "orange", icon: "pdfout",  short: "페이지 추출", ready: true },
@@ -10378,6 +10514,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   ];
 
   var ICONS = {
+    faces: '<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/>',
     crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
     image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5.5-5.5L5 21"/>',
     shrink: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="m9 9 3 3 3-3M9 15l3-3 3 3"/>',
@@ -10722,7 +10859,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     else if (current === "extract") openExtract(files);
     else if (current === "capture") openCapture(files);
     else if (current === "vcut") openVcut(files);
-    else if (current === "home" || current === "guide" || current === "break" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer") return;
+    else if (current === "home" || current === "guide" || current === "break" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer") return;
     else addMosaic(files);
   });
 })();
@@ -10935,6 +11072,572 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     onChange: function (fn) { listeners.push(fn); }
   };
   draw();
+})();
+</script>
+<script>
+/* 학급 사진 분류(얼굴 인식). 다른 도구와 섞이지 않게 이 블록에 따로 둡니다. 여기서 오류가 나도 다른 메뉴는 그대로 동작합니다.
+   - 얼굴 인식 프로그램(face-api, MIT)과 모델은 이 화면에 들어올 때만 jsDelivr에서 받습니다.
+   - 사진과 얼굴 정보는 이 기기 안에서만 처리합니다. 등록 정보는 이 브라우저의 IndexedDB에 계정별로 보관합니다.
+   - 지금 단계는 미리보기만 합니다: 어느 폴더로 갈지 화면에 보여 줄 뿐, 파일을 저장하거나 올리지 않습니다. */
+(function () {
+  "use strict";
+  var FA_SRC = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js";
+  var FA_SRI = "sha384-M5nePoB6/w/a9JhtegEibSLGiJy/+QMZZMfvcxjWVCQW/HPwrQ7i21V/Px/8AyVA";
+  var FA_MODELS = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model";
+  var PANEL = "facesort";
+  var MAX_SIDE = 2000;        // photos are shrunk to this long side before looking for faces
+  var MIN_FACE = 40;          // faces narrower than this (px, after shrinking) are counted but not recognised
+  var MAX_REFS = 8;
+  var UNSURE = 0.6;           // distance above this: a different person (ignored)
+  var MARGIN = 0.05;          // the best student must beat the second best by this much
+  var LEVELS = { max: 0.4, strict: 0.45, normal: 0.5 };   // distance at or below this: the same person
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("panel-" + PANEL)) return;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var toastT = 0;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.hidden = true; }, 3600);
+  }
+  // 거리(0 = 똑같음, 0.6 = 남남의 경계)를 보기 쉬운 일치도(%)로 바꿉니다: 0 → 100%, 0.6 → 50%
+  function pct(d) { return Math.max(0, Math.min(100, Math.round(100 - d / UNSURE * 50))); }
+
+  /* ================= storage (this browser only, one roster per account) ================= */
+  var dbP = null;
+  function db() {
+    if (dbP) return dbP;
+    dbP = new Promise(function (ok, fail) {
+      if (!window.indexedDB) { fail(new Error("no idb")); return; }
+      var r = indexedDB.open("teacherstool", 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("kv"); };
+      r.onsuccess = function () { ok(r.result); };
+      r.onerror = function () { fail(r.error); };
+    });
+    return dbP;
+  }
+  function dbGet(key) {
+    return db().then(function (d) {
+      return new Promise(function (ok, fail) {
+        var q = d.transaction("kv").objectStore("kv").get(key);
+        q.onsuccess = function () { ok(q.result); };
+        q.onerror = function () { fail(q.error); };
+      });
+    });
+  }
+  function dbSet(key, val) {
+    return db().then(function (d) {
+      return new Promise(function (ok, fail) {
+        var tx = d.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(val, key);
+        tx.oncomplete = function () { ok(); };
+        tx.onerror = tx.onabort = function () { fail(tx.error); };
+      });
+    });
+  }
+
+  /* ================= state ================= */
+  var S = {
+    owner: null,          // "guest" or the logged-in e-mail; null until the roster is loaded
+    students: [],         // { id, name, refs: [{ d: Float32Array(128), thumb: dataURL }] }
+    groupMin: 9,
+    level: "strict",
+    photos: [],           // { id, name, state: "wait"|"work"|"done"|"err", msg, pv, pw, ph, faces: [{ x, y, w, h, d }], vote }
+    saveFailed: false
+  };
+  var seq = 1;
+  function ownerNow() { var u = window.TTAuth && TTAuth.user(); return u && u.email ? u.email.toLowerCase() : "guest"; }
+  function key() { return "facesort:" + S.owner; }
+
+  function loadRoster() {
+    var owner = ownerNow();
+    return dbGet("facesort:" + owner).catch(function () { S.saveFailed = true; return null; }).then(function (v) {
+      S.owner = owner;
+      S.students = [];
+      if (v && typeof v === "object") {
+        if (v.groupMin >= 2 && v.groupMin <= 60) S.groupMin = Math.round(v.groupMin);
+        if (LEVELS[v.level]) S.level = v.level;
+        (Array.isArray(v.students) ? v.students : []).forEach(function (st) {
+          if (!st || typeof st.name !== "string") return;
+          var refs = (Array.isArray(st.refs) ? st.refs : []).filter(function (r) { return r && r.d && r.d.length === 128; })
+            .map(function (r) { return { d: new Float32Array(r.d), thumb: String(r.thumb || "") }; });
+          S.students.push({ id: seq++, name: st.name, refs: refs });
+        });
+      }
+      $("fsGroupMin").value = S.groupMin;
+      document.querySelectorAll('input[name="fslevel"]').forEach(function (r) { r.checked = r.value === S.level; });
+      drawStudents();
+      reclassify();
+    });
+  }
+  var saveT = 0;
+  function save() {
+    clearTimeout(saveT);
+    saveT = setTimeout(function () {
+      if (!S.owner) return;
+      dbSet(key(), {
+        v: 1, groupMin: S.groupMin, level: S.level,
+        students: S.students.map(function (st) { return { name: st.name, refs: st.refs.map(function (r) { return { d: r.d, thumb: r.thumb }; }) }; })
+      }).then(function () { S.saveFailed = false; drawOwner(); }, function () { S.saveFailed = true; drawOwner(); });
+    }, 200);
+  }
+
+  /* ================= face recognition (loaded on demand) ================= */
+  var faP = null;
+  function setStatus(text, isErr, retry) {
+    var el = $("fsStatus");
+    el.hidden = !text;
+    el.className = "fs-status" + (isErr ? " err" : "");
+    el.innerHTML = esc(text || "") + (retry ? ' <button type="button" class="btn small" data-fs="retry">다시 시도</button>' : "");
+  }
+  function loadFaceApi() {
+    if (faP) return faP;
+    setStatus("얼굴 인식을 준비하고 있습니다. 처음에는 파일(약 14MB)을 내려받느라 시간이 걸립니다…");
+    faP = new Promise(function (ok, fail) {
+      if (window.faceapi) { ok(); return; }
+      var s = document.createElement("script");
+      s.src = FA_SRC; s.async = true; s.crossOrigin = "anonymous"; s.integrity = FA_SRI;
+      s.onload = function () { if (window.faceapi) ok(); else fail(new Error("load")); };
+      s.onerror = function () { s.remove(); fail(new Error("load")); };
+      document.head.appendChild(s);
+    }).then(function () {
+      return Promise.all([
+        faceapi.nets.ssdMobilenetv1.loadFromUri(FA_MODELS),
+        faceapi.nets.faceLandmark68Net.loadFromUri(FA_MODELS),
+        faceapi.nets.faceRecognitionNet.loadFromUri(FA_MODELS)
+      ]);
+    }).then(function () {
+      setStatus("");
+    }, function (err) {
+      faP = null;
+      setStatus("얼굴 인식 파일을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.", true, true);
+      throw err;
+    });
+    return faP;
+  }
+
+  // One job at a time: looking at a photo uses a lot of memory.
+  var chain = Promise.resolve();
+  function enqueue(job) {
+    var p = chain.then(job, job);
+    chain = p.catch(function () {});
+    return p;
+  }
+  function pause() { return new Promise(function (ok) { setTimeout(ok, 0); }); }
+
+  async function toCanvas(file) {
+    var src = null, url = null;
+    try {
+      src = await createImageBitmap(file, { imageOrientation: "from-image" });
+    } catch (e) {
+      // older browsers: a plain <img>
+      url = URL.createObjectURL(file);
+      src = new Image();
+      src.src = url;
+      try { await src.decode(); } catch (e2) { URL.revokeObjectURL(url); throw new Error("open"); }
+    }
+    var w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+    if (!w || !h) throw new Error("open");
+    var k = Math.min(1, MAX_SIDE / Math.max(w, h));
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+    var x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);   // transparent PNGs
+    x.drawImage(src, 0, 0, c.width, c.height);
+    if (src.close) src.close();
+    if (url) URL.revokeObjectURL(url);
+    return c;
+  }
+
+  function iou(a, b) {
+    var x1 = Math.max(a.x, b.x), y1 = Math.max(a.y, b.y), x2 = Math.min(a.x + a.w, b.x + b.w), y2 = Math.min(a.y + a.h, b.y + b.h);
+    var inter = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+    if (!inter) return { iou: 0, inside: 0 };
+    return { iou: inter / (a.w * a.h + b.w * b.h - inter), inside: inter / Math.min(a.w * a.h, b.w * b.h) };
+  }
+
+  // Finds faces in the whole photo and again in four overlapping quarters, so small faces in a big photo are not missed.
+  async function findBoxes(canvas) {
+    var W = canvas.width, H = canvas.height;
+    var opts = new faceapi.SsdMobilenetv1Options({ minConfidence: 0.5, maxResults: 100 });
+    var all = [];
+    (await faceapi.detectAllFaces(canvas, opts)).forEach(function (d) {
+      all.push({ x: d.box.x, y: d.box.y, w: d.box.width, h: d.box.height, s: d.score });
+    });
+    if (Math.max(W, H) > 1000) {
+      var tw = Math.round(W * 0.6), th = Math.round(H * 0.6);
+      var tile = document.createElement("canvas");
+      tile.width = tw; tile.height = th;
+      var tx = tile.getContext("2d");
+      var spots = [[0, 0], [W - tw, 0], [0, H - th], [W - tw, H - th]];
+      for (var i = 0; i < spots.length; i++) {
+        var ox = spots[i][0], oy = spots[i][1];
+        tx.drawImage(canvas, ox, oy, tw, th, 0, 0, tw, th);
+        (await faceapi.detectAllFaces(tile, opts)).forEach(function (d) {
+          var b = d.box;
+          // a face cut by an inner edge of the quarter is seen whole in another quarter
+          if ((ox > 0 && b.x < 3) || (oy > 0 && b.y < 3) || (ox + tw < W && b.x + b.width > tw - 3) || (oy + th < H && b.y + b.height > th - 3)) return;
+          all.push({ x: b.x + ox, y: b.y + oy, w: b.width, h: b.height, s: d.score });
+        });
+        await pause();
+      }
+    }
+    all.sort(function (a, b) { return b.s - a.s; });
+    var keep = [];
+    all.forEach(function (b) {
+      if (b.w < 12 || b.h < 12) return;
+      for (var j = 0; j < keep.length; j++) {
+        // the same face found twice (whole photo and a quarter): the boxes overlap, or their centres are closer than half a face
+        var k = keep[j], o = iou(b, k);
+        var dx = b.x + b.w / 2 - k.x - k.w / 2, dy = b.y + b.h / 2 - k.y - k.h / 2;
+        if (o.iou > 0.3 || o.inside > 0.6 || Math.sqrt(dx * dx + dy * dy) < Math.max(b.w, k.w) * 0.5) return;
+      }
+      keep.push(b);
+    });
+    return keep;
+  }
+
+  // The same steps face-api takes after finding a face: landmarks, straighten, 128 numbers that describe the face.
+  async function describe(canvas, b) {
+    var rect = new faceapi.Rect(Math.max(0, b.x), Math.max(0, b.y), b.w, b.h);
+    var face = (await faceapi.extractFaces(canvas, [rect]))[0];
+    var lm = await faceapi.nets.faceLandmark68Net.detectLandmarks(face);
+    var aligned = lm.shiftBy(rect.x, rect.y).align(null, { useDlibAlignment: true });
+    var straight = (await faceapi.extractFaces(canvas, [aligned]))[0];
+    var d = await faceapi.nets.faceRecognitionNet.computeFaceDescriptor(straight);
+    return new Float32Array(d);
+  }
+
+  async function facesOf(canvas) {
+    var boxes = await findBoxes(canvas), out = [];
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i], d = null;
+      if (b.w >= MIN_FACE) { try { d = await describe(canvas, b); } catch (e) { d = null; } }
+      out.push({ x: b.x, y: b.y, w: b.w, h: b.h, d: d });
+      if (i % 4 === 3) await pause();
+    }
+    return out;
+  }
+
+  function dist(a, b) {
+    var s = 0;
+    for (var i = 0; i < 128; i++) { var t = a[i] - b[i]; s += t * t; }
+    return Math.sqrt(s);
+  }
+  function distTo(st, d) {
+    var best = 9;
+    for (var i = 0; i < st.refs.length; i++) best = Math.min(best, dist(st.refs[i].d, d));
+    return best;
+  }
+
+  /* ================= sorting rules ================= */
+  // Returns where one photo goes: { kind: "group" | "sort", names: [], review: bool, why, marks: [{ kind: "ok"|"unsure"|"other"|"small", name, d }] }
+  function classify(faces) {
+    var T = LEVELS[S.level], pool = S.students.filter(function (st) { return st.refs.length; });
+    var marks = faces.map(function (f) {
+      if (!f.d) return { kind: "small" };
+      var b1 = null, d1 = 9, d2 = 9;
+      pool.forEach(function (st) {
+        var d = distTo(st, f.d);
+        if (d < d1) { d2 = d1; d1 = d; b1 = st; } else if (d < d2) d2 = d;
+      });
+      if (!b1 || d1 > UNSURE) return { kind: "other" };
+      if (d1 <= T && d2 - d1 >= MARGIN) return { kind: "ok", id: b1.id, name: b1.name, d: d1 };
+      return { kind: "unsure", id: b1.id, name: b1.name, d: d1 };
+    });
+    // one student appears once in a photo: keep the closest face, the other becomes unsure
+    var bestOf = {};
+    marks.forEach(function (m, i) { if (m.kind === "ok" && (bestOf[m.id] == null || m.d < marks[bestOf[m.id]].d)) bestOf[m.id] = i; });
+    marks.forEach(function (m, i) { if (m.kind === "ok" && bestOf[m.id] !== i) m.kind = "unsure"; });
+
+    if (faces.length >= S.groupMin) {
+      return { kind: "group", names: [], review: false, marks: marks, why: "얼굴이 " + faces.length + "개 보여 단체 사진으로 분류했습니다." };
+    }
+    var names = [];
+    marks.forEach(function (m) { if (m.kind === "ok" && names.indexOf(m.name) < 0) names.push(m.name); });
+    var unsure = marks.some(function (m) { return m.kind === "unsure"; });
+    var why;
+    if (!faces.length) why = "얼굴을 찾지 못했습니다.";
+    else if (!pool.length) why = "먼저 학생을 등록하고 기준 사진을 넣어 주세요.";
+    else if (!names.length) why = unsure ? "닮은 학생은 있지만 확실하지 않습니다." : "등록한 학생과 일치하는 얼굴이 없습니다.";
+    else if (unsure) why = "확실하지 않은 얼굴이 있어 확인 필요에도 넣습니다.";
+    else why = names.length === 1 && faces.length === 1 ? "한 명이 찍힌 사진입니다." : "알아본 학생 " + names.length + "명에게 한 장씩 넣습니다.";
+    return { kind: "sort", names: names, review: unsure || !names.length, marks: marks, why: why };
+  }
+
+  /* ================= students ================= */
+  function drawOwner() {
+    var who = S.owner && S.owner !== "guest" ? S.owner + " 계정의 명단" : "로그인하지 않은 상태의 명단";
+    $("fsOwner").textContent = S.saveFailed ? "이 브라우저에는 저장할 수 없어, 창을 닫으면 등록 정보가 사라집니다." : who + " · 이 기기에만 보관";
+  }
+  function refWarn(st, ri) {
+    // a reference photo that looks unlike the student's other photos, or very like another student's
+    var r = st.refs[ri], other = 9, own = 9;
+    st.refs.forEach(function (o, j) { if (j !== ri) own = Math.min(own, dist(o.d, r.d)); });
+    S.students.forEach(function (o) { if (o !== st && o.refs.length) other = Math.min(other, distTo(o, r.d)); });
+    if (other <= LEVELS.strict) return "다른 학생의 사진과 매우 닮았습니다";
+    if (st.refs.length > 1 && own > UNSURE) return "이 학생의 다른 사진과 많이 달라 보입니다";
+    return "";
+  }
+  function drawStudents() {
+    var html = "";
+    S.students.forEach(function (st) {
+      var warns = 0;
+      var refs = st.refs.map(function (r, i) {
+        var w = refWarn(st, i);
+        if (w) warns++;
+        return '<span class="fs-ref' + (w ? " warn" : "") + '"' + (w ? ' title="' + esc(w) + '"' : "") + '><img src="' + esc(r.thumb) + '" alt="' + esc(st.name) + " 기준 사진 " + (i + 1) + '">' +
+          '<button type="button" data-fs="delref" data-id="' + st.id + '" data-i="' + i + '" aria-label="' + esc(st.name) + " 기준 사진 " + (i + 1) + ' 지우기">×</button></span>';
+      }).join("");
+      var note = !st.refs.length ? '<small class="warn">기준 사진을 넣어 주세요</small>' :
+        warns ? '<small class="warn">주황색 테두리 사진을 확인해 주세요</small>' :
+        "<small>기준 사진 " + st.refs.length + "장" + (st.refs.length < 3 ? " (3장 이상 권장)" : "") + "</small>";
+      html += '<li class="fs-st"><div class="fs-st-name">' + esc(st.name) + note + '</div><div class="fs-refs">' + refs + "</div>" +
+        '<div class="fs-st-acts">' + (st.refs.length < MAX_REFS ? '<button type="button" class="btn small" data-fs="addref" data-id="' + st.id + '">사진 추가</button>' : "") +
+        '<button type="button" class="btn ghost x" data-fs="delst" data-id="' + st.id + '" aria-label="' + esc(st.name) + ' 지우기">×</button></div></li>';
+    });
+    $("fsStudents").innerHTML = html;
+    $("fsNoStudents").hidden = S.students.length > 0;
+    $("fsReset").hidden = !S.students.length;
+    drawOwner();
+  }
+  function studentOf(id) { for (var i = 0; i < S.students.length; i++) if (S.students[i].id === +id) return S.students[i]; return null; }
+
+  function addStudents(text) {
+    var added = 0, dup = 0;
+    text.split(/[,\n;]+/).forEach(function (n) {
+      n = n.trim().replace(/\s+/g, " ").slice(0, 20);
+      if (!n) return;
+      if (S.students.some(function (st) { return st.name === n; })) { dup++; return; }
+      if (S.students.length >= 60) return;
+      S.students.push({ id: seq++, name: n, refs: [] });
+      added++;
+    });
+    if (dup) toast("이미 있는 이름 " + dup + "개는 넣지 않았습니다. 같은 이름이 있으면 \"김민수A\"처럼 구분해 주세요.");
+    if (added) { drawStudents(); save(); reclassify(); }
+    return added;
+  }
+
+  function thumbOf(canvas, b) {
+    // a square around the face, a little wider than the box
+    var side = Math.max(b.w, b.h) * 1.5, cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    var t = document.createElement("canvas");
+    t.width = t.height = 104;
+    var x = t.getContext("2d");
+    x.fillStyle = "#f5f6fa"; x.fillRect(0, 0, 104, 104);
+    x.drawImage(canvas, cx - side / 2, cy - side / 2, side, side, 0, 0, 104, 104);
+    return t.toDataURL("image/jpeg", 0.82);
+  }
+
+  var refTarget = null;
+  function addRefs(st, files) {
+    files = Array.prototype.filter.call(files, function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(f.name); });
+    if (!files.length) return;
+    var room = MAX_REFS - st.refs.length;
+    if (files.length > room) { toast("기준 사진은 학생마다 " + MAX_REFS + "장까지 넣을 수 있습니다."); files = files.slice(0, room); }
+    files.forEach(function (file) {
+      enqueue(async function () {
+        if (S.students.indexOf(st) < 0) return;
+        try {
+          await loadFaceApi();
+          setStatus(st.name + " 기준 사진에서 얼굴을 찾고 있습니다…");
+          var c = await toCanvas(file), boxes = await findBoxes(c);
+          boxes = boxes.filter(function (b) { return b.w >= MIN_FACE; }).sort(function (a, b) { return b.w * b.h - a.w * a.h; });
+          if (!boxes.length) { toast(file.name + ": 얼굴을 찾지 못했습니다. 얼굴이 더 크고 또렷한 사진을 넣어 주세요."); return; }
+          var d = await describe(c, boxes[0]);
+          if (S.students.indexOf(st) < 0 || st.refs.length >= MAX_REFS) return;
+          st.refs.push({ d: d, thumb: thumbOf(c, boxes[0]) });
+          drawStudents(); save(); reclassify();
+        } catch (e) {
+          if (e && e.message === "open") toast(file.name + ": 사진을 열 수 없습니다. HEIC 사진은 JPG로 바꿔서 넣어 주세요.");
+          else if (!e || e.message !== "load") toast(file.name + ": 얼굴을 읽는 중 문제가 생겼습니다.");
+        } finally { if (faP) setStatus(""); }
+      });
+    });
+  }
+
+  /* ================= photos to sort ================= */
+  function addPhotos(files) {
+    files = Array.prototype.filter.call(files, function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(f.name); });
+    if (!files.length) { toast("사진 파일을 넣어 주세요."); return; }
+    files.forEach(function (file) {
+      var p = { id: seq++, name: file.name || "붙여 넣은 사진", state: "wait", faces: [], vote: "" };
+      S.photos.push(p);
+      enqueue(async function () {
+        if (S.photos.indexOf(p) < 0) return;
+        p.state = "work"; drawItem(p); drawCount();
+        try {
+          await loadFaceApi();
+          var c = await toCanvas(file);
+          p.faces = await facesOf(c);
+          // a small copy for the preview; the boxes are drawn over it, so they can change with the settings
+          var k = Math.min(1, 600 / c.width), pv = document.createElement("canvas");
+          pv.width = Math.round(c.width * k); pv.height = Math.round(c.height * k);
+          pv.getContext("2d").drawImage(c, 0, 0, pv.width, pv.height);
+          p.pv = pv.toDataURL("image/jpeg", 0.8); p.pw = c.width; p.ph = c.height;
+          p.state = "done";
+        } catch (e) {
+          p.state = "err";
+          p.msg = e && e.message === "open" ? "사진을 열 수 없습니다. HEIC 사진은 JPG로 바꿔서 넣어 주세요." :
+            e && e.message === "load" ? "얼굴 인식 파일을 불러오지 못했습니다." : "사진을 읽는 중 문제가 생겼습니다.";
+        }
+        if (S.photos.indexOf(p) < 0) return;
+        drawItem(p); drawCount();
+        await pause();
+      });
+    });
+    $("fsResults").hidden = false;
+    drawList(); drawCount();
+  }
+
+  var COLORS = { ok: "#0db771", unsure: "#f08c00", other: "#e4e7ef", small: "#e4e7ef" };
+  function itemHtml(p) {
+    if (p.state === "wait" || p.state === "work") {
+      return '<div class="fs-pv"><div class="ph">' + (p.state === "work" ? "얼굴을 찾는 중…" : "기다리는 중") + '</div></div><div class="fs-body"><div class="fs-file">' + esc(p.name) + "</div></div>";
+    }
+    if (p.state === "err") {
+      return '<div class="fs-pv"><div class="ph">열 수 없음</div></div><div class="fs-body"><div class="fs-file">' + esc(p.name) + '</div><p class="fs-why">' + esc(p.msg) + "</p></div>";
+    }
+    var r = p.res = classify(p.faces);
+    var sw = Math.max(2, p.pw / 220), fs = Math.max(14, p.pw / 28);
+    var svg = '<svg viewBox="0 0 ' + p.pw + " " + p.ph + '" preserveAspectRatio="none" aria-hidden="true">';
+    p.faces.forEach(function (f, i) {
+      var m = r.marks[i], col = COLORS[m.kind];
+      svg += '<rect x="' + f.x.toFixed(1) + '" y="' + f.y.toFixed(1) + '" width="' + f.w.toFixed(1) + '" height="' + f.h.toFixed(1) + '" rx="' + (sw * 2).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + sw.toFixed(1) + '"' + (m.kind === "ok" ? "" : ' stroke-dasharray="' + (sw * 3).toFixed(1) + '"') + "/>";
+      if (m.kind === "ok" || m.kind === "unsure") {
+        var label = (m.kind === "unsure" ? "? " : "") + m.name;
+        var ty = f.y + f.h + fs * 1.15 > p.ph ? f.y - fs * 0.4 : f.y + f.h + fs * 1.05;
+        svg += '<text x="' + (f.x + f.w / 2).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" font-size="' + fs.toFixed(1) + '" font-weight="700" fill="#fff" stroke="' + col + '" stroke-width="' + (fs / 4).toFixed(1) + '" stroke-linejoin="round" paint-order="stroke">' + esc(label) + "</text>";
+      }
+    });
+    svg += "</svg>";
+    var to = '<span>보낼 곳</span>';
+    if (r.kind === "group") to += '<span class="fs-chip group">단체 사진</span>';
+    r.names.forEach(function (n) { to += '<span class="fs-chip name">' + esc(n) + "</span>"; });
+    if (r.review) to += '<span class="fs-chip review">확인 필요</span>';
+    var lines = "";
+    r.marks.forEach(function (m) {
+      if (m.kind === "ok") lines += "<li><b>" + esc(m.name) + "</b> 일치도 " + pct(m.d) + "%</li>";
+      else if (m.kind === "unsure") lines += "<li>확실하지 않음: " + esc(m.name) + "와 닮음 (일치도 " + pct(m.d) + "%)</li>";
+    });
+    var rest = r.marks.filter(function (m) { return m.kind === "other" || m.kind === "small"; }).length;
+    if (rest && r.kind !== "group") lines += "<li>등록하지 않았거나 너무 작은 얼굴 " + rest + "개는 무시</li>";
+    // tall photos get a narrower preview so one photo does not fill the screen
+    return '<div class="fs-pv" style="max-width:' + Math.round(Math.min(1, p.pw / p.ph) * 300) + 'px"><img src="' + p.pv + '" alt="' + esc(p.name) + ' 미리보기">' + svg + "</div>" +
+      '<div class="fs-body"><div class="fs-file">' + esc(p.name) + '</div><div class="fs-to">' + to + '</div><p class="fs-why">' + esc(r.why) + "</p>" +
+      (lines ? '<ul class="fs-faces">' + lines + "</ul>" : "") +
+      '<div class="fs-vote"><button type="button" class="btn small' + (p.vote === "ok" ? " is-on" : "") + '" data-fs-vote="ok" data-id="' + p.id + '" aria-pressed="' + (p.vote === "ok") + '">맞음</button>' +
+      '<button type="button" class="btn small' + (p.vote === "bad" ? " is-on" : "") + '" data-fs-vote="bad" data-id="' + p.id + '" aria-pressed="' + (p.vote === "bad") + '">틀림</button></div></div>';
+  }
+  function drawItem(p) {
+    var li = document.querySelector('.fs-item[data-id="' + p.id + '"]');
+    if (!li) return;
+    li.className = "fs-item" + (p.state === "err" ? " err" : "");
+    li.innerHTML = itemHtml(p);
+  }
+  function drawList() {
+    $("fsList").innerHTML = S.photos.map(function (p) {
+      return '<li class="fs-item' + (p.state === "err" ? " err" : "") + '" data-id="' + p.id + '">' + itemHtml(p) + "</li>";
+    }).join("");
+  }
+  function drawCount() {
+    var done = 0, err = 0, group = 0, review = 0, per = {}, ok = 0, bad = 0;
+    S.photos.forEach(function (p) {
+      if (p.state === "err") err++;
+      if (p.state !== "done" || !p.res) return;
+      done++;
+      if (p.res.kind === "group") group++;
+      if (p.res.review) review++;
+      p.res.names.forEach(function (n) { per[n] = (per[n] || 0) + 1; });
+      if (p.vote === "ok") ok++; else if (p.vote === "bad") bad++;
+    });
+    var total = S.photos.length, left = total - done - err;
+    $("fsCount").textContent = left ? total + "장 중 " + (done + err) + "장 처리함" : total + "장 분류함" + (err ? " · " + err + "장은 열지 못함" : "");
+    var sum = "";
+    if (group) sum += '<span class="fs-chip group">단체 사진 <b>' + group + "</b></span>";
+    if (review) sum += '<span class="fs-chip review">확인 필요 <b>' + review + "</b></span>";
+    S.students.forEach(function (st) { if (per[st.name]) sum += '<span class="fs-chip name">' + esc(st.name) + " <b>" + per[st.name] + "</b></span>"; });
+    $("fsSum").innerHTML = sum;
+    var voted = ok + bad;
+    $("fsCheck").innerHTML = voted ? "확인한 사진 <b>" + voted + "장</b> 중 맞음 <b>" + ok + "</b> · 틀림 <b>" + bad + "</b> (정확도 <b>" + Math.round(ok / voted * 100) + "%</b>)" :
+      done ? "사진마다 결과가 맞는지 \"맞음\" 또는 \"틀림\"을 눌러 정확도를 확인해 보세요." : "";
+    $("fsResults").hidden = !total;
+  }
+  // Roster or settings changed: sort the photos again from the faces already found (no need to look at the photos again).
+  function reclassify() {
+    if (!S.photos.length) return;
+    S.photos.forEach(function (p) { if (p.state === "done") drawItem(p); });
+    drawCount();
+  }
+
+  /* ================= events ================= */
+  var panel = $("panel-" + PANEL);
+  $("fsAddForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!$("fsName").value.trim()) { $("fsName").focus(); return; }
+    if (addStudents($("fsName").value)) $("fsName").value = "";
+  });
+  panel.addEventListener("click", function (e) {
+    var v = e.target.closest("[data-fs-vote]");
+    if (v) {
+      var p = S.photos.filter(function (o) { return o.id === +v.dataset.id; })[0];
+      if (p) { p.vote = p.vote === v.dataset.fsVote ? "" : v.dataset.fsVote; drawItem(p); drawCount(); }
+      return;
+    }
+    var el = e.target.closest("[data-fs]");
+    if (!el) return;
+    var act = el.dataset.fs, st = studentOf(el.dataset.id);
+    if (act === "retry") { loadFaceApi().catch(function () {}); return; }
+    if (!st) return;
+    if (act === "addref") { refTarget = st; $("fsRefInput").value = ""; $("fsRefInput").click(); }
+    else if (act === "delref") { st.refs.splice(+el.dataset.i, 1); drawStudents(); save(); reclassify(); }
+    else if (act === "delst") {
+      if (st.refs.length && !window.confirm(st.name + " 학생과 기준 사진 " + st.refs.length + "장을 지울까요?")) return;
+      S.students.splice(S.students.indexOf(st), 1); drawStudents(); save(); reclassify();
+    }
+  });
+  $("fsRefInput").addEventListener("change", function () { if (refTarget && this.files.length) addRefs(refTarget, this.files); });
+  $("fsReset").addEventListener("click", function () {
+    if (!window.confirm("등록한 학생 " + S.students.length + "명과 기준 사진을 모두 지울까요? 되돌릴 수 없습니다.")) return;
+    S.students = []; drawStudents(); save(); reclassify();
+  });
+  $("fsGroupMin").addEventListener("change", function () {
+    var n = Math.round(+this.value);
+    if (!(n >= 2)) n = 2;
+    if (n > 60) n = 60;
+    this.value = n; S.groupMin = n; save(); reclassify();
+  });
+  document.querySelectorAll('input[name="fslevel"]').forEach(function (r) {
+    r.addEventListener("change", function () { if (r.checked && LEVELS[r.value]) { S.level = r.value; save(); reclassify(); } });
+  });
+  var drop = $("fsDrop");
+  $("fsPick").addEventListener("click", function (e) { e.stopPropagation(); $("fsInput").value = ""; $("fsInput").click(); });
+  drop.addEventListener("click", function (e) { if (e.target === drop || e.target.parentNode === drop && e.target.tagName !== "BUTTON") { $("fsInput").value = ""; $("fsInput").click(); } });
+  $("fsInput").addEventListener("change", function () { if (this.files.length) addPhotos(this.files); });
+  ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files.length) addPhotos(e.dataTransfer.files); });
+  $("fsClear").addEventListener("click", function () { S.photos = []; drawList(); drawCount(); });
+  document.addEventListener("paste", function (e) {
+    if (location.hash.slice(1) !== PANEL || !e.clipboardData || !e.clipboardData.files.length) return;
+    addPhotos(e.clipboardData.files);
+  });
+
+  // Start only when this screen is opened: other menus never load any of this.
+  var started = false;
+  function enter() {
+    if (location.hash.slice(1) !== PANEL) return;
+    if (!started) {
+      started = true;
+      loadRoster();
+      if (window.TTAuth) TTAuth.onChange(function () { if (ownerNow() !== S.owner) loadRoster(); });
+    }
+    loadFaceApi().catch(function () {});
+  }
+  window.addEventListener("hashchange", enter);
+  enter();
 })();
 </script>
 <script>
