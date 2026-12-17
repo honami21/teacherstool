@@ -1263,6 +1263,18 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   .fs-refs { grid-column: 1 / -1; grid-row: 2; }
   .fs-item { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- account menu links, 내 학급 ---------- */
+.acct-menu { display: flex; flex-direction: column; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.acct-menu a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 10px; border-radius: 8px; color: var(--fg); font-weight: 700; text-decoration: none; }
+.acct-menu a:hover { background: var(--sunken); }
+.acct-menu a small { color: var(--muted); font-size: 12.5px; font-weight: 500; }
+.acct-pop .btn { margin-top: 8px; }
+.m-acct .acct-menu { margin-top: 0; }
+#panel-facesort a.btn, #panel-myclass a.btn { display: inline-block; text-decoration: none; }
+#panel-myclass a.btn.primary { padding: 10px 18px; }
+.fs-no { display: inline-block; min-width: 1.6em; margin-right: 6px; color: var(--subtle); font-family: var(--font-data); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.fs-st-acts .x:disabled { opacity: .3; cursor: default; }
 </style>
 </head>
 <body>
@@ -2519,22 +2531,12 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     </div>
     <div class="note fs-consent"><strong>학생·보호자 동의를 받은 학급에서만 사용하세요.</strong> 사진과 얼굴 정보는 이 기기 안에서만 처리하고 서버로 보내지 않습니다.</div>
     <div class="note fs-stage">지금은 시험 단계입니다. 어느 폴더로 갈지 화면에 미리 보여 주기만 하고, 사진을 옮기거나 저장하지 않습니다. 구글 드라이브 자동 저장은 준비 중입니다.</div>
-    <p class="fs-status" id="fsStatus" role="status" hidden></p>
+    <p class="fs-status" id="fsStatus" data-fs-status role="status" hidden></p>
 
     <div class="fs-card">
-      <h3>1. 학생 등록</h3>
-      <p class="fs-help">학생마다 얼굴이 정면으로 또렷하게 보이는 사진을 3~5장 넣어 주세요. 한 사진에 여러 명이 있으면 가장 크게 찍힌 얼굴을 씁니다.</p>
-      <form class="fs-add" id="fsAddForm">
-        <input type="text" class="fs-in" id="fsName" maxlength="200" placeholder="학생 이름 (여러 명은 쉼표로 구분)" aria-label="학생 이름" autocomplete="off">
-        <button type="submit" class="btn primary">학생 추가</button>
-      </form>
-      <ul class="fs-students" id="fsStudents"></ul>
-      <p class="fs-empty" id="fsNoStudents">아직 등록한 학생이 없습니다.</p>
-      <div class="fs-roster-foot">
-        <span id="fsOwner"></span>
-        <button type="button" class="btn ghost small" id="fsReset" hidden>등록 정보 모두 지우기</button>
-      </div>
-      <input type="file" id="fsRefInput" multiple accept="image/*" hidden>
+      <h3>1. 학생 명단</h3>
+      <p class="fs-help" id="fsRosterSum">학생 명단을 불러오고 있습니다…</p>
+      <div><a class="btn" href="#myclass">내 학급에서 학생 관리</a></div>
     </div>
 
     <div class="fs-card">
@@ -2582,7 +2584,39 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       <li>한 명만 찍힌 사진은 그 학생에게, 여러 명이 찍힌 사진은 알아본 학생 각자에게 갑니다. 긴가민가한 얼굴이 있거나 아무도 알아보지 못한 사진은 "확인 필요"에도 넣습니다. 등록하지 않은 얼굴은 무시합니다.</li>
       <li>옆모습, 마스크, 흔들린 사진, 멀리서 작게 찍힌 얼굴은 알아보지 못할 수 있습니다. 학생 얼굴은 자라면서 달라지므로 기준 사진은 학기마다 새로 넣는 것이 좋습니다.</li>
       <li>얼굴 인식 파일(약 14MB)은 이 화면에 처음 들어올 때 공개 저장소(jsDelivr CDN)에서 한 번 내려받습니다. 내려받는 것은 인식 프로그램뿐이고, 사진과 얼굴 정보는 보내지 않습니다.</li>
-      <li>등록한 이름과 얼굴 정보는 이 기기의 이 브라우저에만 보관합니다. 로그인하면 계정별로 따로 보관합니다. 아이폰으로 찍은 <span class="ext">.heic</span> 사진이 열리지 않으면 먼저 JPG로 바꿔서 넣어 주세요.</li>
+      <li>학생 명단은 프로필 메뉴의 "내 학급"에서 관리합니다. 아이폰으로 찍은 <span class="ext">.heic</span> 사진이 열리지 않으면 먼저 JPG로 바꿔서 넣어 주세요.</li>
+    </ul>
+  </section>
+  <!-- ===== 내 학급: the class roster (opened from the account menu; also works without logging in) ===== -->
+  <section class="panel" id="panel-myclass" hidden>
+    <div>
+      <p class="eyebrow">내 학급</p>
+      <h2>학생 명단</h2>
+      <p class="sub">우리 반 학생을 등록해 두는 곳입니다. 여기에 넣은 이름과 기준 사진으로 학급 사진을 학생별로 나눕니다.</p>
+    </div>
+    <div class="note fs-consent"><strong>학생·보호자 동의를 받은 학급에서만 사용하세요.</strong> 이름과 얼굴 정보는 이 기기 안에서만 처리하고 서버로 보내지 않습니다.</div>
+    <p class="fs-status" data-fs-status role="status" hidden></p>
+    <div class="fs-card">
+      <h3>학생 등록</h3>
+      <p class="fs-help">이름을 넣은 뒤, 학생마다 얼굴이 정면으로 또렷하게 보이는 사진을 3~5장 넣어 주세요. 한 사진에 여러 명이 있으면 가장 크게 찍힌 얼굴을 씁니다.</p>
+      <form class="fs-add" id="fsAddForm">
+        <input type="text" class="fs-in" id="fsName" maxlength="200" placeholder="학생 이름 (여러 명은 쉼표로 구분)" aria-label="학생 이름" autocomplete="off">
+        <button type="submit" class="btn primary">학생 추가</button>
+      </form>
+      <ul class="fs-students" id="fsStudents"></ul>
+      <p class="fs-empty" id="fsNoStudents">아직 등록한 학생이 없습니다.</p>
+      <div class="fs-roster-foot">
+        <span id="fsOwner"></span>
+        <button type="button" class="btn ghost small" id="fsReset" hidden>등록 정보 모두 지우기</button>
+      </div>
+      <input type="file" id="fsRefInput" multiple accept="image/*" hidden>
+    </div>
+    <div><a class="btn primary" href="#facesort">학급 사진 분류로 가기</a></div>
+    <ul class="foot">
+      <li>번호는 위에서부터 차례로 붙습니다. 화살표로 순서를 바꿀 수 있습니다.</li>
+      <li>기준 사진에 주황색 테두리가 보이면, 다른 학생과 매우 닮았거나 그 학생의 다른 사진과 많이 달라 보인다는 뜻입니다. 사진이 바뀌지 않았는지 확인해 주세요.</li>
+      <li>기준 사진을 처음 넣을 때 얼굴 인식 파일(약 14MB)을 공개 저장소(jsDelivr CDN)에서 한 번 내려받습니다. 사진과 얼굴 정보는 보내지 않습니다.</li>
+      <li>명단은 이 기기의 이 브라우저에만 보관합니다. 로그인하면 계정별로 따로 보관합니다. 다른 기기에서 이어 쓰는 기능은 준비 중입니다.</li>
     </ul>
   </section>
   <!-- Ladder game -->
@@ -10680,6 +10714,8 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     var guide = guideOf(name);
     if (name === "break") {
       current = "break";
+    } else if (name === "myclass") {
+      current = "myclass";   // 내 학급: opened from the account menu, not a tool
     } else if (guide) {
       current = "guide";
     } else if (name.indexOf("cat-") === 0 && catOf(name.slice(4))) {
@@ -10699,6 +10735,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     $("panel-guide").hidden = current !== "guide";
     $("panel-cat").hidden = current !== "cat";
     $("panel-break").hidden = current !== "break";
+    $("panel-myclass").hidden = current !== "myclass";
     if (current === "break" && !$("brFrame").getAttribute("src")) $("brFrame").src = $("brFrame").dataset.src;
     if (current === "audio") drawWave(); else stopAudio();
     if (current === "sign") sResize();
@@ -10859,7 +10896,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     else if (current === "extract") openExtract(files);
     else if (current === "capture") openCapture(files);
     else if (current === "vcut") openVcut(files);
-    else if (current === "home" || current === "guide" || current === "break" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer") return;
+    else if (current === "home" || current === "guide" || current === "break" || current === "myclass" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer") return;
     else addMosaic(files);
   });
 })();
@@ -11009,7 +11046,8 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 
   /* ---- drawing: header (button or picture + menu) and the ☰ menu row ---- */
   var G_LOGO = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
-  var NOTE = "학생 명단과 도구 설정을 내 구글 드라이브에 저장하는 기능을 준비하고 있습니다. 로그인하지 않아도 모든 도구를 그대로 쓸 수 있습니다.";
+  // The account menu: add a line here for each new personal page.
+  var MENU = '<nav class="acct-menu" aria-label="내 메뉴"><a href="#myclass">내 학급<small>학생 명단 관리</small></a></nav>';
 
   function avatar(u) {
     var letter = esc((u.name || u.email).trim().charAt(0).toUpperCase());
@@ -11029,9 +11067,8 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     if (user) {
       a.innerHTML = '<button type="button" class="acct-me" data-acct="menu" aria-haspopup="true" aria-expanded="' + popOpen + '" aria-controls="acctPop" aria-label="내 계정: ' + esc(user.name || user.email) + '">' + avatar(user) + "</button>" +
         '<div class="acct-pop" id="acctPop"' + (popOpen ? "" : " hidden") + ">" + who(user) +
-        '<p class="acct-note">' + NOTE + "</p>" +
-        '<button type="button" class="btn" data-acct="out">로그아웃</button></div>';
-      m.innerHTML = who(user) + '<p class="acct-note">' + NOTE + '</p><button type="button" class="btn" data-acct="out">로그아웃</button>';
+        MENU + '<button type="button" class="btn" data-acct="out">로그아웃</button></div>';
+      m.innerHTML = who(user) + MENU + '<button type="button" class="btn" data-acct="out">로그아웃</button>';
     } else {
       a.innerHTML = loginBtn();
       m.innerHTML = loginBtn() + '<p class="acct-note">로그인하지 않아도 모든 도구를 쓸 수 있습니다.</p>';
@@ -11057,6 +11094,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     else if (act === "out") signOut();
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && popOpen) setPop(false); });
+  window.addEventListener("hashchange", function () { if (popOpen) setPop(false); });
   // 버튼에 손이 가면 미리 불러 두어, 누르자마자 로그인 창이 뜨게 합니다.
   ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
     document.addEventListener(ev, function (e) {
@@ -11092,7 +11130,8 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   var MARGIN = 0.05;          // the best student must beat the second best by this much
   var LEVELS = { max: 0.4, strict: 0.45, normal: 0.5 };   // distance at or below this: the same person
   var $ = function (id) { return document.getElementById(id); };
-  if (!$("panel-" + PANEL)) return;
+  var ROSTER = "myclass";     // 내 학급: the roster screen
+  if (!$("panel-" + PANEL) || !$("panel-" + ROSTER)) return;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var toastT = 0;
@@ -11187,10 +11226,11 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   /* ================= face recognition (loaded on demand) ================= */
   var faP = null;
   function setStatus(text, isErr, retry) {
-    var el = $("fsStatus");
-    el.hidden = !text;
-    el.className = "fs-status" + (isErr ? " err" : "");
-    el.innerHTML = esc(text || "") + (retry ? ' <button type="button" class="btn small" data-fs="retry">다시 시도</button>' : "");
+    document.querySelectorAll("[data-fs-status]").forEach(function (el) {
+      el.hidden = !text;
+      el.className = "fs-status" + (isErr ? " err" : "");
+      el.innerHTML = esc(text || "") + (retry ? ' <button type="button" class="btn small" data-fs="retry">다시 시도</button>' : "");
+    });
   }
   function loadFaceApi() {
     if (faP) return faP;
@@ -11383,7 +11423,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   }
   function drawStudents() {
     var html = "";
-    S.students.forEach(function (st) {
+    S.students.forEach(function (st, si) {
       var warns = 0;
       var refs = st.refs.map(function (r, i) {
         var w = refWarn(st, i);
@@ -11394,13 +11434,18 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       var note = !st.refs.length ? '<small class="warn">기준 사진을 넣어 주세요</small>' :
         warns ? '<small class="warn">주황색 테두리 사진을 확인해 주세요</small>' :
         "<small>기준 사진 " + st.refs.length + "장" + (st.refs.length < 3 ? " (3장 이상 권장)" : "") + "</small>";
-      html += '<li class="fs-st"><div class="fs-st-name">' + esc(st.name) + note + '</div><div class="fs-refs">' + refs + "</div>" +
+      html += '<li class="fs-st"><div class="fs-st-name"><span class="fs-no">' + (si + 1) + "</span>" + esc(st.name) + note + '</div><div class="fs-refs">' + refs + "</div>" +
         '<div class="fs-st-acts">' + (st.refs.length < MAX_REFS ? '<button type="button" class="btn small" data-fs="addref" data-id="' + st.id + '">사진 추가</button>' : "") +
+        '<button type="button" class="btn ghost x" data-fs="up" data-id="' + st.id + '" aria-label="' + esc(st.name) + ' 위로"' + (si ? "" : " disabled") + ">↑</button>" +
+        '<button type="button" class="btn ghost x" data-fs="down" data-id="' + st.id + '" aria-label="' + esc(st.name) + ' 아래로"' + (si < S.students.length - 1 ? "" : " disabled") + ">↓</button>" +
         '<button type="button" class="btn ghost x" data-fs="delst" data-id="' + st.id + '" aria-label="' + esc(st.name) + ' 지우기">×</button></div></li>';
     });
     $("fsStudents").innerHTML = html;
     $("fsNoStudents").hidden = S.students.length > 0;
     $("fsReset").hidden = !S.students.length;
+    var noRef = S.students.filter(function (st) { return !st.refs.length; }).length;
+    $("fsRosterSum").textContent = !S.students.length ? "아직 등록한 학생이 없습니다. 먼저 내 학급에서 학생 이름과 기준 사진을 넣어 주세요." :
+      "등록 학생 " + S.students.length + "명" + (noRef ? " · 기준 사진이 없는 학생 " + noRef + "명 (이 학생들은 알아보지 못합니다)" : " · 모두 기준 사진이 있습니다");
     drawOwner();
   }
   function studentOf(id) { for (var i = 0; i < S.students.length; i++) if (S.students[i].id === +id) return S.students[i]; return null; }
@@ -11579,7 +11624,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     if (!$("fsName").value.trim()) { $("fsName").focus(); return; }
     if (addStudents($("fsName").value)) $("fsName").value = "";
   });
-  panel.addEventListener("click", function (e) {
+  function onClick(e) {
     var v = e.target.closest("[data-fs-vote]");
     if (v) {
       var p = S.photos.filter(function (o) { return o.id === +v.dataset.id; })[0];
@@ -11593,11 +11638,21 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     if (!st) return;
     if (act === "addref") { refTarget = st; $("fsRefInput").value = ""; $("fsRefInput").click(); }
     else if (act === "delref") { st.refs.splice(+el.dataset.i, 1); drawStudents(); save(); reclassify(); }
+    else if (act === "up" || act === "down") {
+      var i = S.students.indexOf(st), j = act === "up" ? i - 1 : i + 1;
+      if (j < 0 || j >= S.students.length) return;
+      S.students[i] = S.students[j]; S.students[j] = st;
+      drawStudents(); save(); reclassify();
+      var again = document.querySelector('[data-fs="' + act + '"][data-id="' + st.id + '"]');
+      if (again && !again.disabled) again.focus();
+    }
     else if (act === "delst") {
       if (st.refs.length && !window.confirm(st.name + " 학생과 기준 사진 " + st.refs.length + "장을 지울까요?")) return;
       S.students.splice(S.students.indexOf(st), 1); drawStudents(); save(); reclassify();
     }
-  });
+  }
+  panel.addEventListener("click", onClick);
+  $("panel-" + ROSTER).addEventListener("click", onClick);
   $("fsRefInput").addEventListener("change", function () { if (refTarget && this.files.length) addRefs(refTarget, this.files); });
   $("fsReset").addEventListener("click", function () {
     if (!window.confirm("등록한 학생 " + S.students.length + "명과 기준 사진을 모두 지울까요? 되돌릴 수 없습니다.")) return;
@@ -11628,13 +11683,15 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   // Start only when this screen is opened: other menus never load any of this.
   var started = false;
   function enter() {
-    if (location.hash.slice(1) !== PANEL) return;
+    var here = location.hash.slice(1);
+    if (here !== PANEL && here !== ROSTER) return;
     if (!started) {
       started = true;
       loadRoster();
       if (window.TTAuth) TTAuth.onChange(function () { if (ownerNow() !== S.owner) loadRoster(); });
     }
-    loadFaceApi().catch(function () {});
+    // the roster screen downloads the recogniser only when a photo is added
+    if (here === PANEL) loadFaceApi().catch(function () {});
   }
   window.addEventListener("hashchange", enter);
   enter();
