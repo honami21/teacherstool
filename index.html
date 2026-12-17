@@ -1206,7 +1206,6 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 
 /* ---------- Class photo sorter ---------- */
 .fs-consent strong { color: var(--accent-dark); }
-.fs-stage { background: #fff7e6; color: #6b4a00; }
 .fs-status { margin: 0; color: var(--muted); font-size: 14px; }
 .fs-status.err { color: var(--err); }
 .fs-status .btn { margin-left: 8px; }
@@ -1275,6 +1274,15 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 #panel-myclass a.btn.primary { padding: 10px 18px; }
 .fs-no { display: inline-block; min-width: 1.6em; margin-right: 6px; color: var(--subtle); font-family: var(--font-data); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .fs-st-acts .x:disabled { opacity: .3; cursor: default; }
+
+.fs-drive { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 10px; background: var(--sunken); color: var(--muted); font-size: 13.5px; }
+.fs-drive .ok { color: var(--ok); font-weight: 600; }
+.fs-drive .err, .fs-savemsg.err, .fs-saved.err { color: var(--err); }
+.fs-savemsg { margin: 12px 0 0; font-size: 14px; font-weight: 600; }
+.fs-savemsg.ok { color: var(--ok); }
+.fs-savemsg a { margin-left: 6px; color: var(--accent-dark); }
+.fs-saved { margin: 0; color: var(--muted); font-size: 13px; }
+.fs-saved.ok { color: var(--ok); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -2529,8 +2537,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       <h2>학급 사진 분류</h2>
       <p class="sub">학생 얼굴을 등록해 두면, 올린 사진에 누가 찍혔는지 찾아 학생별로 나눕니다.</p>
     </div>
-    <div class="note fs-consent"><strong>학생·보호자 동의를 받은 학급에서만 사용하세요.</strong> 사진과 얼굴 정보는 이 기기 안에서만 처리하고 서버로 보내지 않습니다.</div>
-    <div class="note fs-stage">지금은 시험 단계입니다. 어느 폴더로 갈지 화면에 미리 보여 주기만 하고, 사진을 옮기거나 저장하지 않습니다. 구글 드라이브 자동 저장은 준비 중입니다.</div>
+    <div class="note fs-consent"><strong>학생·보호자 동의를 받은 학급에서만 사용하세요.</strong> 얼굴 인식은 이 기기 안에서만 하고, 사진은 "구글 드라이브에 저장"을 누를 때 내 구글 드라이브로만 올라갑니다.</div>
     <p class="fs-status" id="fsStatus" data-fs-status role="status" hidden></p>
 
     <div class="fs-card">
@@ -2561,10 +2568,10 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     </div>
 
     <div class="fs-card">
-      <h3>3. 사진 분류해 보기</h3>
+      <h3>3. 사진 분류</h3>
       <div class="drop" id="fsDrop" role="group" aria-label="분류할 사진 올리기">
         <strong>분류할 사진을 여기에 끌어다 놓으세요</strong>
-        <span>여러 장을 한꺼번에 놓아도 됩니다. 사진은 이 기기 밖으로 나가지 않습니다</span>
+        <span>여러 장을 한꺼번에 놓아도 됩니다. 먼저 어디로 갈지 보여 주고, 저장은 버튼을 눌러야 시작합니다</span>
         <button type="button" class="pick" id="fsPick">파일 선택</button>
         <input type="file" id="fsInput" multiple accept="image/*" hidden>
       </div>
@@ -2572,7 +2579,9 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
         <div class="bar">
           <div class="count" id="fsCount" aria-live="polite"></div>
           <button type="button" class="btn ghost" id="fsClear">목록 비우기</button>
+          <button type="button" class="btn primary" id="fsSave">구글 드라이브에 저장</button>
         </div>
+        <p class="fs-savemsg" id="fsSaveMsg" role="status" hidden></p>
         <div class="fs-sum" id="fsSum"></div>
         <p class="fs-check" id="fsCheck"></p>
         <ul class="fs-list" id="fsList"></ul>
@@ -2580,7 +2589,8 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     </div>
 
     <ul class="foot">
-      <li>사진마다 결과가 맞는지 "맞음" 또는 "틀림"을 눌러 두면, 위쪽에 정확도가 계산됩니다. 일치 기준을 바꾸면 이미 올린 사진도 바로 다시 분류합니다.</li>
+      <li>"구글 드라이브에 저장"을 누르면 내 드라이브에 "TeachersTool 학급 사진" 폴더를 만들고, 그 안의 학생 이름 폴더, "단체 사진", "확인 필요" 폴더에 원본 사진을 넣습니다. 같은 이름의 사진이 이미 있는 폴더는 건너뜁니다.</li>
+      <li>사진마다 결과가 맞는지 "맞음" 또는 "틀림"을 눌러 두면, 위쪽에 정확도가 계산됩니다. "틀림"으로 표시한 사진은 "확인 필요"에만 저장합니다. 일치 기준을 바꾸면 이미 올린 사진도 바로 다시 분류합니다.</li>
       <li>한 명만 찍힌 사진은 그 학생에게, 여러 명이 찍힌 사진은 알아본 학생 각자에게 갑니다. 긴가민가한 얼굴이 있거나 아무도 알아보지 못한 사진은 "확인 필요"에도 넣습니다. 등록하지 않은 얼굴은 무시합니다.</li>
       <li>옆모습, 마스크, 흔들린 사진, 멀리서 작게 찍힌 얼굴은 알아보지 못할 수 있습니다. 학생 얼굴은 자라면서 달라지므로 기준 사진은 학기마다 새로 넣는 것이 좋습니다.</li>
       <li>얼굴 인식 파일(약 14MB)은 이 화면에 처음 들어올 때 공개 저장소(jsDelivr CDN)에서 한 번 내려받습니다. 내려받는 것은 인식 프로그램뿐이고, 사진과 얼굴 정보는 보내지 않습니다.</li>
@@ -2594,7 +2604,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       <h2>학생 명단</h2>
       <p class="sub">우리 반 학생을 등록해 두는 곳입니다. 여기에 넣은 이름과 기준 사진으로 학급 사진을 학생별로 나눕니다.</p>
     </div>
-    <div class="note fs-consent"><strong>학생·보호자 동의를 받은 학급에서만 사용하세요.</strong> 이름과 얼굴 정보는 이 기기 안에서만 처리하고 서버로 보내지 않습니다.</div>
+    <div class="note fs-consent"><strong>학생·보호자 동의를 받은 학급에서만 사용하세요.</strong> 얼굴 인식은 이 기기 안에서만 합니다. 명단은 이 기기에 보관하고, 구글 드라이브에 연결하면 내 구글 드라이브에도 보관합니다.</div>
     <p class="fs-status" data-fs-status role="status" hidden></p>
     <div class="fs-card">
       <h3>학생 등록</h3>
@@ -2605,6 +2615,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       </form>
       <ul class="fs-students" id="fsStudents"></ul>
       <p class="fs-empty" id="fsNoStudents">아직 등록한 학생이 없습니다.</p>
+      <div class="fs-drive" id="fsDriveRow"></div>
       <div class="fs-roster-foot">
         <span id="fsOwner"></span>
         <button type="button" class="btn ghost small" id="fsReset" hidden>등록 정보 모두 지우기</button>
@@ -2616,7 +2627,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       <li>번호는 위에서부터 차례로 붙습니다. 화살표로 순서를 바꿀 수 있습니다.</li>
       <li>기준 사진에 주황색 테두리가 보이면, 다른 학생과 매우 닮았거나 그 학생의 다른 사진과 많이 달라 보인다는 뜻입니다. 사진이 바뀌지 않았는지 확인해 주세요.</li>
       <li>기준 사진을 처음 넣을 때 얼굴 인식 파일(약 14MB)을 공개 저장소(jsDelivr CDN)에서 한 번 내려받습니다. 사진과 얼굴 정보는 보내지 않습니다.</li>
-      <li>명단은 이 기기의 이 브라우저에만 보관합니다. 로그인하면 계정별로 따로 보관합니다. 다른 기기에서 이어 쓰는 기능은 준비 중입니다.</li>
+      <li>명단은 이 기기의 이 브라우저에 보관합니다. 로그인해서 구글 드라이브에 연결하면 내 드라이브의 이 사이트 전용 칸에도 보관해, 다른 기기에서 로그인하고 연결하면 그대로 불러옵니다. 이 칸은 드라이브의 파일 목록에는 보이지 않습니다.</li>
     </ul>
   </section>
   <!-- Ladder game -->
@@ -10907,9 +10918,10 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
    이 기기에는 화면에 보여 줄 이름·이메일·사진 주소만 기억합니다. 다른 도구 코드와 섞이지 않게 이 블록에 따로 둡니다.
    다른 기능은 window.TTAuth 로만 씁니다:
      TTAuth.user()            로그인한 사람 { name, email, picture } 또는 null
-     TTAuth.signIn()          로그인 창 열기(버튼 클릭 안에서 불러야 합니다)
+     TTAuth.signIn(scopes)    로그인 창 열기(버튼 클릭 안에서 불러야 합니다). scopes를 주면 그 권한도 함께 묻습니다
      TTAuth.signOut()         이 사이트에서 로그아웃
      TTAuth.getToken(scopes)  구글 API용 토큰(Promise). 필요한 권한을 그때그때 더 요청합니다(버튼 클릭 안에서).
+     TTAuth.tokenFor(scopes)  이미 받은 토큰(창을 띄우지 않음), 없으면 null
      TTAuth.onChange(fn)      로그인 상태가 바뀔 때 fn(user) */
 (function () {
   "use strict";
@@ -11020,9 +11032,10 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     else toast("구글 로그인에 실패했습니다. 잠시 뒤 다시 해 주세요.");
   }
 
-  function signIn() {
+  // scopes: extra permissions to ask for in the same Google window (e.g. Drive), so one click is enough
+  function signIn(scopes) {
     busy(true);
-    return requestToken([]).then(function (t) {
+    return requestToken(scopes || []).then(function (t) {
       return fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + t } })
         .then(function (r) { if (!r.ok) throw new Error("userinfo"); return r.json(); });
     }).then(function (info) {
@@ -11107,16 +11120,159 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     signIn: signIn,
     signOut: signOut,
     getToken: function (scopes) { return requestToken(scopes || []).catch(function (err) { explain(err); throw err; }); },
+    // the token we already hold for these scopes, or null (never opens a window)
+    tokenFor: function (scopes) { return hasScopes(BASIC.concat(scopes || [])) ? token.value : null; },
+    dropToken: function () { token = null; },
+    preload: function () { loadGis().catch(function () {}); },
     onChange: function (fn) { listeners.push(fn); }
   };
   draw();
 })();
 </script>
 <script>
+/* 구글 드라이브 연결: 로그인한 사람 본인의 드라이브에만 저장합니다. 서버를 거치지 않고 브라우저에서 구글로 바로 보냅니다.
+   권한은 두 가지뿐입니다: drive.file(이 사이트가 만든 파일과 폴더만), drive.appdata(이 사이트 전용 숨김 저장 칸).
+   다른 기능은 window.TTDrive 로만 씁니다. 모든 함수는 Promise를 돌려주고, 실패하면 err.code 가
+   "auth"(연결 끊김) / "network" / "quota"(드라이브 용량 부족) / "api" 중 하나입니다. */
+(function () {
+  "use strict";
+  if (!window.TTAuth) return;
+  var SCOPES = ["https://www.googleapis.com/auth/drive.file", "https://www.googleapis.com/auth/drive.appdata"];
+  var API = "https://www.googleapis.com/drive/v3", UP = "https://www.googleapis.com/upload/drive/v3";
+  var FOLDER = "application/vnd.google-apps.folder";
+
+  function fail(code, status) { var e = new Error(code); e.code = code; e.status = status || 0; return e; }
+  function ready() { return !!(TTAuth.user() && TTAuth.tokenFor(SCOPES)); }
+
+  async function call(url, opts) {
+    var t = TTAuth.tokenFor(SCOPES);
+    if (!t) throw fail("auth");
+    opts = opts || {};
+    opts.headers = Object.assign({ Authorization: "Bearer " + t }, opts.headers || {});
+    var r;
+    try { r = await fetch(url, opts); } catch (e) { throw fail("network"); }
+    if (r.status === 401) { TTAuth.dropToken(); throw fail("auth", 401); }
+    if (!r.ok) {
+      var why = "";
+      try { var j = await r.json(); why = (((j.error || {}).errors || [])[0] || {}).reason || ""; } catch (e) {}
+      if (r.status === 403 && /storageQuotaExceeded|teamDriveFileLimitExceeded/.test(why)) throw fail("quota", 403);
+      if (r.status === 403 && /insufficientPermissions|insufficientFilePermissions/.test(why)) { TTAuth.dropToken(); throw fail("auth", 403); }
+      if (r.status === 404) throw fail("notfound", 404);
+      throw fail("api", r.status);
+    }
+    return r;
+  }
+  function q(s) { return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+  function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+
+  // Opens the Google window when needed; call it from a click.
+  function connect() {
+    if (ready()) return Promise.resolve();
+    return (TTAuth.user() ? TTAuth.getToken(SCOPES) : TTAuth.signIn(SCOPES)).then(function () {
+      if (!ready()) throw fail("auth");
+    }, function () { throw fail("auth"); });
+  }
+
+  async function findFolder(name, parent) {
+    var r = await call(API + "/files?" + qs({
+      q: "name = '" + q(name) + "' and mimeType = '" + FOLDER + "' and '" + (parent || "root") + "' in parents and trashed = false",
+      fields: "files(id)", pageSize: 1, spaces: "drive"
+    }));
+    var f = (await r.json()).files || [];
+    return f.length ? f[0].id : null;
+  }
+  async function ensureFolder(name, parent) {
+    var id = await findFolder(name, parent);
+    if (id) return id;
+    var r = await call(API + "/files?fields=id", {
+      method: "POST", headers: { "Content-Type": "application/json; charset=UTF-8" },
+      body: JSON.stringify({ name: name, mimeType: FOLDER, parents: [parent || "root"] })
+    });
+    return (await r.json()).id;
+  }
+  // Is this folder still there (not deleted or in the bin)?
+  async function alive(id) {
+    try {
+      var r = await call(API + "/files/" + encodeURIComponent(id) + "?fields=id,trashed");
+      return !(await r.json()).trashed;
+    } catch (e) { if (e.code === "notfound") return false; throw e; }
+  }
+  async function listNames(folder) {
+    var names = {}, page = "";
+    do {
+      var o = { q: "'" + folder + "' in parents and trashed = false", fields: "nextPageToken,files(name)", pageSize: 1000, spaces: "drive" };
+      if (page) o.pageToken = page;
+      var j = await (await call(API + "/files?" + qs(o))).json();
+      (j.files || []).forEach(function (f) { names[f.name] = true; });
+      page = j.nextPageToken || "";
+    } while (page);
+    return names;
+  }
+
+  function multipart(meta, blob, type) {
+    var b = "ttool" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+    return {
+      type: "multipart/related; boundary=" + b,
+      body: new Blob(["--" + b + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n", JSON.stringify(meta),
+        "\r\n--" + b + "\r\nContent-Type: " + type + "\r\n\r\n", blob, "\r\n--" + b + "--"])
+    };
+  }
+  async function upload(blob, name, parent) {
+    var type = blob.type || "application/octet-stream", meta = { name: name, parents: [parent] };
+    if (blob.size > 5 * 1024 * 1024) {
+      // big files: ask for an upload address first, then send the file to it
+      var s = await call(UP + "/files?uploadType=resumable&fields=id", {
+        method: "POST", headers: { "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": type },
+        body: JSON.stringify(meta)
+      });
+      var where = s.headers.get("Location");
+      if (where) return (await (await call(where, { method: "PUT", headers: { "Content-Type": type }, body: blob })).json()).id;
+    }
+    var m = multipart(meta, blob, type);
+    return (await (await call(UP + "/files?uploadType=multipart&fields=id", { method: "POST", headers: { "Content-Type": m.type }, body: m.body })).json()).id;
+  }
+  async function copy(id, name, parent) {
+    var r = await call(API + "/files/" + encodeURIComponent(id) + "/copy?fields=id", {
+      method: "POST", headers: { "Content-Type": "application/json; charset=UTF-8" },
+      body: JSON.stringify({ name: name, parents: [parent] })
+    });
+    return (await r.json()).id;
+  }
+
+  // The site's own hidden storage in the user's Drive (it does not show up among their files).
+  async function readAppJson(name) {
+    var r = await call(API + "/files?" + qs({ spaces: "appDataFolder", q: "name = '" + q(name) + "'", fields: "files(id,modifiedTime)", orderBy: "modifiedTime desc", pageSize: 1 }));
+    var f = (await r.json()).files || [];
+    if (!f.length) return null;
+    var data = null;
+    try { data = await (await call(API + "/files/" + encodeURIComponent(f[0].id) + "?alt=media")).json(); } catch (e) { if (e.code) throw e; }
+    return { id: f[0].id, data: data };
+  }
+  async function writeAppJson(name, data, id) {
+    var blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+    if (id) {
+      try {
+        await call(UP + "/files/" + encodeURIComponent(id) + "?uploadType=media&fields=id", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: blob });
+        return id;
+      } catch (e) { if (e.code !== "notfound") throw e; }
+    }
+    var m = multipart({ name: name, parents: ["appDataFolder"] }, blob, "application/json");
+    return (await (await call(UP + "/files?uploadType=multipart&fields=id", { method: "POST", headers: { "Content-Type": m.type }, body: m.body })).json()).id;
+  }
+
+  window.TTDrive = {
+    ready: ready, connect: connect, preload: function () { TTAuth.preload(); },
+    ensureFolder: ensureFolder, alive: alive, listNames: listNames, upload: upload, copy: copy,
+    readAppJson: readAppJson, writeAppJson: writeAppJson,
+    folderLink: function (id) { return "https://drive.google.com/drive/folders/" + encodeURIComponent(id); }
+  };
+})();
+</script>
+<script>
 /* 학급 사진 분류(얼굴 인식). 다른 도구와 섞이지 않게 이 블록에 따로 둡니다. 여기서 오류가 나도 다른 메뉴는 그대로 동작합니다.
    - 얼굴 인식 프로그램(face-api, MIT)과 모델은 이 화면에 들어올 때만 jsDelivr에서 받습니다.
    - 사진과 얼굴 정보는 이 기기 안에서만 처리합니다. 등록 정보는 이 브라우저의 IndexedDB에 계정별로 보관합니다.
-   - 지금 단계는 미리보기만 합니다: 어느 폴더로 갈지 화면에 보여 줄 뿐, 파일을 저장하거나 올리지 않습니다. */
+   - 올린 사진은 먼저 어디로 갈지 화면에 보여 주고, "구글 드라이브에 저장"을 눌렀을 때만 본인 드라이브로 올립니다(TTDrive). */
 (function () {
   "use strict";
   var FA_SRC = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js";
@@ -11183,44 +11339,238 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     students: [],         // { id, name, refs: [{ d: Float32Array(128), thumb: dataURL }] }
     groupMin: 9,
     level: "strict",
-    photos: [],           // { id, name, state: "wait"|"work"|"done"|"err", msg, pv, pw, ph, faces: [{ x, y, w, h, d }], vote }
+    t: 0,                 // when the roster last changed (ms); the newer of this device and Drive wins
+    synced: false,        // this device has exchanged the roster with Drive before
+    rootId: "",           // the Drive folder the photos go to
+    drive: { on: false, id: null, err: "" },
+    saving: false,
+    photos: [],           // { id, name, file, saved, state: "wait"|"work"|"done"|"err", msg, pv, pw, ph, faces: [{ x, y, w, h, d }], vote }
     saveFailed: false
   };
   var seq = 1;
   function ownerNow() { var u = window.TTAuth && TTAuth.user(); return u && u.email ? u.email.toLowerCase() : "guest"; }
   function key() { return "facesort:" + S.owner; }
 
+  var RFILE = "class-roster.json", ROOT_NAME = "TeachersTool 학급 사진", GROUP = "단체 사진", REVIEW = "확인 필요";
+  function readStudents(list) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (st) {
+      if (!st || typeof st.name !== "string" || !st.name.trim()) return;
+      var refs = (Array.isArray(st.refs) ? st.refs : []).filter(function (r) { return r && r.d && r.d.length === 128; })
+        .map(function (r) { return { d: new Float32Array(r.d), thumb: String(r.thumb || "") }; });
+      out.push({ id: seq++, name: st.name.trim().slice(0, 20), refs: refs.slice(0, MAX_REFS) });
+    });
+    return out.slice(0, 60);
+  }
+  function readSettings(v) {
+    if (v.groupMin >= 2 && v.groupMin <= 60) S.groupMin = Math.round(v.groupMin);
+    if (LEVELS[v.level]) S.level = v.level;
+  }
+  function toRecord() {
+    return {
+      v: 1, t: S.t, synced: S.synced, rootId: S.rootId, groupMin: S.groupMin, level: S.level,
+      students: S.students.map(function (st) {
+        return { name: st.name, refs: st.refs.map(function (r) {
+          return { d: Array.prototype.map.call(r.d, function (x) { return Math.round(x * 1e5) / 1e5; }), thumb: r.thumb };
+        }) };
+      })
+    };
+  }
+  function drawSettings() {
+    $("fsGroupMin").value = S.groupMin;
+    document.querySelectorAll('input[name="fslevel"]').forEach(function (r) { r.checked = r.value === S.level; });
+  }
+  var rosterP = Promise.resolve(), loadingOwner = null;
   function loadRoster() {
     var owner = ownerNow();
-    return dbGet("facesort:" + owner).catch(function () { S.saveFailed = true; return null; }).then(function (v) {
-      S.owner = owner;
-      S.students = [];
-      if (v && typeof v === "object") {
-        if (v.groupMin >= 2 && v.groupMin <= 60) S.groupMin = Math.round(v.groupMin);
-        if (LEVELS[v.level]) S.level = v.level;
-        (Array.isArray(v.students) ? v.students : []).forEach(function (st) {
-          if (!st || typeof st.name !== "string") return;
-          var refs = (Array.isArray(st.refs) ? st.refs : []).filter(function (r) { return r && r.d && r.d.length === 128; })
-            .map(function (r) { return { d: new Float32Array(r.d), thumb: String(r.thumb || "") }; });
-          S.students.push({ id: seq++, name: st.name, refs: refs });
+    loadingOwner = owner;
+    rosterP = dbGet("facesort:" + owner).catch(function () { S.saveFailed = true; return null; }).then(function (v) {
+      // logged in for the first time on this device: bring along the roster made before logging in
+      if (owner !== "guest" && !(v && Array.isArray(v.students) && v.students.length)) {
+        return dbGet("facesort:guest").catch(function () { return null; }).then(function (g) {
+          return g && Array.isArray(g.students) && g.students.length ? { groupMin: g.groupMin, level: g.level, students: g.students, t: Date.now(), carried: true } : v;
         });
       }
-      $("fsGroupMin").value = S.groupMin;
-      document.querySelectorAll('input[name="fslevel"]').forEach(function (r) { r.checked = r.value === S.level; });
-      drawStudents();
-      reclassify();
+      return v;
+    }).then(function (v) {
+      S.owner = owner;
+      S.students = []; S.t = 0; S.synced = false; S.rootId = "";
+      S.drive = { on: false, id: null, err: "" };
+      if (v && typeof v === "object") {
+        readSettings(v);
+        S.students = readStudents(v.students);
+        S.t = +v.t || 0; S.synced = !!v.synced; S.rootId = typeof v.rootId === "string" ? v.rootId : "";
+        if (v.carried) saveLocal();
+      }
+      drawSettings(); drawStudents(); drawDrive(); reclassify();
+      if (owner !== "guest" && window.TTDrive && TTDrive.ready()) return syncRoster();
     });
+    return rosterP;
   }
   var saveT = 0;
-  function save() {
+  function saveLocal() {
     clearTimeout(saveT);
     saveT = setTimeout(function () {
       if (!S.owner) return;
-      dbSet(key(), {
-        v: 1, groupMin: S.groupMin, level: S.level,
-        students: S.students.map(function (st) { return { name: st.name, refs: st.refs.map(function (r) { return { d: r.d, thumb: r.thumb }; }) }; })
-      }).then(function () { S.saveFailed = false; drawOwner(); }, function () { S.saveFailed = true; drawOwner(); });
+      dbSet(key(), toRecord()).then(function () { S.saveFailed = false; drawOwner(); }, function () { S.saveFailed = true; drawOwner(); });
     }, 200);
+  }
+  // Call after every change to the roster or the settings.
+  function save() { S.t = Date.now(); saveLocal(); pushDrive(); }
+
+  /* ================= the roster in Drive (only for a logged-in account that pressed "connect") ================= */
+  var pushT = 0;
+  function pushDrive() {
+    clearTimeout(pushT);
+    if (!S.drive.on) return;
+    pushT = setTimeout(async function () {
+      var owner = S.owner;
+      if (!S.drive.on || owner === "guest") return;
+      if (!TTDrive.ready()) { S.drive.on = false; S.drive.err = "auth"; drawDrive(); return; }
+      try {
+        var id = await TTDrive.writeAppJson(RFILE, toRecord(), S.drive.id);
+        if (S.owner !== owner) return;
+        S.drive.id = id; S.drive.err = "";
+      } catch (e) {
+        if (S.owner !== owner) return;
+        S.drive.err = e.code || "api";
+        if (e.code === "auth") S.drive.on = false;
+      }
+      drawDrive();
+    }, 1200);
+  }
+  async function syncRoster() {
+    var owner = S.owner;
+    if (owner === "guest" || !window.TTDrive || !TTDrive.ready()) return;
+    try {
+      var remote = await TTDrive.readAppJson(RFILE);
+      if (S.owner !== owner) return;
+      var rd = remote && remote.data && Array.isArray(remote.data.students) ? remote.data : null;
+      var push = true;
+      S.drive.id = remote ? remote.id : null;
+      if (rd && !S.synced) {
+        // first exchange on this device: keep everyone from both sides, so nothing is lost
+        var have = {};
+        S.students.forEach(function (st) { have[st.name] = st; });
+        var extra = readStudents(rd.students).filter(function (st) {
+          var mine = have[st.name];
+          if (mine && !mine.refs.length) mine.refs = st.refs;   // same name: keep the side that has reference photos
+          return !mine;
+        });
+        if (!S.students.length) { readSettings(rd); push = false; S.t = +rd.t || Date.now(); }
+        else S.t = Date.now();
+        S.students = S.students.concat(extra).slice(0, 60);
+        if (!S.rootId && typeof rd.rootId === "string") S.rootId = rd.rootId;
+      } else if (rd && (+rd.t || 0) > S.t) {
+        // changed on another device since: take that copy
+        readSettings(rd);
+        S.students = readStudents(rd.students);
+        S.t = +rd.t; S.rootId = typeof rd.rootId === "string" ? rd.rootId : S.rootId;
+        push = false;
+      } else if (!S.t) S.t = Date.now();
+      S.synced = true; S.drive.on = true; S.drive.err = "";
+      drawSettings(); drawStudents(); reclassify(); saveLocal();
+      if (push) pushDrive();
+    } catch (e) {
+      if (S.owner !== owner) return;
+      S.drive.on = false; S.drive.err = e.code || "api";
+    }
+    drawDrive();
+  }
+  function driveWhy(code) {
+    return code === "auth" ? "구글 드라이브 연결이 끊겼습니다." : code === "network" ? "인터넷 연결을 확인해 주세요." :
+      code === "quota" ? "구글 드라이브 용량이 부족합니다." : "구글 드라이브에 저장하지 못했습니다.";
+  }
+  function drawDrive() {
+    var el = $("fsDriveRow"), html;
+    if (!window.TTDrive) { el.hidden = true; return; }
+    if (S.owner === "guest" || !S.owner) html = "<span>로그인하면 명단을 내 구글 드라이브에 보관해 다른 기기에서도 이어 쓸 수 있습니다.</span>";
+    else if (S.drive.on && !S.drive.err) html = '<span class="ok">구글 드라이브에 보관 중입니다. 바뀔 때마다 자동으로 저장합니다.</span>';
+    else if (S.drive.err) html = '<span class="err">' + esc(driveWhy(S.drive.err)) + '</span><button type="button" class="btn small" data-fs="drive">다시 연결</button>';
+    else html = '<span>명단을 내 구글 드라이브에도 보관하면 다른 기기에서 이어 쓸 수 있습니다.</span><button type="button" class="btn small" data-fs="drive">구글 드라이브에 연결</button>';
+    el.innerHTML = html; el.hidden = false;
+    drawOwner();
+  }
+  function connectDrive() {
+    return TTDrive.connect().then(function () {
+      // logging in switches the roster to that account; wait for it, then exchange with Drive
+      return ownerNow() !== loadingOwner ? loadRoster() : rosterP.then(function () { if (!S.drive.on || S.drive.err) return syncRoster(); });
+    });
+  }
+
+  /* ================= saving the sorted photos to Drive ================= */
+  function destsOf(p) {
+    if (p.vote === "bad") return [REVIEW];
+    var r = classify(p.faces), d = [];
+    if (r.kind === "group") d.push(GROUP);
+    r.names.forEach(function (n) { d.push(n); });
+    if (r.review) d.push(REVIEW);
+    return d;
+  }
+  async function rootFolder() {
+    if (S.rootId) {
+      try { if (await TTDrive.alive(S.rootId)) return S.rootId; } catch (e) { if (e.code !== "api") throw e; }
+    }
+    S.rootId = await TTDrive.ensureFolder(ROOT_NAME, null);
+    save();
+    return S.rootId;
+  }
+  function saveMsg(html, cls) {
+    var el = $("fsSaveMsg");
+    el.hidden = !html; el.className = "fs-savemsg" + (cls ? " " + cls : ""); el.innerHTML = html || "";
+  }
+  async function saveToDrive() {
+    if (S.saving) return;
+    if (!window.TTDrive) { toast("구글 드라이브 기능을 불러오지 못했습니다. 새로고침해 주세요."); return; }
+    if (S.photos.some(function (p) { return p.state === "wait" || p.state === "work"; })) { toast("사진을 모두 분류한 뒤에 눌러 주세요."); return; }
+    var list = S.photos.filter(function (p) { return p.state === "done" && p.file && p.saved !== "ok" && p.saved !== "skip"; });
+    if (!list.length) { toast("저장할 사진이 없습니다."); return; }
+    S.saving = true; $("fsSave").disabled = true;
+    var ok = 0, skip = 0, bad = 0, stop = "", root = "";
+    try {
+      saveMsg("구글 드라이브에 연결하고 있습니다…");
+      await connectDrive();
+      await rosterP;
+      root = await rootFolder();
+      var folders = {};
+      var folder = async function (name) {
+        if (!folders[name]) { var id = await TTDrive.ensureFolder(name, root); folders[name] = { id: id, names: await TTDrive.listNames(id) }; }
+        return folders[name];
+      };
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        if (S.photos.indexOf(p) < 0) continue;
+        saveMsg("구글 드라이브에 저장하고 있습니다… " + (i + 1) + " / " + list.length);
+        try {
+          var dests = destsOf(p), first = null, did = 0;
+          for (var j = 0; j < dests.length; j++) {
+            var f = await folder(dests[j]);
+            if (f.names[p.name]) continue;
+            if (first) await TTDrive.copy(first, p.name, f.id); else first = await TTDrive.upload(p.file, p.name, f.id);
+            f.names[p.name] = true; did++;
+          }
+          p.saved = did ? "ok" : "skip"; p.savedTo = dests;
+          if (did) ok++; else skip++;
+        } catch (e) {
+          p.saved = "err"; bad++;
+          if (e.code === "auth" || e.code === "quota" || e.code === "network") { stop = e.code; drawItem(p); break; }
+        }
+        drawItem(p);
+      }
+    } catch (e) {
+      stop = e.code || "api";
+    }
+    S.saving = false; $("fsSave").disabled = false;
+    var parts = [];
+    if (ok) parts.push(ok + "장 저장함");
+    if (skip) parts.push(skip + "장은 이미 있어 건너뜀");
+    if (bad) parts.push(bad + "장 실패");
+    var msg = parts.join(" · ");
+    if (stop) msg += (msg ? ". " : "") + esc(driveWhy(stop)) + " 다시 눌러 이어서 저장할 수 있습니다.";
+    else if (bad) msg += ". 버튼을 다시 누르면 실패한 사진만 다시 저장합니다.";
+    if (!msg) { saveMsg(""); return; }
+    if (root && (ok || skip)) msg += ' <a href="' + esc(TTDrive.folderLink(root)) + '" target="_blank" rel="noopener">드라이브 폴더 열기</a>';
+    saveMsg(msg, stop || bad ? "err" : "ok");
   }
 
   /* ================= face recognition (loaded on demand) ================= */
@@ -11410,7 +11760,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   /* ================= students ================= */
   function drawOwner() {
     var who = S.owner && S.owner !== "guest" ? S.owner + " 계정의 명단" : "로그인하지 않은 상태의 명단";
-    $("fsOwner").textContent = S.saveFailed ? "이 브라우저에는 저장할 수 없어, 창을 닫으면 등록 정보가 사라집니다." : who + " · 이 기기에만 보관";
+    $("fsOwner").textContent = S.saveFailed ? "이 브라우저에는 저장할 수 없어, 창을 닫으면 등록 정보가 사라집니다." : who + (S.drive && S.drive.on && !S.drive.err ? " · 이 기기와 내 구글 드라이브에 보관" : " · 이 기기에만 보관");
   }
   function refWarn(st, ri) {
     // a reference photo that looks unlike the student's other photos, or very like another student's
@@ -11508,7 +11858,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     files = Array.prototype.filter.call(files, function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(f.name); });
     if (!files.length) { toast("사진 파일을 넣어 주세요."); return; }
     files.forEach(function (file) {
-      var p = { id: seq++, name: file.name || "붙여 넣은 사진", state: "wait", faces: [], vote: "" };
+      var p = { id: seq++, name: file.name || "붙여 넣은 사진.png", file: file, saved: "", state: "wait", faces: [], vote: "" };
       S.photos.push(p);
       enqueue(async function () {
         if (S.photos.indexOf(p) < 0) return;
@@ -11573,6 +11923,10 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     return '<div class="fs-pv" style="max-width:' + Math.round(Math.min(1, p.pw / p.ph) * 300) + 'px"><img src="' + p.pv + '" alt="' + esc(p.name) + ' 미리보기">' + svg + "</div>" +
       '<div class="fs-body"><div class="fs-file">' + esc(p.name) + '</div><div class="fs-to">' + to + '</div><p class="fs-why">' + esc(r.why) + "</p>" +
       (lines ? '<ul class="fs-faces">' + lines + "</ul>" : "") +
+      (p.vote === "bad" ? '<p class="fs-why">틀림으로 표시해 확인 필요에만 저장합니다.</p>' : "") +
+      (p.saved === "ok" ? '<p class="fs-saved ok">드라이브에 저장함: ' + esc((p.savedTo || []).join(", ")) + "</p>" :
+        p.saved === "skip" ? '<p class="fs-saved">같은 이름의 사진이 이미 있어 건너뜀</p>' :
+        p.saved === "err" ? '<p class="fs-saved err">드라이브에 저장하지 못함</p>' : "") +
       '<div class="fs-vote"><button type="button" class="btn small' + (p.vote === "ok" ? " is-on" : "") + '" data-fs-vote="ok" data-id="' + p.id + '" aria-pressed="' + (p.vote === "ok") + '">맞음</button>' +
       '<button type="button" class="btn small' + (p.vote === "bad" ? " is-on" : "") + '" data-fs-vote="bad" data-id="' + p.id + '" aria-pressed="' + (p.vote === "bad") + '">틀림</button></div></div>';
   }
@@ -11635,6 +11989,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     if (!el) return;
     var act = el.dataset.fs, st = studentOf(el.dataset.id);
     if (act === "retry") { loadFaceApi().catch(function () {}); return; }
+    if (act === "drive") { el.disabled = true; connectDrive().catch(function () {}).then(function () { drawDrive(); }); return; }
     if (!st) return;
     if (act === "addref") { refTarget = st; $("fsRefInput").value = ""; $("fsRefInput").click(); }
     else if (act === "delref") { st.refs.splice(+el.dataset.i, 1); drawStudents(); save(); reclassify(); }
@@ -11655,7 +12010,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   $("panel-" + ROSTER).addEventListener("click", onClick);
   $("fsRefInput").addEventListener("change", function () { if (refTarget && this.files.length) addRefs(refTarget, this.files); });
   $("fsReset").addEventListener("click", function () {
-    if (!window.confirm("등록한 학생 " + S.students.length + "명과 기준 사진을 모두 지울까요? 되돌릴 수 없습니다.")) return;
+    if (!window.confirm("등록한 학생 " + S.students.length + "명과 기준 사진을 모두 지울까요? " + (S.drive.on ? "구글 드라이브에 보관한 명단도 함께 지워집니다. " : "") + "되돌릴 수 없습니다.")) return;
     S.students = []; drawStudents(); save(); reclassify();
   });
   $("fsGroupMin").addEventListener("change", function () {
@@ -11674,7 +12029,16 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
   ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
   drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files.length) addPhotos(e.dataTransfer.files); });
-  $("fsClear").addEventListener("click", function () { S.photos = []; drawList(); drawCount(); });
+  $("fsClear").addEventListener("click", function () {
+    if (S.saving) { toast("저장이 끝난 뒤에 비워 주세요."); return; }
+    S.photos = []; saveMsg(""); drawList(); drawCount();
+  });
+  $("fsSave").addEventListener("click", saveToDrive);
+  ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (window.TTDrive && e.target.closest && e.target.closest('#fsSave, [data-fs="drive"]')) TTDrive.preload();
+    }, { passive: true });
+  });
   document.addEventListener("paste", function (e) {
     if (location.hash.slice(1) !== PANEL || !e.clipboardData || !e.clipboardData.files.length) return;
     addPhotos(e.clipboardData.files);
@@ -11688,7 +12052,8 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     if (!started) {
       started = true;
       loadRoster();
-      if (window.TTAuth) TTAuth.onChange(function () { if (ownerNow() !== S.owner) loadRoster(); });
+      if (window.TTAuth) TTAuth.onChange(function () { if (ownerNow() !== loadingOwner) loadRoster(); });
+      drawDrive();
     }
     // the roster screen downloads the recogniser only when a photo is added
     if (here === PANEL) loadFaceApi().catch(function () {});
