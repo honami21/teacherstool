@@ -1157,6 +1157,52 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 @media (max-width: 560px) {
   .g-card { padding: 20px 18px; }
     }
+
+/* ---------- Google login (header button, account menu, mobile menu row) ---------- */
+.acct { position: relative; flex: none; }
+.acct-login {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 13px; border: 1px solid #adb5cb; border-radius: 10px; background: var(--surface);
+  color: var(--fg); font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer;
+}
+.acct-login:hover { background: var(--sunken); }
+.acct-login:disabled { opacity: .55; cursor: default; }
+.g-logo { display: block; flex: none; width: 18px; height: 18px; }
+.acct-me { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.acct-me:hover, .acct-me[aria-expanded="true"] { background: var(--sunken); }
+.acct-avatar {
+  display: grid; place-items: center; overflow: hidden; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-fg); font-size: 15px; font-weight: 800; line-height: 1;
+}
+.acct-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.acct-pop {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; width: 280px; padding: 16px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow);
+}
+.acct-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.acct-who .acct-avatar { flex: none; width: 40px; height: 40px; font-size: 17px; }
+.acct-who div { min-width: 0; }
+.acct-who strong { display: block; font-size: 15px; line-height: 1.35; }
+.acct-who small { display: block; overflow: hidden; color: var(--muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.acct-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.acct-pop .btn { width: 100%; margin-top: 14px; justify-content: center; }
+.m-acct { padding-top: 12px; border-top: 1px solid var(--line); }
+.m-acct .acct-who { margin-bottom: 10px; }
+.m-acct .acct-login { width: 100%; justify-content: center; padding-block: 11px; }
+.m-acct .acct-note { margin: 8px 0 0; }
+.m-acct .btn { margin-top: 10px; }
+@media (min-width: 861px) and (max-width: 1100px) {
+  /* 7 menu items get tight here: the login button keeps only the G mark */
+  .acct .acct-login span { display: none; }
+  .acct .acct-login { padding: 10px; }
+}
+@media (max-width: 860px) {
+  /* on phones the login lives in the ☰ menu; the header shows only the picture once logged in */
+  .acct .acct-login { display: none; }
+}
+@media (max-width: 470px) {
+  .acct { display: none; }
+}
 </style>
 </head>
 <body>
@@ -1174,6 +1220,8 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
           <img class="ig-icon" src="data:image/webp;base64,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" alt="">
           <span>ggaebilog</span>
         </a>
+        <!-- Google login (optional): drawn by the account script near the end of the page -->
+        <div class="acct" id="acct" hidden></div>
         <button type="button" class="icon-btn mobile-toggle" id="mobileToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -1182,6 +1230,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     <div class="mega" id="mega" hidden><div class="wrap mega-in" id="megaIn"></div></div>
     <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴" hidden>
       <div class="wrap" id="mobileNavIn"></div>
+      <div class="wrap m-acct" id="mAcct" hidden></div>
     </nav>
   </header>
 
@@ -10676,6 +10725,216 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     else if (current === "home" || current === "guide" || current === "break" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer") return;
     else addMosaic(files);
   });
+})();
+</script>
+<script>
+/* 구글 로그인(선택): 로그인하지 않아도 모든 도구는 그대로 쓸 수 있습니다.
+   서버 없이 브라우저에서 구글 Identity Services(토큰 방식)만 씁니다. 받은 권한(토큰)은 이 탭의 메모리에만 두고 저장하지 않으며,
+   이 기기에는 화면에 보여 줄 이름·이메일·사진 주소만 기억합니다. 다른 도구 코드와 섞이지 않게 이 블록에 따로 둡니다.
+   다른 기능은 window.TTAuth 로만 씁니다:
+     TTAuth.user()            로그인한 사람 { name, email, picture } 또는 null
+     TTAuth.signIn()          로그인 창 열기(버튼 클릭 안에서 불러야 합니다)
+     TTAuth.signOut()         이 사이트에서 로그아웃
+     TTAuth.getToken(scopes)  구글 API용 토큰(Promise). 필요한 권한을 그때그때 더 요청합니다(버튼 클릭 안에서).
+     TTAuth.onChange(fn)      로그인 상태가 바뀔 때 fn(user) */
+(function () {
+  "use strict";
+  var CLIENT_ID = "20456216048-co5f36sknh9ep0kbe6d9sd76sv3eli83.apps.googleusercontent.com";
+  var GIS_SRC = "https://accounts.google.com/gsi/client";
+  var BASIC = ["openid", "email", "profile"];
+  var KEY = "toolbox-account";
+  var $ = function (id) { return document.getElementById(id); };
+  var listeners = [];
+  var token = null;      // { value, expires (ms), scopes: [] } - memory only
+  var popOpen = false;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var toastT = 0;
+  function toast(msg) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.hidden = true; }, 4200);
+  }
+
+  /* ---- who is logged in (remembered on this device) ---- */
+  var user = null;
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved.email === "string") user = { name: String(saved.name || ""), email: saved.email, picture: String(saved.picture || "") };
+  } catch (e) { user = null; }
+  function setUser(u) {
+    user = u;
+    try { if (u) localStorage.setItem(KEY, JSON.stringify(u)); else localStorage.removeItem(KEY); } catch (e) {}
+    draw();
+    listeners.forEach(function (fn) { try { fn(user); } catch (e) {} });
+  }
+
+  /* ---- Google Identity Services: loaded only when it may be needed ---- */
+  var gisP = null;
+  function loadGis() {
+    if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+    if (gisP) return gisP;
+    gisP = new Promise(function (ok, fail) {
+      var s = document.createElement("script");
+      s.src = GIS_SRC; s.async = true;
+      s.onload = function () { ok(); };
+      s.onerror = function () { gisP = null; s.remove(); fail(new Error("gis")); };
+      document.head.appendChild(s);
+    });
+    return gisP;
+  }
+
+  // Apps inside other apps (KakaoTalk, Instagram, Naver, Facebook, Line...): Google refuses to log in there.
+  function inAppBrowser() {
+    return /KAKAOTALK|Instagram|NAVER|FBAN|FBAV|Line\/|; wv\)|DaumApps|everytimeApp|BAND\//i.test(navigator.userAgent);
+  }
+
+  function hasScopes(list) {
+    if (!token || Date.now() > token.expires - 60000) return false;
+    return list.every(function (sc) { return token.scopes.indexOf(sc) >= 0; });
+  }
+
+  var tokenClient = null, pending = null;
+  // Must be called from a click: Google opens a small window.
+  function requestToken(scopes) {
+    var want = BASIC.concat(scopes || []).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    if (hasScopes(want)) return Promise.resolve(token.value);
+    if (inAppBrowser()) {
+      toast("이 앱 안의 화면에서는 구글 로그인이 되지 않습니다. 오른쪽 위 메뉴에서 \"다른 브라우저로 열기\"를 눌러 크롬이나 사파리에서 열어 주세요.");
+      return Promise.reject(new Error("inapp"));
+    }
+    return loadGis().then(function () {
+      return new Promise(function (ok, fail) {
+        if (pending) pending.fail(new Error("replaced"));
+        pending = { ok: ok, fail: fail, want: want };
+        if (!tokenClient) {
+          tokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: CLIENT_ID,
+            scope: BASIC.join(" "),
+            include_granted_scopes: true,
+            callback: function (r) {
+              var p = pending; pending = null;
+              if (!p) return;
+              if (!r || r.error || !r.access_token) { p.fail(new Error((r && r.error) || "token")); return; }
+              var granted = String(r.scope || "").split(/\s+/);
+              var missing = p.want.filter(function (sc) {
+                return BASIC.indexOf(sc) < 0 && !google.accounts.oauth2.hasGrantedAllScopes(r, sc);
+              });
+              token = { value: r.access_token, expires: Date.now() + (+r.expires_in || 3600) * 1000, scopes: granted.concat(BASIC) };
+              if (missing.length) { p.fail(new Error("scope")); return; }
+              p.ok(token.value);
+            },
+            error_callback: function (err) {
+              var p = pending; pending = null;
+              if (p) p.fail(new Error((err && err.type) || "popup"));
+            }
+          });
+        }
+        tokenClient.requestAccessToken({ scope: want.join(" "), login_hint: user ? user.email : undefined, prompt: user ? "" : "select_account" });
+      });
+    });
+  }
+
+  function explain(err) {
+    var code = err && err.message;
+    if (code === "popup_closed" || code === "access_denied" || code === "replaced" || code === "inapp") return;
+    if (code === "popup_failed_to_open") toast("구글 로그인 창이 열리지 않았습니다. 브라우저 주소창 옆의 팝업 차단을 풀고 다시 눌러 주세요.");
+    else if (code === "gis") toast("구글 로그인 기능을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.");
+    else if (code === "scope") toast("필요한 권한에 체크하지 않아 이 기능을 쓸 수 없습니다. 다시 눌러 권한을 허용해 주세요.");
+    else toast("구글 로그인에 실패했습니다. 잠시 뒤 다시 해 주세요.");
+  }
+
+  function signIn() {
+    busy(true);
+    return requestToken([]).then(function (t) {
+      return fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + t } })
+        .then(function (r) { if (!r.ok) throw new Error("userinfo"); return r.json(); });
+    }).then(function (info) {
+      if (!info || !info.email) throw new Error("userinfo");
+      setUser({ name: info.name || info.given_name || info.email.split("@")[0], email: info.email, picture: info.picture || "" });
+      toast((user.name || user.email) + " 님, 로그인했습니다.");
+      return user;
+    }).catch(function (err) { explain(err); throw err; })
+      .finally(function () { busy(false); });
+  }
+
+  function signOut() {
+    var t = token && token.value;
+    token = null;
+    // 구글 계정 자체는 로그아웃하지 않습니다. 이 사이트가 받은 권한만 돌려주고 기억한 정보를 지웁니다.
+    if (t && window.google && google.accounts && google.accounts.oauth2) { try { google.accounts.oauth2.revoke(t, function () {}); } catch (e) {} }
+    setPop(false);
+    setUser(null);
+    toast("로그아웃했습니다.");
+  }
+
+  /* ---- drawing: header (button or picture + menu) and the ☰ menu row ---- */
+  var G_LOGO = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+  var NOTE = "학생 명단과 도구 설정을 내 구글 드라이브에 저장하는 기능을 준비하고 있습니다. 로그인하지 않아도 모든 도구를 그대로 쓸 수 있습니다.";
+
+  function avatar(u) {
+    var letter = esc((u.name || u.email).trim().charAt(0).toUpperCase());
+    // 사진을 불러오지 못하면 첫 글자만 보여 줍니다.
+    return '<span class="acct-avatar" aria-hidden="true">' +
+      (u.picture ? '<img src="' + esc(u.picture) + '" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'' + letter.replace(/'/g, "") + '\'">' : letter) + "</span>";
+  }
+  function who(u) {
+    return '<div class="acct-who">' + avatar(u) + "<div><strong>" + esc(u.name || u.email) + "</strong><small>" + esc(u.email) + "</small></div></div>";
+  }
+  function loginBtn() {
+    return '<button type="button" class="acct-login" data-acct="in">' + G_LOGO + "<span>구글 로그인</span></button>";
+  }
+
+  function draw() {
+    var a = $("acct"), m = $("mAcct");
+    if (user) {
+      a.innerHTML = '<button type="button" class="acct-me" data-acct="menu" aria-haspopup="true" aria-expanded="' + popOpen + '" aria-controls="acctPop" aria-label="내 계정: ' + esc(user.name || user.email) + '">' + avatar(user) + "</button>" +
+        '<div class="acct-pop" id="acctPop"' + (popOpen ? "" : " hidden") + ">" + who(user) +
+        '<p class="acct-note">' + NOTE + "</p>" +
+        '<button type="button" class="btn" data-acct="out">로그아웃</button></div>';
+      m.innerHTML = who(user) + '<p class="acct-note">' + NOTE + '</p><button type="button" class="btn" data-acct="out">로그아웃</button>';
+    } else {
+      a.innerHTML = loginBtn();
+      m.innerHTML = loginBtn() + '<p class="acct-note">로그인하지 않아도 모든 도구를 쓸 수 있습니다.</p>';
+    }
+    a.hidden = false; m.hidden = false;
+  }
+  function busy(on) {
+    document.querySelectorAll('[data-acct="in"]').forEach(function (b) { b.disabled = on; });
+  }
+  function setPop(open) {
+    popOpen = open;
+    var p = $("acctPop"), b = document.querySelector('[data-acct="menu"]');
+    if (p) p.hidden = !open;
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-acct]") : null;
+    if (!el) { if (popOpen && !e.target.closest(".acct-pop")) setPop(false); return; }
+    var act = el.dataset.acct;
+    if (act === "in") signIn().catch(function () {});
+    else if (act === "menu") setPop(!popOpen);
+    else if (act === "out") signOut();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && popOpen) setPop(false); });
+  // 버튼에 손이 가면 미리 불러 두어, 누르자마자 로그인 창이 뜨게 합니다.
+  ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (e.target.closest && e.target.closest('[data-acct="in"]')) loadGis().catch(function () {});
+    }, { passive: true });
+  });
+
+  window.TTAuth = {
+    user: function () { return user; },
+    signIn: signIn,
+    signOut: signOut,
+    getToken: function (scopes) { return requestToken(scopes || []).catch(function (err) { explain(err); throw err; }); },
+    onChange: function (fn) { listeners.push(fn); }
+  };
+  draw();
 })();
 </script>
 <script>
