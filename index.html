@@ -1067,7 +1067,7 @@ ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; 
 /* ---------- Guide page (사이트 소개 · 자주 묻는 질문 · 건의하기) ---------- */
 /* with the 안내 menu and 쉬는 시간 there are seven top items, each in a slot of the same width: they shrink toward their text but never below it, so a wide label (학급 운영) never runs under its neighbour */
 .top-nav { flex: 0 1 auto; min-width: 0; }
-.nav-group, .nav-slot { flex: 0 1 auto; width: 140px; min-width: max-content; }
+.nav-group, .nav-slot { flex: 0 1 auto; width: 152px; min-width: max-content; }
 .g-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .g-jump a { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font-size: 14px; font-weight: 700; text-decoration: none; }
 .g-jump a:hover { border-color: #b5a9fb; background: #fbfaff; }
@@ -1352,10 +1352,6 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       </a>
       <nav class="top-nav" id="topNav" aria-label="주 메뉴"></nav>
       <div class="header-actions">
-        <a class="social-link" href="https://www.instagram.com/ggaebilog/" target="_blank" rel="noopener" aria-label="인스타그램 ggaebilog">
-          <img class="ig-icon" src="data:image/webp;base64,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" alt="">
-          <span>ggaebilog</span>
-        </a>
         <!-- Google login (optional): drawn by the account script near the end of the page -->
         <div class="acct" id="acct" hidden></div>
         <button type="button" class="icon-btn mobile-toggle" id="mobileToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
@@ -2693,6 +2689,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
         <label><span>반</span><input type="text" class="fs-in" id="fsClsKlass" maxlength="8" autocomplete="off"></label>
       </div>
       <p class="fs-clsname">드라이브 폴더 이름: <b id="fsClsName"></b></p>
+      <p class="fs-help" id="fsClsPend" hidden></p>
       <p class="fs-help" id="fsClsHint">학교, 학년, 반을 넣으면 "2026학년도 OO초 O학년 O반 학급사진"처럼 바뀝니다.</p>
     </div>
     <div class="fs-card">
@@ -11639,6 +11636,12 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     $("fsClsSchool").value = S.cls.school; $("fsClsGrade").value = S.cls.grade; $("fsClsKlass").value = S.cls.klass;
     $("fsClsName").textContent = rootName();
     $("fsClsHint").hidden = hasCls();
+    drawClsNote();
+  }
+  function drawClsNote() {
+    var pend = renamePending();
+    $("fsClsPend").hidden = !pend;
+    if (pend) $("fsClsPend").textContent = "드라이브의 폴더는 아직 \"" + (S.rootName || ROOT_NAME) + "\"입니다. 구글 드라이브에 연결하거나 사진을 저장하면 새 이름으로 바뀝니다.";
   }
   function toRecord() {
     return {
@@ -11755,6 +11758,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       S.synced = true; S.drive.on = true; S.drive.err = "";
       drawSettings(); drawCls(); drawTt(); drawStudents(); reclassify(); saveLocal();
       if (push) pushDrive();
+      await renameNow();
     } catch (e) {
       if (S.owner !== owner) return;
       S.drive.on = false; S.drive.err = e.code || "api";
@@ -11809,6 +11813,21 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     S.rootName = want; S.rootYear = yr;
     save();
     return S.rootId;
+  }
+  // The class details changed and Drive is connected: give the existing folder its new name right away.
+  function renamePending() {
+    if (!S.rootId) return "";
+    var want = rootName(), yr = hasCls() ? S.cls.year || schoolYear() : "";
+    return (S.rootName || ROOT_NAME) !== want && (!S.rootYear || !yr || S.rootYear === yr) ? want : "";
+  }
+  var renameP = Promise.resolve();
+  function renameNow() {
+    // one at a time, and without touching the boxes the teacher may still be typing in
+    renameP = renameP.then(function () {
+      if (!renamePending() || S.saving || S.owner === "guest" || !window.TTDrive || !TTDrive.ready()) return;
+      return rootFolder().then(drawClsNote, function () {});
+    });
+    return renameP;
   }
   function saveMsg(html, cls) {
     var el = $("fsSaveMsg");
@@ -12421,7 +12440,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     $(id).addEventListener("change", function () {
       var y = $("fsClsYear").value.replace(/\D/g, "");
       S.cls = cleanCls({ year: y.length === 4 ? y : schoolYear(), school: $("fsClsSchool").value, grade: $("fsClsGrade").value, klass: $("fsClsKlass").value });
-      drawCls(); save();
+      drawCls(); save(); renameNow();
     });
   });
   $("fsTtFill").addEventListener("click", function () {
@@ -12498,7 +12517,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   window.TTClass = {
     names: function () { return start().then(function () { return S.students.map(function (st) { return st.name; }); }); },
     times: function () { return start().then(function () { return S.tt.times.filter(function (p) { return p.s && p.e; }); }); },
-    folder: function () { return start().then(function () { return S.rootId ? { id: S.rootId, name: S.rootName || ROOT_NAME } : null; }); }
+    // Drive was connected somewhere else on the site: exchange the roster now (this also renames the folder if needed)
+    sync: function () { return start().then(function () { return S.owner !== "guest" && window.TTDrive && TTDrive.ready() && !S.drive.on ? syncRoster() : renameNow(); }); },
+    folder: function () { return start().then(function () { return S.rootId ? { id: S.rootId, name: S.rootName || ROOT_NAME, next: renamePending() } : null; }); }
   };
   function enter() {
     var here = location.hash.slice(1);
@@ -12628,7 +12649,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (el.dataset.sync === "reload") { location.reload(); return; }
     el.disabled = true;
     st.err = "";
-    TTDrive.connect().then(run, function () { st.err = "auth"; redraw(); });
+    TTDrive.connect().then(run, function () { st.err = "auth"; redraw(); }).then(function () { return window.TTClass && TTClass.sync(); }).then(loadFolder, loadFolder);
   });
   ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
     document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-sync="on"]')) TTDrive.preload(); }, { passive: true });
@@ -12653,7 +12674,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       '<p class="ms-line"><b>' + esc(u.name || u.email) + "</b> " + esc(u.email) + '</p><div class="ms-acts"><button type="button" class="btn small" data-acct="out">로그아웃</button></div>' :
       '<p class="ms-line">로그인하지 않았습니다. 로그인하지 않아도 모든 도구를 쓸 수 있습니다.</p><div class="ms-acts"><button type="button" class="btn small" data-acct="in">구글 로그인</button></div>') + "</div>";
     h += '<div class="fs-card"><h3>구글 드라이브</h3>' + (u ? html() +
-      '<p class="ms-line">' + (folder ? '학급 사진 폴더: <a href="' + esc(TTDrive.folderLink(folder.id)) + '" target="_blank" rel="noopener">' + esc(folder.name) + " 열기</a>" : "학급 사진을 아직 드라이브에 저장한 적이 없습니다.") + "</p>" :
+      '<p class="ms-line">' + (folder ? '학급 사진 폴더: <a href="' + esc(TTDrive.folderLink(folder.id)) + '" target="_blank" rel="noopener">' + esc(folder.name) + " 열기</a>" + (folder.next ? "<br>구글 드라이브에 연결하면 \"" + esc(folder.next) + "\"(으)로 이름이 바뀝니다." : "") : "학급 사진을 아직 드라이브에 저장한 적이 없습니다.") + "</p>" :
       '<p class="ms-line">로그인하면 도구 설정과 학급 명단을 내 구글 드라이브에 보관해 다른 기기에서도 쓸 수 있습니다.</p>') + "</div>";
     var any = false, rows = ITEMS.map(function (it) {
       var on = kept(it.k);
