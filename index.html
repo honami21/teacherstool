@@ -717,6 +717,87 @@ div.thumb { display: grid; place-items: center; font-family: var(--font-data); f
 ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; }
 .foot li + li { margin-top: 2px; }
 
+/* ===== 알림장 (notice) ===== */
+.nt-sync { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 18px; border-radius: var(--radius-card); border: 1px solid var(--line); background: var(--sunken); }
+.nt-sync.is-off { background: var(--accent-soft); border-color: #d9d2ff; }
+.nt-sync.is-on { background: #eefaf3; border-color: #c9ead7; }
+.nt-sync.is-err { background: #fdf1ef; border-color: #f3cfca; }
+.nt-sync-ico { flex: none; width: 40px; height: 40px; border-radius: 10px; background: #1fa463; display: grid; place-items: center; }
+.nt-sync-ico svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nt-sync-txt { flex: 1 1 260px; min-width: 0; }
+.nt-sync-txt b { display: block; font-size: 16px; font-weight: 800; }
+.nt-sync-txt small { display: block; margin-top: 2px; color: var(--muted); font-size: 13.5px; }
+.nt-sync-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.nt-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 22px; align-items: start; }
+.nt-card { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); min-width: 0; }
+.nt-card h3 { margin: 0; font-size: 17px; font-weight: 800; }
+.nt-date { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nt-date-in { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; font-weight: 700; }
+.nt-day { flex: 1 1 100%; font-size: 19px; font-weight: 800; }
+.nt-sync a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.nt-day small { margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-size: 12.5px; font-weight: 700; vertical-align: 2px; }
+.nt-text { display: block; width: 100%; min-height: 230px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: inherit; font-size: 17px; line-height: 1.7; resize: vertical; }
+.nt-text:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.nt-hint { margin: 0; color: var(--muted); font-size: 13px; }
+.nt-ph-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.nt-phrases { display: flex; flex-wrap: wrap; gap: 8px; }
+.nt-ph { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; cursor: pointer; }
+.nt-ph:hover { border-color: var(--accent); }
+.nt-ph.is-del { border-color: #f0c5c0; color: var(--err); }
+.nt-ph-add { display: flex; gap: 8px; }
+.nt-ph-add input { flex: 1 1 auto; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px; }
+.nt-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.nt-save { flex: 1 1 140px; min-width: 0; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.nt-save.is-ok { color: var(--ok); }
+.nt-save.is-err { color: var(--err); }
+.nt-cal-head { display: flex; align-items: center; gap: 8px; }
+.nt-cal-head b { flex: 1 1 auto; text-align: center; font-size: 16px; font-weight: 800; }
+.nt-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.nt-cal span { text-align: center; font-size: 12px; font-weight: 700; color: var(--subtle); padding: 4px 0; }
+.nt-cal span:first-child { color: #d05a50; }
+.nt-cal button { position: relative; aspect-ratio: 1 / 1; min-height: 36px; border: 1px solid transparent; border-radius: 10px; background: none; font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.nt-cal button:hover { border-color: var(--accent); }
+.nt-cal button.has { background: var(--sunken); font-weight: 700; }
+.nt-cal button.has::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--accent); }
+.nt-cal button.is-today { border-color: var(--line); color: var(--accent-dark); font-weight: 800; }
+.nt-cal button.is-sel { background: var(--accent); color: var(--accent-fg); font-weight: 800; }
+.nt-cal button.is-sel::after { background: #fff; }
+.nt-search { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; }
+.nt-search:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.nt-found { display: flex; flex-direction: column; gap: 8px; max-height: 380px; overflow: auto; }
+.nt-found button { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: inherit; cursor: pointer; }
+.nt-found button:hover { border-color: var(--accent); }
+.nt-found b { display: block; font-size: 13px; color: var(--accent-dark); }
+.nt-found span { display: block; margin-top: 2px; font-size: 14px; overflow-wrap: anywhere; }
+.nt-found mark { background: #fff1a8; color: inherit; border-radius: 3px; }
+.nt-found p { margin: 0; color: var(--muted); font-size: 14px; }
+.nt-big { display: none; }
+.nt-big.is-open { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 400; background: #fff; padding: clamp(18px, 3vw, 44px); overflow: auto; }
+.nt-big.is-dark { background: #14161f; color: #f4f5f9; }
+.nt-big-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-bottom: .5em; border-bottom: 3px solid currentColor; }
+.nt-big-head h3 { margin: 0 auto 0 0; font-size: 1.05em; font-weight: 800; letter-spacing: -0.02em; }
+.nt-big-tools { display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; }
+.nt-big.is-dark .btn { background: #232634; border-color: #3a3e50; color: inherit; }
+.nt-big-list { margin: .6em 0 0; padding: 0; list-style: none; font-weight: 700; line-height: 1.45; }
+.nt-big-list li { display: flex; gap: .45em; padding: .22em 0; }
+.nt-big-list li > i { flex: none; min-width: 1.5em; font-style: normal; color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; }
+.nt-big.is-dark .nt-big-list li > i { color: #a99bff; }
+.nt-big-list li.is-sub { padding-left: 1.95em; font-weight: 500; font-size: .86em; }
+.nt-big-list li > span { min-width: 0; overflow-wrap: anywhere; }
+.nt-big-empty { margin: 1em 0; font-size: .7em; opacity: .6; }
+.nt-print { display: none; }
+@media (max-width: 900px) { .nt-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .nt-card { padding: 18px 16px; } .nt-text { min-height: 190px; } }
+@media print {
+  body.nt-printing > * { display: none !important; }
+  body.nt-printing > .nt-print { display: block !important; padding: 8mm 6mm; color: #000; font-size: 20pt; }
+  .nt-print h3 { margin: 0 0 6mm; padding-bottom: 3mm; border-bottom: 2pt solid #000; font-size: 24pt; }
+  .nt-print ol { margin: 0; padding: 0; list-style: none; line-height: 1.6; font-weight: 600; }
+  .nt-print li { display: flex; gap: .4em; }
+  .nt-print li > i { flex: none; min-width: 1.5em; font-style: normal; text-align: right; }
+  .nt-print li.is-sub { padding-left: 1.9em; font-weight: 400; font-size: .88em; }
+}
+
 .toast {
   position: fixed;
   left: 50%;
@@ -3013,6 +3094,67 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       <li>"크게 보기"를 누르면 교실 TV나 전자칠판에 타이머만 꽉 차게 띄울 수 있습니다. 타이머가 돌거나 크게 띄워 둔 동안에는 화면이 저절로 꺼지지 않게 합니다. 스페이스바로 시작과 일시정지, Esc 키로 크게 보기를 닫을 수 있습니다.</li>
       <li>다른 메뉴로 옮겨 가도 타이머는 계속 돌아갑니다. 마지막에 쓴 제목과 시간은 이 기기에만 저장됩니다.</li>
     </ul>
+  </section>
+  <!-- ===== 알림장: 날짜별로 쓰고, 로그인하면 본인 구글 시트에 쌓입니다 (코드는 맨 아래 별도 script) ===== -->
+  <section class="panel" id="panel-notice" hidden>
+    <div>
+      <p class="eyebrow">학급 운영</p>
+      <h2>알림장</h2>
+      <p class="sub">오늘의 알림장을 쓰고 교실 TV에 크게 띄우세요. 구글로 로그인하면 쓴 내용이 내 구글 시트에 날짜별로 쌓여, 언제든 다시 찾아볼 수 있습니다.</p>
+    </div>
+    <div class="nt-sync" id="ntSync" aria-live="polite"></div>
+    <div class="nt-layout">
+      <div class="nt-card">
+        <div class="nt-date">
+          <div class="nt-day" id="ntDay"></div>
+          <button type="button" class="btn small" id="ntPrev" aria-label="하루 전">◀</button>
+          <input type="date" class="nt-date-in" id="ntDate" aria-label="날짜">
+          <button type="button" class="btn small" id="ntNext" aria-label="하루 뒤">▶</button>
+          <button type="button" class="btn small" id="ntToday">오늘</button>
+        </div>
+        <textarea class="nt-text" id="ntText" spellcheck="false" aria-label="알림장 내용" placeholder="한 줄에 하나씩 쓰세요. 번호는 자동으로 붙습니다.&#10;예)&#10;내일 체육복 입고 오기&#10;수학 익힘책 42쪽 풀기&#10;- 틀린 문제는 다시 풀기"></textarea>
+        <p class="nt-hint">한 줄이 한 항목입니다. 줄 앞에 - 를 붙이면 번호 없이 윗줄에 딸린 설명이 됩니다.</p>
+        <div class="nt-ph-head"><span>자주 쓰는 문구 (누르면 들어갑니다)</span><button type="button" class="btn small" id="ntPhEdit" aria-pressed="false">문구 고치기</button></div>
+        <div class="nt-phrases" id="ntPhrases"></div>
+        <form class="nt-ph-add" id="ntPhAdd" hidden><input type="text" id="ntPhIn" maxlength="40" placeholder="새 문구" aria-label="새 문구"><button type="submit" class="btn small primary">넣기</button></form>
+        <div class="nt-acts">
+          <div class="nt-save" id="ntSave" aria-live="polite"></div>
+          <button type="button" class="btn" id="ntBring" hidden>오늘로 가져오기</button>
+          <button type="button" class="btn" id="ntCopy">복사</button>
+          <button type="button" class="btn" id="ntPrint">인쇄</button>
+          <button type="button" class="btn primary" id="ntBig">크게 띄우기</button>
+        </div>
+      </div>
+      <div class="nt-card">
+        <h3>지난 알림장</h3>
+        <div class="nt-cal-head">
+          <button type="button" class="btn small" id="ntCalPrev" aria-label="이전 달">◀</button>
+          <b id="ntCalTitle"></b>
+          <button type="button" class="btn small" id="ntCalNext" aria-label="다음 달">▶</button>
+        </div>
+        <div class="nt-cal" id="ntCal"></div>
+        <input type="search" class="nt-search" id="ntSearch" placeholder="낱말로 찾기 (예: 현장체험학습)" aria-label="지난 알림장에서 낱말로 찾기">
+        <div class="nt-found" id="ntFound" aria-live="polite"></div>
+      </div>
+    </div>
+    <ul class="foot">
+      <li>쓰는 대로 자동 저장됩니다. 로그인하지 않으면 이 기기에만 저장되고, 나중에 로그인해 구글 시트를 연결하면 그동안 쓴 내용이 시트로 옮겨집니다.</li>
+      <li>구글 시트는 내 드라이브에 만들어지며 나만 볼 수 있습니다. 시트에서 직접 고친 내용도 이 화면에 반영됩니다. 첫 줄의 제목(날짜, 번호, 내용)과 열 순서는 바꾸지 마세요.</li>
+      <li>"복사"를 누르면 학부모 안내 앱이나 문자에 붙여 넣기 좋은 글로 복사됩니다.</li>
+      <li>달력에서 점이 찍힌 날은 알림장을 쓴 날입니다. 날짜를 누르면 그날 알림장을 보고 고칠 수 있습니다.</li>
+    </ul>
+    <div class="nt-big" id="ntBigView">
+      <div class="nt-big-head">
+        <h3 id="ntBigTitle"></h3>
+        <div class="nt-big-tools">
+          <button type="button" class="btn" id="ntBigMinus" aria-label="글자 작게">가 −</button>
+          <button type="button" class="btn" id="ntBigPlus" aria-label="글자 크게">가 +</button>
+          <button type="button" class="btn" id="ntBigDark" aria-pressed="false">어두운 화면</button>
+          <button type="button" class="btn primary" id="ntBigClose">닫기</button>
+        </div>
+      </div>
+      <ol class="nt-big-list" id="ntBigList"></ol>
+    </div>
   </section>
   <!-- ===== 쉬는 시간: the game site (game.ggaebi.kr) in a frame; loads only when this page opens ===== -->
   <section class="panel" id="panel-break" hidden>
@@ -10715,6 +10857,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { id: "roulette", name: "룰렛 돌리기",    desc: "발표자와 순서 뽑기",        category: "class",    tint: "orange", icon: "wheel",   short: "룰렛", ready: true },
     { id: "exam",    name: "시험 안내 화면",  desc: "TV에 띄우는 시험 시간과 인원", category: "class", tint: "sky",    icon: "clock",   short: "시험 안내", ready: true },
     { id: "timer",   name: "타이머",          desc: "제목 붙여 크게 띄우는 타이머", category: "class", tint: "pink",  icon: "timer",   short: "타이머", ready: true },
+    { id: "notice",  name: "알림장",          desc: "쓰는 대로 구글 시트에 쌓이는 알림장", category: "class", tint: "green", icon: "notice", short: "알림장", ready: true },
     { id: "qr",      name: "QR코드 생성",     desc: "링크를 간편하게",           category: "other",    tint: "sky",    icon: "qr",      ready: false },
     { id: "extract", name: "영상에서 음원 추출", desc: "영상 속 소리만 MP3로", category: "video",  tint: "purple", icon: "extract", short: "음원 추출", ready: true },
     { id: "capture", name: "영상 장면 캡처", desc: "원하는 순간을 사진으로", category: "video", tint: "blue", icon: "capture", short: "장면 캡처", ready: true },
@@ -10743,6 +10886,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   }
 
   var ICONS = {
+    notice: '<path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M2.5 7.5h3M2.5 12h3M2.5 16.5h3"/>',
     faces: '<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/>',
     crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
     image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5.5-5.5L5 21"/>',
@@ -11101,7 +11245,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     else if (current === "extract") openExtract(files);
     else if (current === "capture") openCapture(files);
     else if (current === "vcut") openVcut(files);
-    else if (current === "home" || current === "guide" || current === "break" || current === "myclass" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer") return;
+    else if (current === "home" || current === "guide" || current === "break" || current === "myclass" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer" || current === "notice") return;
     else addMosaic(files);
   });
 })();
@@ -12517,6 +12661,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   // What other tools may ask the class for (each answers with a Promise).
   window.TTClass = {
     names: function () { return start().then(function () { return S.students.map(function (st) { return st.name; }); }); },
+    // "2026학년도 OO초 3학년 2반" (empty until the class details are filled in) and the school year
+    label: function () { return start().then(function () { return hasCls() ? rootName().replace(/ 학급사진$/, "") : ""; }); },
+    year: function () { return start().then(function () { return S.cls.year || schoolYear(); }); },
     times: function () { return start().then(function () { return S.tt.times.filter(function (p) { return p.s && p.e; }); }); },
     // Drive was connected somewhere else on the site: exchange the roster now (this also renames the folder if needed)
     sync: function () { return start().then(function () { return S.owner !== "guest" && window.TTDrive && TTDrive.ready() && !S.drive.on ? syncRoster() : renameNow(); }); },
@@ -12541,7 +12688,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
 (function () {
   "use strict";
   if (!window.TTAuth || !window.TTDrive) return;
-  var KEYS = ["toolbox-settings", "toolbox-ladder", "toolbox-roulette", "toolbox-exam", "toolbox-timer", "toolbox-favs"];
+  var KEYS = ["toolbox-settings", "toolbox-ladder", "toolbox-roulette", "toolbox-exam", "toolbox-timer", "toolbox-favs", "toolbox-notice-set"];
   var FILE = "tool-settings.json", META = "toolbox-sync";
   var meta = { email: "", t: {}, snap: {} };      // t: when each value last changed here; snap: the value we last saw
   var st = { on: false, busy: false, err: "", fresh: false, fileId: null };
@@ -12663,7 +12810,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { k: "toolbox-ladder", name: "사다리타기에 적은 이름과 결과" },
     { k: "toolbox-roulette", name: "룰렛 돌리기 항목" },
     { k: "toolbox-exam", name: "시험 안내 화면 내용" },
-    { k: "toolbox-timer", name: "타이머 제목과 시간" }
+    { k: "toolbox-timer", name: "타이머 제목과 시간" },
+    { k: "toolbox-notice-set", name: "알림장의 자주 쓰는 문구" },
+    { k: "toolbox-notice", name: "이 기기에 둔 알림장 내용" }
   ];
   function kept(k) { var v = get(k); return !!v && v !== "[]" && v !== "{}"; }
   var folder = null;
@@ -12711,6 +12860,487 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   window.TTSync = { html: html, keys: KEYS };
   redraw();
   loadFolder();
+})();
+</script>
+<script>
+/* 알림장: 날짜별로 쓰는 알림장. 로그인해서 드라이브에 연결하면 본인 드라이브의 구글 시트 한 개(학년도마다 하나)에
+   "날짜, 번호, 내용" 줄로 쌓습니다. 시트가 원본이고, 이 브라우저에는 사본과 아직 못 보낸 내용만 둡니다.
+   로그인하지 않으면 이 기기에만 저장하고, 나중에 연결하면 그동안 쓴 날을 시트로 보냅니다.
+   권한은 드라이브 연결과 같은 것(이 사이트가 만든 파일만)이라 따로 묻지 않습니다. 구글 클라우드에서 Sheets API 사용 설정이 필요합니다. */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("panel-notice")) return;
+  var PANEL = "notice", KEY = "toolbox-notice", SET = "toolbox-notice-set";
+  var SCOPES = ["https://www.googleapis.com/auth/drive.file", "https://www.googleapis.com/auth/drive.appdata"];
+  var SHEETS = "https://sheets.googleapis.com/v4/spreadsheets", DRIVE = "https://www.googleapis.com/drive/v3";
+  var HEAD = ["날짜", "번호", "내용"];
+  var DEF_PHRASES = ["실내화 가져오기", "독서록 제출하기", "일기 쓰기", "가정통신문 확인하기", "내일 준비물 챙기기", "차 조심, 길 조심"];
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var toastT = 0;
+  function toast(msg) {
+    var t = $("toast"); if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 4200);
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function fromIso(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function today() { return iso(new Date()); }
+  function nice(s) { var d = fromIso(s); return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WEEK[d.getDay()] + "요일"; }
+  function short(s) { var d = fromIso(s); return (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + WEEK[d.getDay()] + ")"; }
+  function schoolYear() { var d = new Date(); return String(d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1); }
+
+  /* ---- what is kept in this browser ---- */
+  // days: { "2026-12-18": "text" }, dirty: days changed here and not yet in the sheet, sheet: { email, id, year, name }
+  var D = { days: {}, dirty: {}, sheet: null };
+  var V = { phrases: DEF_PHRASES.slice(), font: 5, dark: false };
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && typeof raw === "object") {
+      if (raw.days && typeof raw.days === "object") Object.keys(raw.days).forEach(function (k) { if (/^\d{4}-\d\d-\d\d$/.test(k) && typeof raw.days[k] === "string") D.days[k] = raw.days[k]; });
+      if (raw.dirty && typeof raw.dirty === "object") Object.keys(raw.dirty).forEach(function (k) { if (/^\d{4}-\d\d-\d\d$/.test(k)) D.dirty[k] = 1; });
+      if (raw.sheet && typeof raw.sheet.id === "string") D.sheet = { email: String(raw.sheet.email || ""), id: raw.sheet.id, year: String(raw.sheet.year || ""), name: String(raw.sheet.name || "") };
+    }
+  } catch (e) {}
+  try {
+    var rawV = JSON.parse(localStorage.getItem(SET) || "null");
+    if (rawV && typeof rawV === "object") {
+      if (Array.isArray(rawV.phrases)) V.phrases = rawV.phrases.filter(function (p) { return typeof p === "string" && p.trim(); }).map(function (p) { return p.trim().slice(0, 40); }).slice(0, 30);
+      if (+rawV.font >= 1 && +rawV.font <= 12) V.font = Math.round(+rawV.font);
+      V.dark = !!rawV.dark;
+    }
+  } catch (e) {}
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  function keepV() { try { localStorage.setItem(SET, JSON.stringify(V)); } catch (e) {} }
+
+  /* ---- lines ---- */
+  // one line = one item; a line starting with "-" (or a space) belongs to the item above and gets no number
+  function items(text) {
+    var out = [], n = 0;
+    String(text || "").split(/\r?\n/).forEach(function (line) {
+      if (!line.trim()) return;
+      var sub = /^(\s+|\s*[-–·•]\s*)/.test(line) && out.length > 0;
+      var t = line.trim();
+      if (sub) t = t.replace(/^[-–·•]\s*/, "");
+      else { t = t.replace(/^\d{1,2}\s*[.)]\s*/, ""); n++; }
+      if (t) out.push({ n: sub ? 0 : n, t: t });
+      else if (!sub) n--;
+    });
+    return out;
+  }
+  function listHtml(text) {
+    return items(text).map(function (it) {
+      return it.n ? "<li><i>" + it.n + ".</i><span>" + esc(it.t) + "</span></li>" : '<li class="is-sub"><span>- ' + esc(it.t) + "</span></li>";
+    }).join("");
+  }
+  function plain(date, text) {
+    return "[" + short(date) + " 알림장]\n" + items(text).map(function (it) { return it.n ? it.n + ". " + it.t : "   - " + it.t; }).join("\n");
+  }
+
+  /* ---- Google: the sheet ---- */
+  var st = { state: "idle", err: "", saved: 0 };     // state: idle | busy
+  var syncP = null, again = false, saveT = 0;
+  function user() { return window.TTAuth ? TTAuth.user() : null; }
+  function linked() { return !!(user() && window.TTDrive && TTDrive.ready()); }
+  function fail(code, status) { var e = new Error(code); e.code = code; e.status = status || 0; return e; }
+  async function call(url, opts) {
+    var t = TTAuth.tokenFor(SCOPES);
+    if (!t) throw fail("auth");
+    opts = opts || {};
+    opts.headers = Object.assign({ Authorization: "Bearer " + t }, opts.body ? { "Content-Type": "application/json; charset=UTF-8" } : {}, opts.headers || {});
+    var r;
+    try { r = await fetch(url, opts); } catch (e) { throw fail("network"); }
+    if (r.status === 401) { TTAuth.dropToken(); throw fail("auth", 401); }
+    if (!r.ok) {
+      var txt = ""; try { txt = await r.text(); } catch (e) {}
+      if (r.status === 403 && /SERVICE_DISABLED|has not been used in project|accessNotConfigured/i.test(txt)) throw fail("apioff", 403);
+      if (r.status === 403 && /insufficient|ACCESS_TOKEN_SCOPE/i.test(txt)) { TTAuth.dropToken(); throw fail("auth", 403); }
+      if (r.status === 404) throw fail("notfound", 404);
+      if (r.status === 429) throw fail("busy", 429);
+      throw fail("api", r.status);
+    }
+    return r.json();
+  }
+  function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+
+  async function sheetName(year) {
+    var label = "";
+    try { if (window.TTClass && TTClass.label) label = await TTClass.label(); } catch (e) {}
+    return label ? label + " 알림장" : year + "학년도 알림장";
+  }
+  async function classYear() {
+    try { if (window.TTClass && TTClass.year) return (await TTClass.year()) || schoolYear(); } catch (e) {}
+    return schoolYear();
+  }
+  async function findSheet(year) {
+    var j = await call(DRIVE + "/files?" + qs({
+      q: "appProperties has { key='ttool' and value='notice' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
+      fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
+    }));
+    return (j.files || [])[0] || null;
+  }
+  async function createSheet(year) {
+    var name = await sheetName(year);
+    var cell = function (v) { return { userEnteredValue: { stringValue: v }, userEnteredFormat: { textFormat: { bold: true }, backgroundColor: { red: .93, green: .92, blue: 1 } } }; };
+    var j = await call(SHEETS + "?fields=spreadsheetId", { method: "POST", body: JSON.stringify({
+      properties: { title: name, locale: "ko_KR", timeZone: "Asia/Seoul" },
+      sheets: [{
+        properties: { title: "알림장", gridProperties: { rowCount: 2000, columnCount: 3, frozenRowCount: 1 } },
+        data: [{ startRow: 0, startColumn: 0, rowData: [{ values: HEAD.map(cell) }], columnMetadata: [{ pixelSize: 110 }, { pixelSize: 56 }, { pixelSize: 640 }] }]
+      }]
+    }) });
+    await call(DRIVE + "/files/" + encodeURIComponent(j.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "notice", year: year } }) });
+    return { id: j.spreadsheetId, name: name };
+  }
+  async function ensureSheet() {
+    var u = user(), year = await classYear();
+    if (D.sheet && D.sheet.email === u.email && D.sheet.year === year) return D.sheet.id;
+    var f = await findSheet(year);
+    var made = f ? null : await createSheet(year);
+    D.sheet = { email: u.email, id: f ? f.id : made.id, year: year, name: f ? f.name : made.name };
+    keep();
+    if (made) toast("내 드라이브에 \"" + made.name + "\" 시트를 만들었습니다.");
+    return D.sheet.id;
+  }
+  // "2026-12-18", "2026. 12. 18", "12/18" ... -> "2026-12-18" (or "")
+  function readDate(v, year) {
+    var m = String(v == null ? "" : v).match(/\d+/g);
+    if (!m) return "";
+    var y, mo, d;
+    if (m.length >= 3) { y = +m[0]; mo = +m[1]; d = +m[2]; if (y < 100) y += 2000; }
+    else if (m.length === 2) { mo = +m[0]; d = +m[1]; y = mo >= 3 ? +year : +year + 1; }
+    else return "";
+    if (!(y > 2000 && y < 2200 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return "";
+    return y + "-" + pad(mo) + "-" + pad(d);
+  }
+  async function readSheet(id, year) {
+    var j = await call(SHEETS + "/" + encodeURIComponent(id) + "/values/" + encodeURIComponent("A2:C") + "?valueRenderOption=FORMATTED_VALUE");
+    var days = {}, last = "";
+    (j.values || []).forEach(function (row) {
+      var text = String(row[2] == null ? "" : row[2]).replace(/\s*\r?\n\s*/g, " ");
+      var date = readDate(row[0], year) || last;
+      if (!date || !text.trim()) { if (date) last = date; return; }
+      last = date;
+      // a row whose number cell is empty and that starts with "-" stays a sub line
+      (days[date] = days[date] || []).push(text.replace(/\s+$/, ""));
+    });
+    Object.keys(days).forEach(function (k) { days[k] = days[k].join("\n"); });
+    readSheet.rows = (j.values || []).length;
+    return days;
+  }
+  function rowsOf(days) {
+    var rows = [];
+    Object.keys(days).sort().forEach(function (date) {
+      items(days[date]).forEach(function (it) { rows.push([date, it.n ? String(it.n) : "", it.n ? it.t : "- " + it.t]); });
+    });
+    return rows;
+  }
+  // One request writes every row and blanks the rows left over from before, so a failure cannot leave half of it.
+  async function writeSheet(id, days, before) {
+    var rows = rowsOf(days), sid = encodeURIComponent(id);
+    while (rows.length < before) rows.push(["", "", ""]);
+    var meta = await call(SHEETS + "/" + sid + "?fields=" + encodeURIComponent("sheets(properties(sheetId,index,gridProperties(rowCount)))"));
+    var first = (meta.sheets || []).sort(function (a, b) { return a.properties.index - b.properties.index; })[0];
+    var have = first ? first.properties.gridProperties.rowCount : 1000;
+    if (first && rows.length + 2 > have) {
+      await call(SHEETS + "/" + sid + ":batchUpdate", { method: "POST", body: JSON.stringify({ requests: [{ appendDimension: { sheetId: first.properties.sheetId, dimension: "ROWS", length: rows.length + 2 - have + 500 } }] }) });
+    }
+    if (rows.length) {
+      await call(SHEETS + "/" + sid + "/values/" + encodeURIComponent("A2:C" + (rows.length + 1)) + "?valueInputOption=RAW", { method: "PUT", body: JSON.stringify({ values: rows }) });
+    }
+  }
+
+  // Read the sheet, put in the days changed here, write back when there was something to send.
+  async function syncOnce() {
+    var id = await ensureSheet(), remote;
+    try { remote = await readSheet(id, D.sheet.year); }
+    catch (e) {
+      if (e.code !== "notfound") throw e;
+      D.sheet = null; keep();                      // the sheet was deleted: find or make another
+      id = await ensureSheet(); remote = await readSheet(id, D.sheet.year);
+    }
+    var sent = {}, any = false;
+    Object.keys(D.dirty).forEach(function (date) {
+      var text = D.days[date] || "";
+      sent[date] = text; any = true;
+      if (items(text).length) remote[date] = text; else delete remote[date];
+    });
+    var before = readSheet.rows || 0;
+    if (any) await writeSheet(id, remote, before);
+    // what the sheet holds now becomes the copy here; days edited while we were sending stay as they are
+    var next = {};
+    Object.keys(remote).forEach(function (date) { next[date] = remote[date]; });
+    Object.keys(D.dirty).forEach(function (date) {
+      if ((D.days[date] || "") !== sent[date]) next[date] = D.days[date] || "";
+      else delete D.dirty[date];
+    });
+    D.days = next;
+    keep();
+  }
+  function sync() {
+    if (!linked()) return Promise.resolve();
+    if (syncP) { again = true; return syncP; }
+    st.state = "busy"; st.err = ""; drawSync(); drawSave();
+    syncP = syncOnce().then(function () { st.saved = Date.now(); }, function (e) {
+      st.err = (e && e.code) || "api";
+    }).then(function () {
+      syncP = null; st.state = "idle";
+      drawAll(true);
+      if (again && !st.err) { again = false; return sync(); }
+      again = false;
+    });
+    return syncP;
+  }
+  function connect() {
+    if (!window.TTDrive) return;
+    TTDrive.connect().then(function () { return sync(); }, function () {});
+  }
+
+  /* ---- the screen ---- */
+  var cur = today(), calY = 0, calM = 0, phEdit = false, started = false;
+  function setCal(date) { var d = fromIso(date); calY = d.getFullYear(); calM = d.getMonth(); }
+  setCal(cur);
+
+  var SHEET_ICO = '<span class="nt-sync-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></span>';
+  function sheetLink() { return D.sheet ? "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(D.sheet.id) + "/edit" : ""; }
+  function drawSync() {
+    var box = $("ntSync"), u = user(), cls = "nt-sync", h = SHEET_ICO;
+    var pending = Object.keys(D.dirty).length;
+    if (!window.TTAuth || !window.TTDrive) {
+      h += '<div class="nt-sync-txt"><b>이 기기에만 저장됩니다</b><small>구글 로그인 기능을 불러오지 못했습니다.</small></div>';
+    } else if (!u) {
+      cls += " is-off";
+      h += '<div class="nt-sync-txt"><b>구글로 로그인하면 알림장이 내 구글 시트에 차곡차곡 쌓입니다</b><small>지금은 이 기기에만 저장됩니다. 로그인하면 다른 기기에서도 이어 쓰고, 1년 치 알림장을 시트 한 장으로 모아 볼 수 있습니다.</small></div>' +
+        '<div class="nt-sync-acts"><button type="button" class="btn primary" data-nt="connect">구글 로그인하고 시트에 저장</button></div>';
+    } else if (!linked()) {
+      cls += " is-off";
+      h += '<div class="nt-sync-txt"><b>구글 시트에 연결해 주세요</b><small>' + (pending ? "아직 시트로 보내지 않은 날이 " + pending + "일 있습니다. " : "") + '버튼을 누르면 내 구글 시트에서 알림장을 불러오고, 쓰는 대로 시트에 저장합니다.</small></div>' +
+        '<div class="nt-sync-acts"><button type="button" class="btn primary" data-nt="connect">구글 시트 연결</button>' + (D.sheet && D.sheet.email === u.email ? '<a class="btn" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>";
+    } else if (st.err) {
+      cls += " is-err";
+      var msg = st.err === "apioff" ? "구글 시트 기능이 아직 켜져 있지 않습니다. 사이트 관리자가 구글 클라우드에서 Google Sheets API를 사용 설정해야 합니다." :
+        st.err === "network" ? "인터넷 연결을 확인해 주세요. 쓴 내용은 이 기기에 남아 있습니다." :
+        st.err === "auth" ? "구글 연결이 끊겼습니다. 다시 연결해 주세요." :
+        st.err === "busy" ? "요청이 많아 잠시 멈췄습니다. 잠시 뒤 다시 해 주세요." : "구글 시트에 저장하지 못했습니다. 쓴 내용은 이 기기에 남아 있습니다.";
+      h += '<div class="nt-sync-txt"><b>구글 시트에 저장하지 못했습니다</b><small>' + msg + '</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-nt="' + (st.err === "auth" ? "connect" : "retry") + '">다시 시도</button></div>';
+    } else {
+      cls += " is-on";
+      h += '<div class="nt-sync-txt"><b>내 구글 시트에 저장 중</b><small>' + esc(D.sheet ? D.sheet.name : "알림장 시트") + (st.state === "busy" ? " · 주고받는 중..." : "") + '</small></div>' +
+        '<div class="nt-sync-acts">' + (D.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + '<button type="button" class="btn" data-nt="retry">새로 불러오기</button></div>';
+    }
+    box.className = cls; box.innerHTML = h;
+  }
+  function drawSave() {
+    var el = $("ntSave"), dirty = !!D.dirty[cur];
+    el.className = "nt-save";
+    if (!linked()) { el.textContent = (D.days[cur] || "").trim() ? "이 기기에 저장됨" : ""; return; }
+    if (st.err) { el.textContent = "시트에 저장하지 못함 (이 기기에는 저장됨)"; el.classList.add("is-err"); }
+    else if (st.state === "busy" || dirty) el.textContent = "시트에 저장하는 중...";
+    else if ((D.days[cur] || "").trim()) { el.textContent = "구글 시트에 저장됨"; el.classList.add("is-ok"); }
+    else el.textContent = "";
+  }
+  function drawDay() {
+    var t = today();
+    $("ntDay").innerHTML = esc(nice(cur)) + (cur === t ? "<small>오늘</small>" : "");
+    $("ntDate").value = cur;
+    $("ntBring").hidden = cur === t || !items(D.days[cur]).length;
+  }
+  function drawCal() {
+    $("ntCalTitle").textContent = calY + "년 " + (calM + 1) + "월";
+    var h = WEEK.map(function (w) { return "<span>" + w + "</span>"; }).join("");
+    var first = new Date(calY, calM, 1).getDay(), last = new Date(calY, calM + 1, 0).getDate(), t = today();
+    for (var i = 0; i < first; i++) h += "<i></i>";
+    for (var d = 1; d <= last; d++) {
+      var k = calY + "-" + pad(calM + 1) + "-" + pad(d), has = items(D.days[k]).length > 0;
+      h += '<button type="button" data-day="' + k + '" class="' + (has ? "has " : "") + (k === t ? "is-today " : "") + (k === cur ? "is-sel" : "") + '" aria-label="' + (calM + 1) + "월 " + d + "일" + (has ? ", 알림장 있음" : "") + '"' + (k === cur ? ' aria-current="date"' : "") + ">" + d + "</button>";
+    }
+    $("ntCal").innerHTML = h;
+  }
+  function drawFound() {
+    var q = $("ntSearch").value.trim(), box = $("ntFound");
+    if (!q) { box.innerHTML = ""; return; }
+    var low = q.toLowerCase(), h = "", n = 0;
+    Object.keys(D.days).sort().reverse().forEach(function (date) {
+      if (n >= 60) return;
+      var hit = items(D.days[date]).filter(function (it) { return it.t.toLowerCase().indexOf(low) >= 0; });
+      if (!hit.length) return;
+      n++;
+      h += '<button type="button" data-day="' + date + '"><b>' + esc(date.slice(0, 4) + "년 " + nice(date)) + "</b>" + hit.slice(0, 4).map(function (it) {
+        var i = it.t.toLowerCase().indexOf(low);
+        return "<span>" + esc(it.t.slice(0, i)) + "<mark>" + esc(it.t.slice(i, i + q.length)) + "</mark>" + esc(it.t.slice(i + q.length)) + "</span>";
+      }).join("") + "</button>";
+    });
+    box.innerHTML = h || "<p>찾는 낱말이 들어간 알림장이 없습니다.</p>";
+  }
+  function drawPhrases() {
+    $("ntPhrases").innerHTML = V.phrases.map(function (p, i) {
+      return '<button type="button" class="nt-ph' + (phEdit ? " is-del" : "") + '" data-ph="' + i + '"' + (phEdit ? ' aria-label="' + esc(p) + ' 지우기"' : "") + ">" + esc(p) + (phEdit ? " ✕" : "") + "</button>";
+    }).join("") || '<span class="nt-hint">문구가 없습니다. "문구 고치기"로 넣어 보세요.</span>';
+    $("ntPhAdd").hidden = !phEdit;
+    $("ntPhEdit").textContent = phEdit ? "고치기 끝" : "문구 고치기";
+    $("ntPhEdit").setAttribute("aria-pressed", phEdit ? "true" : "false");
+  }
+  function drawBig() {
+    var box = $("ntBigView");
+    if (!box.classList.contains("is-open")) return;
+    $("ntBigTitle").textContent = nice(cur) + " 알림장";
+    $("ntBigList").innerHTML = listHtml(D.days[cur]) || '<li class="nt-big-empty">아직 쓴 내용이 없습니다.</li>';
+    box.style.fontSize = "clamp(" + (14 + V.font * 2.4) + "px, " + (1.1 + V.font * 0.42) + "vw, " + (30 + V.font * 12) + "px)";
+    box.classList.toggle("is-dark", V.dark);
+    $("ntBigDark").setAttribute("aria-pressed", V.dark ? "true" : "false");
+  }
+  // fromSheet: fresh values came in; show them unless the teacher is typing this day right now
+  function drawAll(fromSheet) {
+    var ta = $("ntText");
+    if (!fromSheet || !D.dirty[cur]) { if (ta.value !== (D.days[cur] || "")) ta.value = D.days[cur] || ""; }
+    drawSync(); drawSave(); drawDay(); drawCal(); drawFound(); drawBig();
+  }
+
+  function go(date) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(date)) return;
+    cur = date; setCal(cur);
+    $("ntText").value = D.days[cur] || "";
+    drawSave(); drawDay(); drawCal(); drawBig();
+  }
+  function shift(n) { var d = fromIso(cur); d.setDate(d.getDate() + n); go(iso(d)); }
+  function later() { clearTimeout(saveT); saveT = setTimeout(function () { if (Object.keys(D.dirty).length) sync(); }, 1500); }
+  function edited() {
+    var v = $("ntText").value;
+    if ((D.days[cur] || "") === v) return;
+    if (v.trim()) D.days[cur] = v; else if (linked() || D.sheet) D.days[cur] = ""; else delete D.days[cur];
+    D.dirty[cur] = 1;
+    if (!v.trim() && !linked() && !D.sheet) delete D.dirty[cur];
+    keep();
+    drawSave(); drawDay(); drawCal(); drawBig();
+    if (linked()) later();
+  }
+  function addLine(text) {
+    var ta = $("ntText"), v = ta.value;
+    ta.value = v + (v && !/\n$/.test(v) ? "\n" : "") + text;
+    edited();
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  }
+
+  $("ntText").addEventListener("input", edited);
+  $("ntDate").addEventListener("change", function () { if (this.value) go(this.value); else this.value = cur; });
+  $("ntPrev").addEventListener("click", function () { shift(-1); });
+  $("ntNext").addEventListener("click", function () { shift(1); });
+  $("ntToday").addEventListener("click", function () { go(today()); });
+  $("ntCalPrev").addEventListener("click", function () { if (--calM < 0) { calM = 11; calY--; } drawCal(); });
+  $("ntCalNext").addEventListener("click", function () { if (++calM > 11) { calM = 0; calY++; } drawCal(); });
+  $("ntCal").addEventListener("click", function (e) { var b = e.target.closest("[data-day]"); if (b) go(b.dataset.day); });
+  $("ntFound").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-day]"); if (!b) return;
+    go(b.dataset.day);
+    $("ntDay").scrollIntoView({ block: "center" });
+  });
+  $("ntSearch").addEventListener("input", drawFound);
+  $("ntSync").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-nt]"); if (!b) return;
+    if (b.dataset.nt === "connect") connect(); else sync();
+  });
+  ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
+    $("ntSync").addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-nt="connect"]') && window.TTDrive) TTDrive.preload(); }, { passive: true });
+  });
+  $("ntPhrases").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ph]"); if (!b) return;
+    var i = +b.dataset.ph;
+    if (phEdit) { V.phrases.splice(i, 1); keepV(); drawPhrases(); }
+    else addLine(V.phrases[i]);
+  });
+  $("ntPhEdit").addEventListener("click", function () { phEdit = !phEdit; drawPhrases(); if (phEdit) $("ntPhIn").focus(); });
+  $("ntPhAdd").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("ntPhIn").value.trim();
+    if (!v) return;
+    if (V.phrases.indexOf(v) >= 0) { toast("이미 있는 문구입니다."); return; }
+    if (V.phrases.length >= 30) { toast("문구는 30개까지 넣을 수 있습니다."); return; }
+    V.phrases.push(v); keepV(); $("ntPhIn").value = ""; drawPhrases();
+  });
+  $("ntBring").addEventListener("click", function () {
+    var from = D.days[cur] || "", t = today();
+    var base = D.days[t] || "";
+    D.days[t] = base + (base && !/\n$/.test(base) ? "\n" : "") + from;
+    D.dirty[t] = 1; keep();
+    go(t);
+    if (linked()) later();
+    toast("오늘 알림장에 넣었습니다.");
+  });
+  $("ntCopy").addEventListener("click", function () {
+    if (!items(D.days[cur]).length) { toast("복사할 내용이 없습니다."); return; }
+    var text = plain(cur, D.days[cur]);
+    var done = function () { toast("복사했습니다. 붙여 넣어 쓰세요."); };
+    var old = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.cssText = "position:fixed;left:-999px;top:0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      if (ok) done(); else toast("복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, old); else old();
+  });
+  $("ntPrint").addEventListener("click", function () {
+    if (!items(D.days[cur]).length) { toast("인쇄할 내용이 없습니다."); return; }
+    var box = document.querySelector("body > .nt-print");
+    if (!box) { box = document.createElement("div"); box.className = "nt-print"; document.body.appendChild(box); }
+    box.innerHTML = "<h3>" + esc(nice(cur)) + " 알림장</h3><ol>" + listHtml(D.days[cur]) + "</ol>";
+    document.body.classList.add("nt-printing");
+    var off = function () { document.body.classList.remove("nt-printing"); window.removeEventListener("afterprint", off); };
+    window.addEventListener("afterprint", off);
+    window.print();
+    setTimeout(off, 1000);
+  });
+
+  /* ---- big view ---- */
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function openBig() {
+    var box = $("ntBigView");
+    box.classList.add("is-open");
+    drawBig();
+    var req = box.requestFullscreen || box.webkitRequestFullscreen;
+    if (req) { try { var p = req.call(box); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    $("ntBigClose").focus();
+  }
+  function closeBig() {
+    var box = $("ntBigView");
+    if (!box.classList.contains("is-open")) return;
+    box.classList.remove("is-open");
+    if (fsEl() === box) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+    $("ntBig").focus();
+  }
+  $("ntBig").addEventListener("click", openBig);
+  $("ntBigClose").addEventListener("click", closeBig);
+  $("ntBigPlus").addEventListener("click", function () { if (V.font < 12) { V.font++; keepV(); drawBig(); } });
+  $("ntBigMinus").addEventListener("click", function () { if (V.font > 1) { V.font--; keepV(); drawBig(); } });
+  $("ntBigDark").addEventListener("click", function () { V.dark = !V.dark; keepV(); drawBig(); });
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (!fsEl() && $("ntBigView").classList.contains("is-open") && bigWasFull) closeBig(); bigWasFull = fsEl() === $("ntBigView"); });
+  });
+  var bigWasFull = false;
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("ntBigView").classList.contains("is-open")) closeBig(); });
+
+  /* ---- start only when the screen is opened ---- */
+  function enter() {
+    if (location.hash.slice(1) !== PANEL) { closeBig(); return; }
+    if (!started) {
+      started = true;
+      drawPhrases();
+      if (window.TTAuth) TTAuth.onChange(function () { st.err = ""; drawAll(true); });
+    }
+    cur = today(); setCal(cur);
+    drawAll(false);
+    if (linked()) sync();
+  }
+  window.addEventListener("hashchange", enter);
+  // coming back to the tab: pick up changes made in the sheet or on another device
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && location.hash.slice(1) === PANEL && linked() && !syncP) sync();
+  });
+  enter();
 })();
 </script>
 <script>
