@@ -1252,13 +1252,36 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 .fs-why { margin: 0; color: var(--muted); font-size: 13.5px; }
 .fs-faces { margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
 .fs-faces b { color: var(--fg); font-weight: 600; }
+.fs-opt { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--sunken); color: var(--muted); font-size: 12px; font-weight: 500; vertical-align: middle; }
+.fs-trow { display: grid; grid-template-columns: minmax(5em, 9em) minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; }
+.fs-cls { display: grid; grid-template-columns: 90px minmax(0, 1fr) 80px 80px; gap: 10px; }
+.fs-cls label { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; color: var(--muted); }
+.fs-cls .fs-in { width: 100%; min-width: 0; }
+.fs-clsname { margin: 12px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.fs-clsname b { color: var(--fg); }
+@media (max-width: 640px) { .fs-cls { grid-template-columns: 1fr 1fr 1fr; } .fs-cls .wide { grid-column: 1 / -1; grid-row: 1; } }
+.fs-pv svg .fs-face { cursor: pointer; fill: transparent; }
+.fs-pv svg text { pointer-events: none; }
+.fs-pv svg .fs-face:hover { fill: rgba(108, 76, 245, .18); }
+.fs-faces li { padding: 1px 0; }
+.fs-faces li.is-on { color: var(--fg); }
+.fs-edit { margin-left: 4px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent-dark); font: inherit; font-size: 12px; cursor: pointer; }
+.fs-edit:hover { border-color: var(--accent); }
+.fs-refdone { margin-left: 4px; color: var(--ok); font-size: 12px; }
+.fs-hint { margin: 0; color: var(--muted); font-size: 12.5px; }
+.fs-pick { align-self: stretch; padding: 12px; border: 1px solid var(--accent); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+.fs-pick-head { display: flex; align-items: center; gap: 10px; }
+.fs-pick-head img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
+.fs-pick-head strong { flex: 1; font-size: 14px; }
+.fs-pick-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.fs-pick-list .btn.is-on { border-color: var(--ok); background: #ebf9f3; color: var(--ok); font-weight: 700; }
 .fs-vote { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .fs-vote .btn.is-on[data-fs-vote="ok"] { border-color: var(--ok); background: #ebf9f3; color: var(--ok); font-weight: 700; }
 .fs-vote .btn.is-on[data-fs-vote="bad"] { border-color: var(--err); background: #fdeeed; color: var(--err); font-weight: 700; }
 .fs-item.err .fs-why { color: var(--err); }
 @media (max-width: 640px) {
   .fs-card { padding: 18px 16px; }
-  .fs-st { grid-template-columns: minmax(0, 1fr) auto; }
+  .fs-st, .fs-trow { grid-template-columns: minmax(0, 1fr) auto; }
   .fs-refs { grid-column: 1 / -1; grid-row: 2; }
   .fs-item { grid-template-columns: minmax(0, 1fr); }
 }
@@ -2594,7 +2617,8 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     </div>
 
     <ul class="foot">
-      <li>"구글 드라이브에 저장"을 누르면 내 드라이브에 "TeachersTool 학급 사진" 폴더를 만들고, 그 안의 학생 이름 폴더, "단체 사진", "확인 필요" 폴더에 원본 사진을 넣습니다. 같은 이름의 사진이 이미 있는 폴더는 건너뜁니다.</li>
+      <li>"구글 드라이브에 저장"을 누르면 내 드라이브에 학급 사진 폴더를 만들고(이름은 "내 학급"의 학급 정보를 따르며, 비어 있으면 "TeachersTool 학급 사진"), 그 안의 학생 이름 폴더, "단체 사진", "확인 필요" 폴더에 원본 사진을 넣습니다. 같은 이름의 사진이 이미 있는 폴더는 건너뜁니다.</li>
+      <li>결과가 틀렸거나 확실하지 않으면 사진 속 얼굴 테두리나 "수정"을 눌러 누구인지 직접 고를 수 있습니다. 직접 고른 얼굴은 그 학생 폴더로 가고, "기준 사진에 추가"를 누르면 다음부터 그 얼굴을 더 잘 알아봅니다.</li>
       <li>사진마다 결과가 맞는지 "맞음" 또는 "틀림"을 눌러 두면, 위쪽에 정확도가 계산됩니다. "틀림"으로 표시한 사진은 "확인 필요"에만 저장합니다. 일치 기준을 바꾸면 이미 올린 사진도 바로 다시 분류합니다.</li>
       <li>한 명만 찍힌 사진은 그 학생에게, 여러 명이 찍힌 사진은 알아본 학생 각자에게 갑니다. 긴가민가한 얼굴이 있거나 아무도 알아보지 못한 사진은 "확인 필요"에도 넣습니다. 등록하지 않은 얼굴은 무시합니다.</li>
       <li>옆모습, 마스크, 흔들린 사진, 멀리서 작게 찍힌 얼굴은 알아보지 못할 수 있습니다. 학생 얼굴은 자라면서 달라지므로 기준 사진은 학기마다 새로 넣는 것이 좋습니다.</li>
@@ -2612,6 +2636,18 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     <div class="note fs-consent"><strong>학생·보호자 동의를 받은 학급에서만 사용하세요.</strong> 얼굴 인식은 이 기기 안에서만 합니다. 명단은 이 기기에 보관하고, 구글 드라이브에 연결하면 내 구글 드라이브에도 보관합니다.</div>
     <p class="fs-status" data-fs-status role="status" hidden></p>
     <div class="fs-card">
+      <h3>학급 정보</h3>
+      <p class="fs-help">구글 드라이브에 사진을 저장할 때 폴더 이름으로 씁니다. 비워 두어도 됩니다.</p>
+      <div class="fs-cls">
+        <label><span>학년도</span><input type="text" class="fs-in" id="fsClsYear" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <label class="wide"><span>학교</span><input type="text" class="fs-in" id="fsClsSchool" maxlength="20" placeholder="예: 깨비초" autocomplete="off"></label>
+        <label><span>학년</span><input type="text" class="fs-in" id="fsClsGrade" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <label><span>반</span><input type="text" class="fs-in" id="fsClsKlass" maxlength="8" autocomplete="off"></label>
+      </div>
+      <p class="fs-clsname">드라이브 폴더 이름: <b id="fsClsName"></b></p>
+      <p class="fs-help" id="fsClsHint">학교, 학년, 반을 넣으면 "2026학년도 OO초 O학년 O반 학급사진"처럼 바뀝니다.</p>
+    </div>
+    <div class="fs-card">
       <h3>학생 등록</h3>
       <p class="fs-help">이름을 넣은 뒤, 학생마다 얼굴이 정면으로 또렷하게 보이는 사진을 3~5장 넣어 주세요. 한 사진에 여러 명이 있으면 가장 크게 찍힌 얼굴을 씁니다.</p>
       <form class="fs-add" id="fsAddForm">
@@ -2626,6 +2662,11 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
         <button type="button" class="btn ghost small" id="fsReset" hidden>등록 정보 모두 지우기</button>
       </div>
       <input type="file" id="fsRefInput" multiple accept="image/*" hidden>
+    </div>
+    <div class="fs-card">
+      <h3>선생님 얼굴 <small class="fs-opt">선택</small></h3>
+      <p class="fs-help">넣지 않아도 됩니다. 선생님 얼굴을 넣어 두면 선생님이 찍힌 사진을 "선생님" 폴더에도 넣고, 학생으로 잘못 알아보는 일이 줄어듭니다.</p>
+      <div class="fs-trow" id="fsTeacher"></div>
     </div>
     <div><a class="btn primary" href="#facesort">학급 사진 분류로 가기</a></div>
     <ul class="foot">
@@ -11252,6 +11293,11 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     var m = multipart(meta, blob, type);
     return (await (await call(UP + "/files?uploadType=multipart&fields=id", { method: "POST", headers: { "Content-Type": m.type }, body: m.body })).json()).id;
   }
+  async function rename(id, name) {
+    await call(API + "/files/" + encodeURIComponent(id) + "?fields=id", {
+      method: "PATCH", headers: { "Content-Type": "application/json; charset=UTF-8" }, body: JSON.stringify({ name: name })
+    });
+  }
   async function copy(id, name, parent) {
     var r = await call(API + "/files/" + encodeURIComponent(id) + "/copy?fields=id", {
       method: "POST", headers: { "Content-Type": "application/json; charset=UTF-8" },
@@ -11283,7 +11329,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 
   window.TTDrive = {
     ready: ready, connect: connect, preload: function () { TTAuth.preload(); },
-    ensureFolder: ensureFolder, alive: alive, listNames: listNames, upload: upload, copy: copy,
+    ensureFolder: ensureFolder, alive: alive, listNames: listNames, upload: upload, copy: copy, rename: rename,
     readAppJson: readAppJson, writeAppJson: writeAppJson,
     folderLink: function (id) { return "https://drive.google.com/drive/folders/" + encodeURIComponent(id); }
   };
@@ -11358,11 +11404,14 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   var S = {
     owner: null,          // "guest" or the logged-in e-mail; null until the roster is loaded
     students: [],         // { id, name, refs: [{ d: Float32Array(128), thumb: dataURL }] }
+    teacher: { id: 0, name: "선생님", refs: [], teacher: true },   // optional: the teacher's own face, kept apart from the students
     groupMin: 9,
     level: "strict",
     t: 0,                 // when the roster last changed (ms); the newer of this device and Drive wins
     synced: false,        // this device has exchanged the roster with Drive before
     rootId: "",           // the Drive folder the photos go to
+    rootName: "", rootYear: "",   // the name that folder has now, and the school year it was made for
+    cls: { year: "", school: "", grade: "", klass: "" },   // class details, used for the folder name
     drive: { on: false, id: null, err: "" },
     saving: false,
     photos: [],           // { id, name, file, saved, state: "wait"|"work"|"done"|"err", msg, pv, pw, ph, faces: [{ x, y, w, h, d }], vote }
@@ -11372,29 +11421,61 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   function ownerNow() { var u = window.TTAuth && TTAuth.user(); return u && u.email ? u.email.toLowerCase() : "guest"; }
   function key() { return "facesort:" + S.owner; }
 
-  var RFILE = "class-roster.json", ROOT_NAME = "TeachersTool 학급 사진", GROUP = "단체 사진", REVIEW = "확인 필요";
+  var RFILE = "class-roster.json", ROOT_NAME = "TeachersTool 학급 사진", GROUP = "단체 사진", REVIEW = "확인 필요", TEACHER = "선생님";
+  function readRefs(list) {
+    return (Array.isArray(list) ? list : []).filter(function (r) { return r && r.d && r.d.length === 128; })
+      .map(function (r) { return { d: new Float32Array(r.d), thumb: String(r.thumb || "") }; }).slice(0, MAX_REFS);
+  }
   function readStudents(list) {
     var out = [];
     (Array.isArray(list) ? list : []).forEach(function (st) {
-      if (!st || typeof st.name !== "string" || !st.name.trim()) return;
-      var refs = (Array.isArray(st.refs) ? st.refs : []).filter(function (r) { return r && r.d && r.d.length === 128; })
-        .map(function (r) { return { d: new Float32Array(r.d), thumb: String(r.thumb || "") }; });
-      out.push({ id: seq++, name: st.name.trim().slice(0, 20), refs: refs.slice(0, MAX_REFS) });
+      if (!st || typeof st.name !== "string" || !st.name.trim() || st.name.trim() === TEACHER) return;
+      out.push({ id: seq++, name: st.name.trim().slice(0, 20), refs: readRefs(st.refs) });
     });
     return out.slice(0, 60);
   }
+  function readTeacher(v) { return { id: seq++, name: TEACHER, refs: readRefs(v && v.teacher && v.teacher.refs), teacher: true }; }
+  function writeRefs(refs) {
+    return refs.map(function (r) { return { d: Array.prototype.map.call(r.d, function (x) { return Math.round(x * 1e5) / 1e5; }), thumb: r.thumb }; });
+  }
+  // everyone a face can belong to: the students, then the teacher
+  function people() { return S.students.concat([S.teacher]); }
+  function known(st) { return st === S.teacher || S.students.indexOf(st) >= 0; }
   function readSettings(v) {
     if (v.groupMin >= 2 && v.groupMin <= 60) S.groupMin = Math.round(v.groupMin);
     if (LEVELS[v.level]) S.level = v.level;
+    if (v.cls && typeof v.cls === "object") S.cls = cleanCls(v.cls);
+  }
+  // the school year starts in March: January and February still belong to the year before
+  function schoolYear() { var d = new Date(); return String(d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1); }
+  function cleanCls(c) {
+    var t = function (v, n) { return String(v == null ? "" : v).replace(/[\\\/:*?"<>|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); };
+    return {
+      year: t(c.year, 4).replace(/\D/g, ""), school: t(c.school, 20),
+      grade: t(c.grade, 4).replace(/\s*학년$/, ""), klass: t(c.klass, 8).replace(/\s*반$/, "")
+    };
+  }
+  function hasCls() { return !!(S.cls.school || S.cls.grade || S.cls.klass); }
+  // e.g. "2026학년도 OO초 3학년 2반 학급사진"; the plain name until the class details are filled in
+  function rootName() {
+    if (!hasCls()) return ROOT_NAME;
+    var c = S.cls, parts = [(c.year || schoolYear()) + "학년도"];
+    if (c.school) parts.push(c.school);
+    if (c.grade) parts.push(c.grade + "학년");
+    if (c.klass) parts.push(c.klass + "반");
+    return parts.join(" ") + " 학급사진";
+  }
+  function drawCls() {
+    $("fsClsYear").value = S.cls.year || schoolYear();
+    $("fsClsSchool").value = S.cls.school; $("fsClsGrade").value = S.cls.grade; $("fsClsKlass").value = S.cls.klass;
+    $("fsClsName").textContent = rootName();
+    $("fsClsHint").hidden = hasCls();
   }
   function toRecord() {
     return {
-      v: 1, t: S.t, synced: S.synced, rootId: S.rootId, groupMin: S.groupMin, level: S.level,
-      students: S.students.map(function (st) {
-        return { name: st.name, refs: st.refs.map(function (r) {
-          return { d: Array.prototype.map.call(r.d, function (x) { return Math.round(x * 1e5) / 1e5; }), thumb: r.thumb };
-        }) };
-      })
+      v: 1, t: S.t, synced: S.synced, rootId: S.rootId, rootName: S.rootName, rootYear: S.rootYear, cls: S.cls, groupMin: S.groupMin, level: S.level,
+      teacher: { refs: writeRefs(S.teacher.refs) },
+      students: S.students.map(function (st) { return { name: st.name, refs: writeRefs(st.refs) }; })
     };
   }
   function drawSettings() {
@@ -11409,21 +11490,24 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       // logged in for the first time on this device: bring along the roster made before logging in
       if (owner !== "guest" && !(v && Array.isArray(v.students) && v.students.length)) {
         return dbGet("facesort:guest").catch(function () { return null; }).then(function (g) {
-          return g && Array.isArray(g.students) && g.students.length ? { groupMin: g.groupMin, level: g.level, students: g.students, t: Date.now(), carried: true } : v;
+          return g && Array.isArray(g.students) && g.students.length ? { groupMin: g.groupMin, level: g.level, students: g.students, teacher: g.teacher, cls: g.cls, t: Date.now(), carried: true } : v;
         });
       }
       return v;
     }).then(function (v) {
       S.owner = owner;
-      S.students = []; S.t = 0; S.synced = false; S.rootId = "";
+      S.students = []; S.t = 0; S.synced = false; S.rootId = ""; S.rootName = ""; S.rootYear = "";
+      S.cls = { year: "", school: "", grade: "", klass: "" };
+      S.teacher = readTeacher(v);
       S.drive = { on: false, id: null, err: "" };
       if (v && typeof v === "object") {
         readSettings(v);
         S.students = readStudents(v.students);
         S.t = +v.t || 0; S.synced = !!v.synced; S.rootId = typeof v.rootId === "string" ? v.rootId : "";
+        S.rootName = typeof v.rootName === "string" ? v.rootName : ""; S.rootYear = typeof v.rootYear === "string" ? v.rootYear : "";
         if (v.carried) saveLocal();
       }
-      drawSettings(); drawStudents(); drawDrive(); reclassify();
+      drawSettings(); drawCls(); drawStudents(); drawDrive(); reclassify();
       if (owner !== "guest" && window.TTDrive && TTDrive.ready()) return syncRoster();
     });
     return rosterP;
@@ -11460,6 +11544,9 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       drawDrive();
     }, 1200);
   }
+  function rootMeta(rd) {
+    S.rootName = typeof rd.rootName === "string" ? rd.rootName : ""; S.rootYear = typeof rd.rootYear === "string" ? rd.rootYear : "";
+  }
   async function syncRoster() {
     var owner = S.owner;
     if (owner === "guest" || !window.TTDrive || !TTDrive.ready()) return;
@@ -11481,16 +11568,19 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
         if (!S.students.length) { readSettings(rd); push = false; S.t = +rd.t || Date.now(); }
         else S.t = Date.now();
         S.students = S.students.concat(extra).slice(0, 60);
-        if (!S.rootId && typeof rd.rootId === "string") S.rootId = rd.rootId;
+        if (!S.teacher.refs.length) S.teacher = readTeacher(rd);
+        if (!hasCls() && rd.cls && typeof rd.cls === "object") S.cls = cleanCls(rd.cls);
+        if (!S.rootId && typeof rd.rootId === "string") { S.rootId = rd.rootId; rootMeta(rd); }
       } else if (rd && (+rd.t || 0) > S.t) {
         // changed on another device since: take that copy
         readSettings(rd);
-        S.students = readStudents(rd.students);
-        S.t = +rd.t; S.rootId = typeof rd.rootId === "string" ? rd.rootId : S.rootId;
+        S.students = readStudents(rd.students); S.teacher = readTeacher(rd);
+        S.t = +rd.t;
+        if (typeof rd.rootId === "string") { S.rootId = rd.rootId; rootMeta(rd); }
         push = false;
       } else if (!S.t) S.t = Date.now();
       S.synced = true; S.drive.on = true; S.drive.err = "";
-      drawSettings(); drawStudents(); reclassify(); saveLocal();
+      drawSettings(); drawCls(); drawStudents(); reclassify(); saveLocal();
       if (push) pushDrive();
     } catch (e) {
       if (S.owner !== owner) return;
@@ -11529,10 +11619,21 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     return d;
   }
   async function rootFolder() {
-    if (S.rootId) {
-      try { if (await TTDrive.alive(S.rootId)) return S.rootId; } catch (e) { if (e.code !== "api") throw e; }
+    var want = rootName(), yr = hasCls() ? S.cls.year || schoolYear() : "";
+    // the same school year: keep using the folder (renaming it when the class details changed); a new year gets a new folder
+    if (S.rootId && (!S.rootYear || !yr || S.rootYear === yr)) {
+      try {
+        if (await TTDrive.alive(S.rootId)) {
+          if ((S.rootName || ROOT_NAME) !== want) {
+            try { await TTDrive.rename(S.rootId, want); S.rootName = want; S.rootYear = yr; save(); }
+            catch (e) { if (e.code !== "api" && e.code !== "notfound") throw e; }
+          }
+          return S.rootId;
+        }
+      } catch (e) { if (e.code !== "api") throw e; }
     }
-    S.rootId = await TTDrive.ensureFolder(ROOT_NAME, null);
+    S.rootId = await TTDrive.ensureFolder(want, null);
+    S.rootName = want; S.rootYear = yr;
     save();
     return S.rootId;
   }
@@ -11746,7 +11847,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   /* ================= sorting rules ================= */
   // Returns where one photo goes: { kind: "group" | "sort", names: [], review: bool, why, marks: [{ kind: "ok"|"unsure"|"other"|"small", name, d }] }
   function classify(faces) {
-    var T = LEVELS[S.level], pool = S.students.filter(function (st) { return st.refs.length; });
+    var T = LEVELS[S.level], pool = people().filter(function (st) { return st.refs.length; });
     var marks = faces.map(function (f) {
       if (!f.d) return { kind: "small" };
       var b1 = null, d1 = 9, d2 = 9;
@@ -11758,10 +11859,22 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       if (d1 <= T && d2 - d1 >= MARGIN) return { kind: "ok", id: b1.id, name: b1.name, d: d1 };
       return { kind: "unsure", id: b1.id, name: b1.name, d: d1 };
     });
-    // one student appears once in a photo: keep the closest face, the other becomes unsure
+    // what the teacher chose for a face comes before what was recognised
+    faces.forEach(function (f, i) {
+      if (f.pick === "none") marks[i] = { kind: "other", manual: true };
+      else if (f.pick != null) {
+        var st = studentOf(f.pick);
+        if (st) marks[i] = { kind: "ok", id: st.id, name: st.name, d: f.d && st.refs.length ? distTo(st, f.d) : null, manual: true };
+      }
+    });
+    // one student appears once in a photo: keep the chosen or the closest face, the other becomes unsure
     var bestOf = {};
-    marks.forEach(function (m, i) { if (m.kind === "ok" && (bestOf[m.id] == null || m.d < marks[bestOf[m.id]].d)) bestOf[m.id] = i; });
-    marks.forEach(function (m, i) { if (m.kind === "ok" && bestOf[m.id] !== i) m.kind = "unsure"; });
+    marks.forEach(function (m, i) {
+      if (m.kind !== "ok") return;
+      var cur = bestOf[m.id] == null ? null : marks[bestOf[m.id]];
+      if (!cur || (m.manual && !cur.manual) || (!m.manual === !cur.manual && m.d < cur.d)) bestOf[m.id] = i;
+    });
+    marks.forEach(function (m, i) { if (m.kind === "ok" && !m.manual && bestOf[m.id] !== i) m.kind = "unsure"; });
 
     if (faces.length >= S.groupMin) {
       return { kind: "group", names: [], review: false, marks: marks, why: "얼굴이 " + faces.length + "개 보여 단체 사진으로 분류했습니다." };
@@ -11787,21 +11900,33 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     // a reference photo that looks unlike the student's other photos, or very like another student's
     var r = st.refs[ri], other = 9, own = 9;
     st.refs.forEach(function (o, j) { if (j !== ri) own = Math.min(own, dist(o.d, r.d)); });
-    S.students.forEach(function (o) { if (o !== st && o.refs.length) other = Math.min(other, distTo(o, r.d)); });
-    if (other <= LEVELS.strict) return "다른 학생의 사진과 매우 닮았습니다";
-    if (st.refs.length > 1 && own > UNSURE) return "이 학생의 다른 사진과 많이 달라 보입니다";
+    people().forEach(function (o) { if (o !== st && o.refs.length) other = Math.min(other, distTo(o, r.d)); });
+    if (other <= LEVELS.strict) return "다른 사람의 사진과 매우 닮았습니다";
+    if (st.refs.length > 1 && own > UNSURE) return "같은 사람의 다른 사진과 많이 달라 보입니다";
     return "";
+  }
+  function refsHtml(st) {
+    var warns = 0;
+    var html = st.refs.map(function (r, i) {
+      var w = refWarn(st, i);
+      if (w) warns++;
+      return '<span class="fs-ref' + (w ? " warn" : "") + '"' + (w ? ' title="' + esc(w) + '"' : "") + '><img src="' + esc(r.thumb) + '" alt="' + esc(st.name) + " 기준 사진 " + (i + 1) + '">' +
+        '<button type="button" data-fs="delref" data-id="' + st.id + '" data-i="' + i + '" aria-label="' + esc(st.name) + " 기준 사진 " + (i + 1) + ' 지우기">×</button></span>';
+    }).join("");
+    return { html: html, warns: warns };
+  }
+  function drawTeacher() {
+    var t = S.teacher, r = refsHtml(t);
+    $("fsTeacher").innerHTML = '<div class="fs-st-name">' + esc(t.name) +
+      (!t.refs.length ? "<small>등록하지 않음</small>" : r.warns ? '<small class="warn">주황색 테두리 사진을 확인해 주세요</small>' : "<small>기준 사진 " + t.refs.length + "장</small>") +
+      '</div><div class="fs-refs">' + r.html + '</div><div class="fs-st-acts">' +
+      (t.refs.length < MAX_REFS ? '<button type="button" class="btn small" data-fs="addref" data-id="' + t.id + '">사진 추가</button>' : "") + "</div>";
   }
   function drawStudents() {
     var html = "";
+    drawTeacher();
     S.students.forEach(function (st, si) {
-      var warns = 0;
-      var refs = st.refs.map(function (r, i) {
-        var w = refWarn(st, i);
-        if (w) warns++;
-        return '<span class="fs-ref' + (w ? " warn" : "") + '"' + (w ? ' title="' + esc(w) + '"' : "") + '><img src="' + esc(r.thumb) + '" alt="' + esc(st.name) + " 기준 사진 " + (i + 1) + '">' +
-          '<button type="button" data-fs="delref" data-id="' + st.id + '" data-i="' + i + '" aria-label="' + esc(st.name) + " 기준 사진 " + (i + 1) + ' 지우기">×</button></span>';
-      }).join("");
+      var rr = refsHtml(st), warns = rr.warns, refs = rr.html;
       var note = !st.refs.length ? '<small class="warn">기준 사진을 넣어 주세요</small>' :
         warns ? '<small class="warn">주황색 테두리 사진을 확인해 주세요</small>' :
         "<small>기준 사진 " + st.refs.length + "장" + (st.refs.length < 3 ? " (3장 이상 권장)" : "") + "</small>";
@@ -11813,20 +11938,23 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     });
     $("fsStudents").innerHTML = html;
     $("fsNoStudents").hidden = S.students.length > 0;
-    $("fsReset").hidden = !S.students.length;
+    $("fsReset").hidden = !S.students.length && !S.teacher.refs.length;
     var noRef = S.students.filter(function (st) { return !st.refs.length; }).length;
     $("fsRosterSum").textContent = !S.students.length ? "아직 등록한 학생이 없습니다. 먼저 내 학급에서 학생 이름과 기준 사진을 넣어 주세요." :
       "등록 학생 " + S.students.length + "명" + (noRef ? " · 기준 사진이 없는 학생 " + noRef + "명 (이 학생들은 알아보지 못합니다)" : " · 모두 기준 사진이 있습니다");
     drawOwner();
   }
-  function studentOf(id) { for (var i = 0; i < S.students.length; i++) if (S.students[i].id === +id) return S.students[i]; return null; }
+  function studentOf(id) {
+    for (var i = 0; i < S.students.length; i++) if (S.students[i].id === +id) return S.students[i];
+    return S.teacher.id === +id ? S.teacher : null;
+  }
 
   function addStudents(text) {
     var added = 0, dup = 0;
     text.split(/[,\n;]+/).forEach(function (n) {
       n = n.trim().replace(/\s+/g, " ").slice(0, 20);
       if (!n) return;
-      if (S.students.some(function (st) { return st.name === n; })) { dup++; return; }
+      if (n === TEACHER || S.students.some(function (st) { return st.name === n; })) { dup++; return; }
       if (S.students.length >= 60) return;
       S.students.push({ id: seq++, name: n, refs: [] });
       added++;
@@ -11852,10 +11980,10 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     files = Array.prototype.filter.call(files, function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(f.name); });
     if (!files.length) return;
     var room = MAX_REFS - st.refs.length;
-    if (files.length > room) { toast("기준 사진은 학생마다 " + MAX_REFS + "장까지 넣을 수 있습니다."); files = files.slice(0, room); }
+    if (files.length > room) { toast("기준 사진은 한 사람마다 " + MAX_REFS + "장까지 넣을 수 있습니다."); files = files.slice(0, room); }
     files.forEach(function (file) {
       enqueue(async function () {
-        if (S.students.indexOf(st) < 0) return;
+        if (!known(st)) return;
         try {
           await loadFaceApi();
           setStatus(st.name + " 기준 사진에서 얼굴을 찾고 있습니다…");
@@ -11863,7 +11991,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
           boxes = boxes.filter(function (b) { return b.w >= MIN_FACE; }).sort(function (a, b) { return b.w * b.h - a.w * a.h; });
           if (!boxes.length) { toast(file.name + ": 얼굴을 찾지 못했습니다. 얼굴이 더 크고 또렷한 사진을 넣어 주세요."); return; }
           var d = await describe(c, boxes[0]);
-          if (S.students.indexOf(st) < 0 || st.refs.length >= MAX_REFS) return;
+          if (!known(st) || st.refs.length >= MAX_REFS) return;
           st.refs.push({ d: d, thumb: thumbOf(c, boxes[0]) });
           drawStudents(); save(); reclassify();
         } catch (e) {
@@ -11888,6 +12016,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
           await loadFaceApi();
           var c = await toCanvas(file);
           p.faces = await facesOf(c);
+          p.faces.forEach(function (f) { try { f.thumb = thumbOf(c, f); } catch (e) { f.thumb = ""; } });
           // a small copy for the preview; the boxes are drawn over it, so they can change with the settings
           var k = Math.min(1, 600 / c.width), pv = document.createElement("canvas");
           pv.width = Math.round(c.width * k); pv.height = Math.round(c.height * k);
@@ -11920,8 +12049,8 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     var sw = Math.max(2, p.pw / 220), fs = Math.max(14, p.pw / 28);
     var svg = '<svg viewBox="0 0 ' + p.pw + " " + p.ph + '" preserveAspectRatio="none" aria-hidden="true">';
     p.faces.forEach(function (f, i) {
-      var m = r.marks[i], col = COLORS[m.kind];
-      svg += '<rect x="' + f.x.toFixed(1) + '" y="' + f.y.toFixed(1) + '" width="' + f.w.toFixed(1) + '" height="' + f.h.toFixed(1) + '" rx="' + (sw * 2).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + sw.toFixed(1) + '"' + (m.kind === "ok" ? "" : ' stroke-dasharray="' + (sw * 3).toFixed(1) + '"') + "/>";
+      var m = r.marks[i], col = p.edit === i ? "#6c4cf5" : COLORS[m.kind];
+      svg += '<rect class="fs-face" data-fs-face="' + i + '" data-id="' + p.id + '" pointer-events="all" x="' + f.x.toFixed(1) + '" y="' + f.y.toFixed(1) + '" width="' + f.w.toFixed(1) + '" height="' + f.h.toFixed(1) + '" rx="' + (sw * 2).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + (p.edit === i ? sw * 1.8 : sw).toFixed(1) + '"' + (m.kind === "ok" || p.edit === i ? "" : ' stroke-dasharray="' + (sw * 3).toFixed(1) + '"') + "/>";
       if (m.kind === "ok" || m.kind === "unsure") {
         var label = (m.kind === "unsure" ? "? " : "") + m.name;
         var ty = f.y + f.h + fs * 1.15 > p.ph ? f.y - fs * 0.4 : f.y + f.h + fs * 1.05;
@@ -11934,16 +12063,39 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     r.names.forEach(function (n) { to += '<span class="fs-chip name">' + esc(n) + "</span>"; });
     if (r.review) to += '<span class="fs-chip review">확인 필요</span>';
     var lines = "";
-    r.marks.forEach(function (m) {
-      if (m.kind === "ok") lines += "<li><b>" + esc(m.name) + "</b> 일치도 " + pct(m.d) + "%</li>";
-      else if (m.kind === "unsure") lines += "<li>확실하지 않음: " + esc(m.name) + "와 닮음 (일치도 " + pct(m.d) + "%)</li>";
+    r.marks.forEach(function (m, i) {
+      var f = p.faces[i], t = "";
+      if (m.kind === "ok" && m.manual) t = "<b>" + esc(m.name) + "</b> 직접 지정";
+      else if (m.kind === "ok") t = "<b>" + esc(m.name) + "</b> 일치도 " + pct(m.d) + "%";
+      else if (m.kind === "unsure") t = "확실하지 않음: " + esc(m.name) + "와 닮음 (일치도 " + pct(m.d) + "%)";
+      else if (m.manual) t = "해당 없음으로 표시";
+      if (!t) return;
+      var st = m.kind === "ok" && m.manual ? studentOf(m.id) : null;
+      lines += '<li' + (p.edit === i ? ' class="is-on"' : "") + ">" + t +
+        ' <button type="button" class="fs-edit" data-fs-face="' + i + '" data-id="' + p.id + '">수정</button>' +
+        (f.refOf === m.id && st ? ' <span class="fs-refdone">기준 사진에 추가함</span>' :
+          st && f.d && st.refs.length < MAX_REFS ? ' <button type="button" class="fs-edit" data-fs-pick="ref" data-face="' + i + '" data-id="' + p.id + '">기준 사진에 추가</button>' : "") + "</li>";
     });
+    var pick = "";
+    if (p.edit != null && p.faces[p.edit]) {
+      var ef = p.faces[p.edit], em = r.marks[p.edit];
+      pick = '<div class="fs-pick" role="group" aria-label="얼굴 직접 지정"><div class="fs-pick-head">' +
+        (ef.thumb ? '<img src="' + esc(ef.thumb) + '" alt="고른 얼굴">' : "") + "<strong>이 얼굴은 누구인가요?</strong>" +
+        '<button type="button" class="fs-edit" data-fs-pick="close" data-id="' + p.id + '">닫기</button></div><div class="fs-pick-list">';
+      people().forEach(function (st) {
+        var on = em.kind === "ok" && em.manual && em.id === st.id;
+        pick += '<button type="button" class="btn small' + (on ? " is-on" : "") + '" data-fs-pick="s' + st.id + '" data-id="' + p.id + '" aria-pressed="' + on + '">' + esc(st.name) + "</button>";
+      });
+      pick += '</div><div class="fs-pick-list"><button type="button" class="btn small' + (ef.pick === "none" ? " is-on" : "") + '" data-fs-pick="none" data-id="' + p.id + '">해당 없음</button>' +
+        (ef.pick != null ? '<button type="button" class="btn small" data-fs-pick="auto" data-id="' + p.id + '">자동 판단으로 되돌리기</button>' : "") + "</div></div>";
+    }
     var rest = r.marks.filter(function (m) { return m.kind === "other" || m.kind === "small"; }).length;
     if (rest && r.kind !== "group") lines += "<li>등록하지 않았거나 너무 작은 얼굴 " + rest + "개는 무시</li>";
     // tall photos get a narrower preview so one photo does not fill the screen
     return '<div class="fs-pv" style="max-width:' + Math.round(Math.min(1, p.pw / p.ph) * 300) + 'px"><img src="' + p.pv + '" alt="' + esc(p.name) + ' 미리보기">' + svg + "</div>" +
       '<div class="fs-body"><div class="fs-file">' + esc(p.name) + '</div><div class="fs-to">' + to + '</div><p class="fs-why">' + esc(r.why) + "</p>" +
       (lines ? '<ul class="fs-faces">' + lines + "</ul>" : "") +
+      (p.faces.length ? '<p class="fs-hint">사진 속 얼굴 테두리를 누르면 누구인지 직접 고를 수 있습니다.</p>' : "") + pick +
       (p.vote === "bad" ? '<p class="fs-why">틀림으로 표시해 확인 필요에만 저장합니다.</p>' : "") +
       (p.saved === "ok" ? '<p class="fs-saved ok">드라이브에 저장함: ' + esc((p.savedTo || []).join(", ")) + "</p>" :
         p.saved === "skip" ? '<p class="fs-saved">같은 이름의 사진이 이미 있어 건너뜀</p>' :
@@ -11978,7 +12130,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     var sum = "";
     if (group) sum += '<span class="fs-chip group">단체 사진 <b>' + group + "</b></span>";
     if (review) sum += '<span class="fs-chip review">확인 필요 <b>' + review + "</b></span>";
-    S.students.forEach(function (st) { if (per[st.name]) sum += '<span class="fs-chip name">' + esc(st.name) + " <b>" + per[st.name] + "</b></span>"; });
+    people().forEach(function (st) { if (per[st.name]) sum += '<span class="fs-chip name">' + esc(st.name) + " <b>" + per[st.name] + "</b></span>"; });
     $("fsSum").innerHTML = sum;
     var voted = ok + bad;
     $("fsCheck").innerHTML = voted ? "확인한 사진 <b>" + voted + "장</b> 중 맞음 <b>" + ok + "</b> · 틀림 <b>" + bad + "</b> (정확도 <b>" + Math.round(ok / voted * 100) + "%</b>)" :
@@ -12004,6 +12156,33 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     if (v) {
       var p = S.photos.filter(function (o) { return o.id === +v.dataset.id; })[0];
       if (p) { p.vote = p.vote === v.dataset.fsVote ? "" : v.dataset.fsVote; drawItem(p); drawCount(); }
+      return;
+    }
+    var fp = e.target.closest("[data-fs-pick]"), ff = fp ? null : e.target.closest("[data-fs-face]");
+    if (fp || ff) {
+      var ph = S.photos.filter(function (o) { return o.id === +(fp || ff).dataset.id; })[0];
+      if (!ph || ph.state !== "done" || S.saving) return;
+      if (ff) { var fi = +ff.dataset.fsFace; ph.edit = ph.edit === fi ? null : fi; drawItem(ph); return; }
+      var what = fp.dataset.fsPick;
+      if (what === "close") { ph.edit = null; drawItem(ph); return; }
+      if (what === "ref") {
+        var rf = ph.faces[+fp.dataset.face], rs = rf && studentOf(rf.pick);
+        if (!rf || !rs || !rf.d || rs.refs.length >= MAX_REFS) return;
+        rs.refs.push({ d: rf.d, thumb: rf.thumb || "" });
+        rf.refOf = rs.id;
+        drawStudents(); save(); reclassify();
+        toast(rs.name + " 기준 사진에 추가했습니다.");
+        return;
+      }
+      var face = ph.faces[ph.edit];
+      if (!face) return;
+      if (what === "auto") delete face.pick;
+      else if (what === "none") face.pick = "none";
+      else face.pick = +what.slice(1);
+      ph.edit = null;
+      // already saved with the old result: let it be saved again to the new folders
+      if (ph.saved) { ph.saved = ""; ph.savedTo = null; }
+      drawItem(ph); drawCount();
       return;
     }
     var el = e.target.closest("[data-fs]");
@@ -12032,7 +12211,14 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   $("fsRefInput").addEventListener("change", function () { if (refTarget && this.files.length) addRefs(refTarget, this.files); });
   $("fsReset").addEventListener("click", function () {
     if (!window.confirm("등록한 학생 " + S.students.length + "명과 기준 사진을 모두 지울까요? " + (S.drive.on ? "구글 드라이브에 보관한 명단도 함께 지워집니다. " : "") + "되돌릴 수 없습니다.")) return;
-    S.students = []; drawStudents(); save(); reclassify();
+    S.students = []; S.teacher.refs = []; drawStudents(); save(); reclassify();
+  });
+  ["fsClsYear", "fsClsSchool", "fsClsGrade", "fsClsKlass"].forEach(function (id) {
+    $(id).addEventListener("change", function () {
+      var y = $("fsClsYear").value.replace(/\D/g, "");
+      S.cls = cleanCls({ year: y.length === 4 ? y : schoolYear(), school: $("fsClsSchool").value, grade: $("fsClsGrade").value, klass: $("fsClsKlass").value });
+      drawCls(); save();
+    });
   });
   $("fsGroupMin").addEventListener("change", function () {
     var n = Math.round(+this.value);
