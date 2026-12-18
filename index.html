@@ -1233,6 +1233,10 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 .fs-roster-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--subtle); font-size: 13px; }
 .fs-sum { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .fs-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--sunken); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+button.fs-chip { border: 0; font-family: inherit; cursor: pointer; }
+button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
+.fs-chip.is-on { box-shadow: inset 0 0 0 2px currentColor; }
+.fs-item[hidden] { display: none; }
 .fs-chip b { font-variant-numeric: tabular-nums; color: var(--accent-dark); }
 .fs-chip.group { background: #edf3ff; color: #1b55b5; }
 .fs-chip.review { background: #fff5e9; color: #a25b00; }
@@ -2618,7 +2622,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 
     <ul class="foot">
       <li>"구글 드라이브에 저장"을 누르면 내 드라이브에 학급 사진 폴더를 만들고(이름은 "내 학급"의 학급 정보를 따르며, 비어 있으면 "TeachersTool 학급 사진"), 그 안의 학생 이름 폴더, "단체 사진", "확인 필요" 폴더에 원본 사진을 넣습니다. 같은 이름의 사진이 이미 있는 폴더는 건너뜁니다.</li>
-      <li>결과가 틀렸거나 확실하지 않으면 사진 속 얼굴 테두리나 "수정"을 눌러 누구인지 직접 고를 수 있습니다. 직접 고른 얼굴은 그 학생 폴더로 가고, "기준 사진에 추가"를 누르면 다음부터 그 얼굴을 더 잘 알아봅니다.</li>
+      <li>위쪽의 이름 칩을 누르면 그 학생에게 갈 사진만 모아 볼 수 있고, 다시 누르면 전체가 보입니다. 결과가 틀렸거나 확실하지 않으면 사진 속 얼굴 테두리, "보낼 곳"의 이름, "수정"을 눌러 누구인지 직접 고를 수 있습니다. 직접 고른 얼굴은 그 학생 폴더로 가고, "기준 사진에 추가"를 누르면 다음부터 그 얼굴을 더 잘 알아봅니다.</li>
       <li>사진마다 결과가 맞는지 "맞음" 또는 "틀림"을 눌러 두면, 위쪽에 정확도가 계산됩니다. "틀림"으로 표시한 사진은 "확인 필요"에만 저장합니다. 일치 기준을 바꾸면 이미 올린 사진도 바로 다시 분류합니다.</li>
       <li>한 명만 찍힌 사진은 그 학생에게, 여러 명이 찍힌 사진은 알아본 학생 각자에게 갑니다. 긴가민가한 얼굴이 있거나 아무도 알아보지 못한 사진은 "확인 필요"에도 넣습니다. 등록하지 않은 얼굴은 무시합니다.</li>
       <li>옆모습, 마스크, 흔들린 사진, 멀리서 작게 찍힌 얼굴은 알아보지 못할 수 있습니다. 학생 얼굴은 자라면서 달라지므로 기준 사진은 학기마다 새로 넣는 것이 좋습니다.</li>
@@ -11414,6 +11418,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     cls: { year: "", school: "", grade: "", klass: "" },   // class details, used for the folder name
     drive: { on: false, id: null, err: "" },
     saving: false,
+    filter: "",           // which chip's photos are shown: "", "group", "review" or "n:" + a name
     photos: [],           // { id, name, file, saved, state: "wait"|"work"|"done"|"err", msg, pv, pw, ph, faces: [{ x, y, w, h, d }], vote }
     saveFailed: false
   };
@@ -12060,8 +12065,14 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     svg += "</svg>";
     var to = '<span>보낼 곳</span>';
     if (r.kind === "group") to += '<span class="fs-chip group">단체 사진</span>';
-    r.names.forEach(function (n) { to += '<span class="fs-chip name">' + esc(n) + "</span>"; });
-    if (r.review) to += '<span class="fs-chip review">확인 필요</span>';
+    // a chip opens the chooser for that person's face (or for the first face that is not certain)
+    var faceOf = function (test) { for (var i = 0; i < r.marks.length; i++) if (test(r.marks[i])) return i; return -1; };
+    var chip = function (cls, text, at) {
+      return at < 0 ? '<span class="fs-chip ' + cls + '">' + esc(text) + "</span>" :
+        '<button type="button" class="fs-chip ' + cls + '" data-fs-face="' + at + '" data-id="' + p.id + '" title="눌러서 수정">' + esc(text) + "</button>";
+    };
+    r.names.forEach(function (n) { to += chip("name", n, faceOf(function (m) { return m.kind === "ok" && m.name === n; })); });
+    if (r.review) to += chip("review", "확인 필요", faceOf(function (m) { return m.kind === "unsure"; }));
     var lines = "";
     r.marks.forEach(function (m, i) {
       var f = p.faces[i], t = "";
@@ -12103,6 +12114,11 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
       '<div class="fs-vote"><button type="button" class="btn small' + (p.vote === "ok" ? " is-on" : "") + '" data-fs-vote="ok" data-id="' + p.id + '" aria-pressed="' + (p.vote === "ok") + '">맞음</button>' +
       '<button type="button" class="btn small' + (p.vote === "bad" ? " is-on" : "") + '" data-fs-vote="bad" data-id="' + p.id + '" aria-pressed="' + (p.vote === "bad") + '">틀림</button></div></div>';
   }
+  function inFilter(p) {
+    var r = p.state === "done" && p.res, f = S.filter;
+    if (!r) return false;
+    return f === "group" ? r.kind === "group" : f === "review" ? r.review : r.names.indexOf(f.slice(2)) >= 0;
+  }
   function drawItem(p) {
     var li = document.querySelector('.fs-item[data-id="' + p.id + '"]');
     if (!li) return;
@@ -12127,11 +12143,23 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     });
     var total = S.photos.length, left = total - done - err;
     $("fsCount").textContent = left ? total + "장 중 " + (done + err) + "장 처리함" : total + "장 분류함" + (err ? " · " + err + "장은 열지 못함" : "");
-    var sum = "";
-    if (group) sum += '<span class="fs-chip group">단체 사진 <b>' + group + "</b></span>";
-    if (review) sum += '<span class="fs-chip review">확인 필요 <b>' + review + "</b></span>";
-    people().forEach(function (st) { if (per[st.name]) sum += '<span class="fs-chip name">' + esc(st.name) + " <b>" + per[st.name] + "</b></span>"; });
+    var sum = "", seen = false;
+    var chip = function (cls, key, text, n) {
+      var on = S.filter === key;
+      if (on) seen = true;
+      return '<button type="button" class="fs-chip ' + cls + (on ? " is-on" : "") + '" data-fs-filter="' + esc(key) + '" aria-pressed="' + on + '" title="눌러서 이 사진만 보기">' + esc(text) + " <b>" + n + "</b></button>";
+    };
+    if (group) sum += chip("group", "group", "단체 사진", group);
+    if (review) sum += chip("review", "review", "확인 필요", review);
+    people().forEach(function (st) { if (per[st.name]) sum += chip("name", "n:" + st.name, st.name, per[st.name]); });
+    if (!seen) S.filter = "";
+    if (S.filter) sum += '<button type="button" class="fs-edit" data-fs-filter="">전체 보기</button>';
     $("fsSum").innerHTML = sum;
+    // show only the photos of the chosen chip
+    S.photos.forEach(function (p) {
+      var li = document.querySelector('.fs-item[data-id="' + p.id + '"]');
+      if (li) li.hidden = !!S.filter && !inFilter(p);
+    });
     var voted = ok + bad;
     $("fsCheck").innerHTML = voted ? "확인한 사진 <b>" + voted + "장</b> 중 맞음 <b>" + ok + "</b> · 틀림 <b>" + bad + "</b> (정확도 <b>" + Math.round(ok / voted * 100) + "%</b>)" :
       done ? "사진마다 결과가 맞는지 \"맞음\" 또는 \"틀림\"을 눌러 정확도를 확인해 보세요." : "";
@@ -12156,6 +12184,14 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
     if (v) {
       var p = S.photos.filter(function (o) { return o.id === +v.dataset.id; })[0];
       if (p) { p.vote = p.vote === v.dataset.fsVote ? "" : v.dataset.fsVote; drawItem(p); drawCount(); }
+      return;
+    }
+    var fl = e.target.closest("[data-fs-filter]");
+    if (fl) {
+      S.filter = S.filter === fl.dataset.fsFilter ? "" : fl.dataset.fsFilter;
+      drawCount();
+      var again = S.filter && document.querySelector('[data-fs-filter].is-on');
+      if (again) again.focus();
       return;
     }
     var fp = e.target.closest("[data-fs-pick]"), ff = fp ? null : e.target.closest("[data-fs-face]");
@@ -12238,7 +12274,7 @@ a.m-group-title .ico { width: 15px; height: 15px; stroke-width: 2.2; }
   drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files.length) addPhotos(e.dataTransfer.files); });
   $("fsClear").addEventListener("click", function () {
     if (S.saving) { toast("저장이 끝난 뒤에 비워 주세요."); return; }
-    S.photos = []; saveMsg(""); drawList(); drawCount();
+    S.photos = []; S.filter = ""; saveMsg(""); drawList(); drawCount();
   });
   $("fsSave").addEventListener("click", saveToDrive);
   ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
