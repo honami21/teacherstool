@@ -798,6 +798,78 @@ ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; 
   .nt-print li.is-sub { padding-left: 1.9em; font-weight: 400; font-size: .88em; }
 }
 
+/* ===== 모둠 편성 (groups) ===== */
+.gp-card { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); min-width: 0; }
+.gp-card h3 { margin: 0; font-size: 17px; font-weight: 800; }
+.gp-card h3 small { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.gp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.gp-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.gp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.gp-names { display: block; width: 100%; min-height: 150px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: inherit; font-size: 15px; line-height: 1.55; resize: vertical; }
+.gp-names:focus, .gp-in:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.gp-in { padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; }
+.gp-in.num { width: 76px; text-align: center; font-weight: 700; }
+.gp-in.title { width: 100%; font-weight: 700; }
+.gp-hint { margin: 0; color: var(--muted); font-size: 13px; }
+.gp-warn { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fdf1ef; color: var(--err); font-size: 14px; font-weight: 600; }
+.gp-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.gp-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: inherit; font-size: 14px; cursor: pointer; }
+.gp-chip:hover { border-color: var(--accent); }
+.gp-chip.is-off { background: var(--sunken); color: var(--subtle); text-decoration: line-through; }
+.gp-chip.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.gp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.gp-secret { border: 1px dashed #cfd4e2; border-radius: var(--radius-card); background: var(--sunken); }
+.gp-secret > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 16px 20px; cursor: pointer; font-weight: 800; font-size: 16px; }
+.gp-secret > summary::-webkit-details-marker { display: none; }
+.gp-secret > summary small { font-size: 13px; font-weight: 600; color: var(--muted); }
+.gp-secret > summary em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 700; color: var(--accent-dark); }
+.gp-secret-body { display: flex; flex-direction: column; gap: 14px; padding: 0 20px 20px; }
+.gp-rules { display: flex; flex-direction: column; gap: 8px; }
+.gp-rule { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+.gp-rule b { flex: none; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; }
+.gp-rule b.apart { background: #fdeeee; color: #b4362c; }
+.gp-rule b.together { background: #e8f6ee; color: var(--ok); }
+.gp-rule span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.gp-rule span s { color: var(--subtle); }
+.gp-new { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.gp-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+.gp-go .gp-sum { flex: 1 1 200px; min-width: 0; font-weight: 700; }
+.gp-go .btn.primary { padding: 12px 26px; font-size: 17px; font-weight: 800; border-radius: 12px; }
+.gp-stage { display: flex; flex-direction: column; gap: 18px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--sunken); min-height: 420px; }
+.gp-stage.is-full { background: #fff; border: 0; border-radius: 0; padding: 28px 32px; overflow: auto; }
+.gp-title { margin: 0; text-align: center; font-size: clamp(22px, 2.6vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
+.gp-start { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.gp-start p { margin: 0; color: var(--muted); font-size: 17px; font-weight: 600; }
+.gp-start .btn { padding: 18px 46px; font-size: 24px; font-weight: 800; border-radius: 16px; }
+.gp-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; flex: 1 1 auto; align-content: start; }
+.gp-stage.is-full .gp-board { gap: 18px; font-size: 1.25em; }
+.gp-group { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-soft); }
+.gp-board.is-new .gp-group { animation: gp-in .45s both; }
+.gp-group h4 { margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--gc, var(--accent)); color: var(--gc, var(--accent)); font-size: 1.05em; font-weight: 800; display: flex; justify-content: space-between; align-items: baseline; }
+.gp-group h4 small { font-size: .72em; color: var(--muted); font-weight: 600; }
+.gp-mem { display: block; width: 100%; padding: 7px 10px; border-radius: 9px; border: 1px solid transparent; background: var(--sunken); font: inherit; font-size: 1.08em; font-weight: 700; text-align: center; cursor: pointer; overflow-wrap: anywhere; }
+.gp-mem:hover { border-color: var(--accent); }
+.gp-mem.is-pick { background: var(--accent); color: var(--accent-fg); }
+.gp-board.is-rolling .gp-mem { animation: gp-roll .18s infinite alternate; }
+@keyframes gp-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes gp-roll { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gp-board.is-new .gp-group, .gp-board.is-rolling .gp-mem { animation: none; } }
+.gp-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.gp-ctrl .gp-msg { flex: 1 1 180px; min-width: 0; font-weight: 600; color: var(--muted); font-size: 14px; }
+.gp-ctrl .gp-msg.is-ok { color: var(--ok); }
+.gp-back { align-self: flex-start; background: none; border: 0; padding: 0; color: var(--subtle); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; }
+.gp-print { display: none; }
+@media (max-width: 900px) { .gp-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .gp-card { padding: 18px 16px; } .gp-stage { padding: 16px; } .gp-board { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } }
+@media print {
+  body.gp-printing > * { display: none !important; }
+  body.gp-printing > .gp-print { display: block !important; padding: 8mm 6mm; color: #000; }
+  .gp-print h3 { margin: 0 0 6mm; font-size: 20pt; }
+  .gp-print table { width: 100%; border-collapse: collapse; font-size: 14pt; }
+  .gp-print th, .gp-print td { border: 1pt solid #000; padding: 3mm 4mm; text-align: left; }
+  .gp-print th { width: 22%; white-space: nowrap; }
+}
+
 .toast {
   position: fixed;
   left: 50%;
@@ -3154,6 +3226,91 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
         </div>
       </div>
       <ol class="nt-big-list" id="ntBigList"></ol>
+    </div>
+  </section>
+  <!-- ===== 모둠 편성: 준비 화면(조건 입력)과 실행 화면을 나눕니다. 실행 화면에는 조건을 그리지 않습니다 (코드는 맨 아래 별도 script) ===== -->
+  <section class="panel" id="panel-groups" hidden>
+    <div>
+      <p class="eyebrow">학급 운영</p>
+      <h2>모둠 편성</h2>
+      <p class="sub" id="gpSub">명단과 모둠 수를 정하고 "실행"을 누르세요. 확정한 편성을 기억해 두었다가, 다음에는 덜 만난 친구끼리 먼저 모이게 합니다.</p>
+    </div>
+    <!-- 준비 화면: 교사만 보는 화면 -->
+    <div id="gpPrep" class="gp-col">
+      <div class="nt-sync" id="gpSync" aria-live="polite"></div>
+      <div class="gp-grid">
+        <div class="gp-card">
+          <div class="gp-head"><h3>명단 <small id="gpCount"></small></h3><button type="button" class="btn small primary" id="gpClass">내 학급 명단 넣기</button></div>
+          <textarea class="gp-names" id="gpNames" spellcheck="false" aria-label="학생 이름" placeholder="한 줄에 한 명씩 이름을 쓰세요."></textarea>
+          <p class="gp-hint">오늘 빠지는 학생은 아래에서 이름을 눌러 이번 편성에서만 뺄 수 있습니다.</p>
+          <div class="gp-chips" id="gpAbsent"></div>
+        </div>
+        <div class="gp-col">
+          <div class="gp-card">
+            <h3>나누는 방법</h3>
+            <div class="gp-row">
+              <div class="seg" role="radiogroup" aria-label="나누는 기준">
+                <label><input type="radio" name="gpMode" value="count"><span>모둠 수</span></label>
+                <label><input type="radio" name="gpMode" value="size"><span>모둠당 인원</span></label>
+              </div>
+              <input type="number" class="gp-in num" id="gpN" min="2" max="20" inputmode="numeric" aria-label="숫자">
+              <span id="gpUnit"></span>
+            </div>
+            <p class="gp-hint" id="gpPlan"></p>
+            <label class="check"><input type="checkbox" id="gpHist"> 지금까지 덜 만난 친구와 먼저 편성</label>
+            <p class="gp-hint" id="gpHistInfo"></p>
+            <div class="rl-title-field"><label for="gpTitle">편성 제목 (선택)</label><input type="text" class="gp-in title" id="gpTitle" maxlength="30" placeholder="예: 과학 실험 모둠"></div>
+          </div>
+        </div>
+      </div>
+      <details class="gp-secret" id="gpSecret">
+        <summary>조건 <small>학생에게 보이지 않는 칸입니다. 눌러서 펼칩니다.</small><em id="gpRuleCount"></em></summary>
+        <div class="gp-secret-body">
+          <p class="gp-hint">같은 모둠이 되면 안 되는 학생, 꼭 같은 모둠이어야 하는 학생을 묶어 두세요. 한 번 넣으면 저장되어 다음에도 쓰입니다. 실행 화면과 결과에는 조건이 전혀 나오지 않습니다.</p>
+          <div class="gp-rules" id="gpRules"></div>
+          <div class="gp-new">
+            <div class="gp-row">
+              <div class="seg" role="radiogroup" aria-label="조건 종류">
+                <label><input type="radio" name="gpKind" value="apart" checked><span>떨어뜨리기</span></label>
+                <label><input type="radio" name="gpKind" value="together"><span>붙여 두기</span></label>
+              </div>
+              <span class="gp-hint">학생을 두 명 이상 누른 뒤 "조건 넣기"를 누르세요.</span>
+            </div>
+            <div class="gp-chips" id="gpPick"></div>
+            <div class="gp-row"><button type="button" class="btn small primary" id="gpRuleAdd">조건 넣기</button></div>
+          </div>
+          <p class="gp-warn" id="gpWarn" hidden></p>
+        </div>
+      </details>
+      <div class="gp-go">
+        <div class="gp-sum" id="gpSum"></div>
+        <button type="button" class="btn primary" id="gpRunBtn">실행</button>
+      </div>
+      <ul class="foot">
+        <li>교실 화면에 띄우기 전에 명단과 조건을 미리 넣어 두세요. 저장되므로 수업 때는 "실행"만 누르면 됩니다. 조건 칸은 이 화면에 돌아와도 접힌 채로 열립니다.</li>
+        <li>실행 화면에서 "이 편성으로 확정"을 눌러야 기록에 남습니다. 확정한 편성이 쌓일수록 덜 만난 친구끼리 더 잘 섞입니다.</li>
+        <li>구글로 로그인해 연결하면 확정한 편성이 내 구글 시트에 쌓입니다. 조건은 시트에 적지 않고, 내 드라이브의 보이지 않는 저장 칸에 따로 둡니다. 로그인하지 않으면 이 기기에만 저장됩니다.</li>
+      </ul>
+    </div>
+    <!-- 실행 화면: 학생과 함께 보는 화면. 조건은 여기에 그리지 않습니다 -->
+    <div id="gpRun" class="gp-col" hidden>
+      <div class="gp-stage" id="gpStage">
+        <h3 class="gp-title" id="gpRunTitle"></h3>
+        <div class="gp-start" id="gpStart">
+          <p id="gpStartInfo"></p>
+          <button type="button" class="btn primary" id="gpStartBtn">편성 시작</button>
+        </div>
+        <div class="gp-board" id="gpBoard" hidden></div>
+        <div class="gp-ctrl" id="gpCtrl" hidden>
+          <div class="gp-msg" id="gpMsg" aria-live="polite"></div>
+          <button type="button" class="btn" id="gpAgain">다시 섞기</button>
+          <button type="button" class="btn" id="gpCopy">복사</button>
+          <button type="button" class="btn" id="gpPrint">인쇄</button>
+          <button type="button" class="btn" id="gpFull">크게 보기</button>
+          <button type="button" class="btn primary" id="gpFix">이 편성으로 확정</button>
+        </div>
+      </div>
+      <button type="button" class="gp-back" id="gpBack">준비 화면으로</button>
     </div>
   </section>
   <!-- ===== 쉬는 시간: the game site (game.ggaebi.kr) in a frame; loads only when this page opens ===== -->
@@ -10854,6 +11011,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { id: "convert", name: "표준문서 변환",   desc: "HWP DOC를 표준 형식으로",   category: "document", tint: "pink",   icon: "overlap", short: "표준문서", ready: true,  featured: true },
     { id: "sign",    name: "서명 만들기",     desc: "투명 배경 서명 PNG",        category: "document", tint: "sky",    icon: "pen",     short: "서명", ready: true },
     { id: "notice",  name: "알림장",          desc: "쓰는 대로 구글 시트에 쌓이는 알림장", category: "class", tint: "green", icon: "notice", short: "알림장", ready: true },
+    { id: "groups",  name: "모둠 편성",       desc: "덜 만난 친구끼리 골고루 나누기", category: "class", tint: "lilac", icon: "users", short: "모둠 편성", ready: true },
     { id: "ladder",  name: "사다리타기",      desc: "순서와 당번 공정하게",      category: "class",    tint: "teal",   icon: "ladder",  short: "사다리", ready: true },
     { id: "roulette", name: "룰렛 돌리기",    desc: "발표자와 순서 뽑기",        category: "class",    tint: "orange", icon: "wheel",   short: "룰렛", ready: true },
     { id: "exam",    name: "시험 안내 화면",  desc: "TV에 띄우는 시험 시간과 인원", category: "class", tint: "sky",    icon: "clock",   short: "시험 안내", ready: true },
@@ -10863,7 +11021,6 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { id: "capture", name: "영상 장면 캡처", desc: "원하는 순간을 사진으로", category: "video", tint: "blue", icon: "capture", short: "장면 캡처", ready: true },
     { id: "vcut", name: "영상 자르기", desc: "필요한 구간만 화질 그대로", category: "video", tint: "green", icon: "scissors", short: "영상 자르기", ready: true },
     { id: "video-compress", name: "동영상 압축", desc: "용량 줄이고 공유하기",   category: "video",    tint: "pink",   icon: "video",   ready: false },
-    { id: "groups",  name: "모둠 편성",       desc: "조건에 맞게 모둠 나누기",   category: "class",    tint: "teal",   icon: "users",   ready: false },
     { id: "seat",    name: "자리 배치",       desc: "학급 자리 간편하게",        category: "class",    tint: "lilac",  icon: "layout",  ready: false }
   ];
 
@@ -11245,7 +11402,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     else if (current === "extract") openExtract(files);
     else if (current === "capture") openCapture(files);
     else if (current === "vcut") openVcut(files);
-    else if (current === "home" || current === "guide" || current === "break" || current === "myclass" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer" || current === "notice") return;
+    else if (current === "home" || current === "guide" || current === "break" || current === "myclass" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer" || current === "notice" || current === "groups") return;
     else addMosaic(files);
   });
 })();
@@ -12812,7 +12969,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { k: "toolbox-exam", name: "시험 안내 화면 내용" },
     { k: "toolbox-timer", name: "타이머 제목과 시간" },
     { k: "toolbox-notice-set", name: "알림장의 자주 쓰는 문구" },
-    { k: "toolbox-notice", name: "이 기기에 둔 알림장 내용" }
+    { k: "toolbox-notice", name: "이 기기에 둔 알림장 내용" },
+    { k: "toolbox-groups", name: "모둠 편성의 명단, 조건, 기록" }
   ];
   function kept(k) { var v = get(k); return !!v && v !== "[]" && v !== "{}"; }
   var folder = null;
@@ -13340,6 +13498,523 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible" && location.hash.slice(1) === PANEL && linked() && !syncP) sync();
   });
+  enter();
+})();
+</script>
+<script>
+/* 모둠 편성: 준비 화면(명단·조건)과 실행 화면(편성·결과)을 나눕니다. 실행 화면에는 조건을 그리지 않아, 교실 화면에 띄워도
+   학생이 조건을 볼 수 없습니다. 확정한 편성은 기록으로 남기고, 다음 편성 때 함께한 횟수가 적은 조합을 먼저 고릅니다.
+   로그인해 드라이브에 연결하면 기록은 본인 구글 시트(학년도마다 하나)에 한 줄씩 덧붙이고,
+   조건은 시트가 아니라 드라이브의 이 사이트 전용 숨김 칸(groups-rules.json)에 둡니다. */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("panel-groups")) return;
+  var PANEL = "groups", KEY = "toolbox-groups", RULES_FILE = "groups-rules.json";
+  var SCOPES = ["https://www.googleapis.com/auth/drive.file", "https://www.googleapis.com/auth/drive.appdata"];
+  var SHEETS = "https://sheets.googleapis.com/v4/spreadsheets", DRIVE = "https://www.googleapis.com/drive/v3";
+  var HEAD = ["날짜", "편성 번호", "제목", "모둠", "이름"];
+  var COLORS = ["#5b45f2", "#12af71", "#f2740d", "#267afa", "#d6336c", "#0e9aa7", "#9b41ed", "#b8860b", "#3d7a2a", "#c0352b"];
+  var BIG = 100000;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var toastT = 0;
+  function toast(msg) {
+    var t = $("toast"); if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 4200);
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function schoolYear() { var d = new Date(); return String(d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1); }
+  function uniq(list) { var seen = {}; return list.filter(function (n) { if (seen[n]) return false; seen[n] = 1; return true; }); }
+  function cleanNames(text) { return uniq(String(text || "").split(/\r?\n|,/).map(function (s) { return s.replace(/\s+/g, " ").trim().slice(0, 20); }).filter(Boolean)).slice(0, 60); }
+
+  /* ---- what is kept in this browser ---- */
+  // rules: [{ k: "apart" | "together", m: [names] }], rt: when the rules last changed
+  // hist: [{ id, d, title, g: [[names]] }], pending: ids not yet written to the sheet
+  var S = { names: [], absent: [], mode: "count", n: 4, useHist: true, title: "", rules: [], rt: 0, hist: [], pending: [], sheet: null };
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && typeof raw === "object") {
+      if (Array.isArray(raw.names)) S.names = cleanNames(raw.names.join("\n"));
+      if (Array.isArray(raw.absent)) S.absent = raw.absent.filter(function (n) { return S.names.indexOf(n) >= 0; });
+      if (raw.mode === "size") S.mode = "size";
+      if (+raw.n >= 2 && +raw.n <= 20) S.n = Math.round(+raw.n);
+      S.useHist = raw.useHist !== false;
+      S.title = String(raw.title || "").slice(0, 30);
+      S.rules = cleanRules(raw.rules); S.rt = +raw.rt || 0;
+      S.hist = cleanHist(raw.hist);
+      if (Array.isArray(raw.pending)) S.pending = raw.pending.filter(function (id) { return S.hist.some(function (h) { return h.id === id; }); });
+      if (raw.sheet && typeof raw.sheet.id === "string") S.sheet = { email: String(raw.sheet.email || ""), id: raw.sheet.id, year: String(raw.sheet.year || ""), name: String(raw.sheet.name || "") };
+    }
+  } catch (e) {}
+  function cleanRules(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map(function (r) {
+      return r && (r.k === "apart" || r.k === "together") && Array.isArray(r.m) ? { k: r.k, m: uniq(r.m.filter(function (n) { return typeof n === "string" && n; })).slice(0, 12) } : null;
+    }).filter(function (r) { return r && r.m.length >= 2; }).slice(0, 40);
+  }
+  function cleanHist(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map(function (h) {
+      if (!h || typeof h.id !== "string" || !Array.isArray(h.g)) return null;
+      var g = h.g.map(function (grp) { return Array.isArray(grp) ? grp.filter(function (n) { return typeof n === "string" && n; }) : []; }).filter(function (grp) { return grp.length; });
+      return g.length ? { id: h.id, d: String(h.d || ""), title: String(h.title || ""), g: g } : null;
+    }).filter(Boolean);
+  }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---- making the groups ---- */
+  function present() { return S.names.filter(function (n) { return S.absent.indexOf(n) < 0; }); }
+  function groupCount(total) {
+    if (total < 2) return 0;
+    var k = S.mode === "count" ? S.n : Math.round(total / S.n);
+    return Math.max(1, Math.min(k, total));
+  }
+  function sizes(total, k) { var out = [], base = Math.floor(total / k), extra = total % k; for (var i = 0; i < k; i++) out.push(base + (i < extra ? 1 : 0)); return out; }
+  // how many times each pair has been in the same confirmed group; recent ones count a little more
+  function metTable() {
+    var met = {}, list = S.hist.slice(-40);
+    list.forEach(function (h, idx) {
+      var w = idx >= list.length - 3 ? 1.5 : 1;
+      h.g.forEach(function (grp) {
+        for (var i = 0; i < grp.length; i++) for (var j = i + 1; j < grp.length; j++) {
+          var a = grp[i] < grp[j] ? grp[i] + "\n" + grp[j] : grp[j] + "\n" + grp[i];
+          met[a] = (met[a] || 0) + w;
+        }
+      });
+    });
+    return met;
+  }
+  function solve(people) {
+    var n = people.length, k = groupCount(n);
+    if (!k) return null;
+    var sz = sizes(n, k), met = S.useHist ? metTable() : {};
+    // w[i][j]: what it costs to put i and j in the same group
+    var idx = {}; people.forEach(function (p, i) { idx[p] = i; });
+    var w = [], i, j;
+    for (i = 0; i < n; i++) { w.push([]); for (j = 0; j < n; j++) w[i].push(0); }
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+      var a = people[i] < people[j] ? people[i] + "\n" + people[j] : people[j] + "\n" + people[i];
+      var c = met[a] || 0; w[i][j] = w[j][i] = c * c + c;
+    }
+    var must = [];                                    // pairs that have to share a group
+    S.rules.forEach(function (r) {
+      var m = r.m.filter(function (p) { return p in idx; }).map(function (p) { return idx[p]; });
+      for (var x = 0; x < m.length; x++) for (var y = x + 1; y < m.length; y++) {
+        if (r.k === "apart") { w[m[x]][m[y]] += BIG; w[m[y]][m[x]] += BIG; } else must.push([m[x], m[y]]);
+      }
+    });
+    function cost(of) {
+      var t = 0;
+      for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) if (of[a] === of[b]) t += w[a][b];
+      must.forEach(function (p) { if (of[p[0]] !== of[p[1]]) t += BIG; });
+      return t;
+    }
+    function delta(of, a, b) {                         // change in cost if a and b swap groups
+      var ga = of[a], gb = of[b], t = 0;
+      for (var x = 0; x < n; x++) {
+        if (x === a || x === b) continue;
+        if (of[x] === ga) t += w[b][x] - w[a][x];
+        else if (of[x] === gb) t += w[a][x] - w[b][x];
+      }
+      must.forEach(function (p) {
+        var before = of[p[0]] !== of[p[1]];
+        var g0 = p[0] === a ? gb : p[0] === b ? ga : of[p[0]], g1 = p[1] === a ? gb : p[1] === b ? ga : of[p[1]];
+        t += ((g0 !== g1) - before) * BIG;
+      });
+      return t;
+    }
+    var best = null, bestCost = Infinity;
+    for (var round = 0; round < 12; round++) {
+      var order = people.map(function (_, q) { return q; });
+      for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+      var of = [], at = 0;
+      sz.forEach(function (s, g) { for (var q = 0; q < s; q++) of[order[at++]] = g; });
+      var cur = cost(of), temp = 2;
+      for (var step = 0; step < 6000 && cur > 0; step++) {
+        var a2 = Math.floor(Math.random() * n), b2 = Math.floor(Math.random() * n);
+        if (of[a2] === of[b2]) continue;
+        var d = delta(of, a2, b2);
+        if (d <= 0 || Math.random() < Math.exp(-d / temp)) { var g = of[a2]; of[a2] = of[b2]; of[b2] = g; cur += d; }
+        temp = Math.max(0.02, temp * 0.9985);
+      }
+      cur = cost(of);
+      if (cur < bestCost) { bestCost = cur; best = of.slice(); }
+      if (bestCost === 0) break;
+    }
+    var groups = sz.map(function () { return []; });
+    // keep the roster order inside each group
+    people.forEach(function (p, q) { groups[best[q]].push(p); });
+    return { groups: groups, broken: bestCost >= BIG };
+  }
+  // problems the teacher should hear about before running (prep screen only)
+  function ruleProblems() {
+    var people = present(), k = groupCount(people.length), out = [];
+    if (!k) return out;
+    var maxSize = Math.ceil(people.length / k);
+    S.rules.forEach(function (r) {
+      var m = r.m.filter(function (p) { return people.indexOf(p) >= 0; });
+      if (r.k === "apart" && m.length > k) out.push("떨어뜨릴 학생(" + m.join(", ") + ")이 모둠 수 " + k + "개보다 많습니다.");
+      if (r.k === "together" && m.length > maxSize) out.push("붙여 둘 학생(" + m.join(", ") + ")이 한 모둠 인원 " + maxSize + "명보다 많습니다.");
+    });
+    return out;
+  }
+
+  /* ---- Google: history sheet and the hidden rules file ---- */
+  var st = { busy: false, err: "" }, syncP = null, rulesId = null, rulesLoaded = false;
+  function user() { return window.TTAuth ? TTAuth.user() : null; }
+  function linked() { return !!(user() && window.TTDrive && TTDrive.ready()); }
+  function fail(code) { var e = new Error(code); e.code = code; return e; }
+  async function call(url, opts) {
+    var t = TTAuth.tokenFor(SCOPES);
+    if (!t) throw fail("auth");
+    opts = opts || {};
+    opts.headers = Object.assign({ Authorization: "Bearer " + t }, opts.body ? { "Content-Type": "application/json; charset=UTF-8" } : {});
+    var r;
+    try { r = await fetch(url, opts); } catch (e) { throw fail("network"); }
+    if (r.status === 401) { TTAuth.dropToken(); throw fail("auth"); }
+    if (!r.ok) {
+      var txt = ""; try { txt = await r.text(); } catch (e) {}
+      if (r.status === 403 && /SERVICE_DISABLED|has not been used in project|accessNotConfigured/i.test(txt)) throw fail("apioff");
+      if (r.status === 403 && /insufficient|ACCESS_TOKEN_SCOPE/i.test(txt)) { TTAuth.dropToken(); throw fail("auth"); }
+      if (r.status === 404) throw fail("notfound");
+      throw fail("api");
+    }
+    return r.json();
+  }
+  function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  async function ensureSheet() {
+    var u = user(), year = schoolYear(), label = "";
+    try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    var j = await call(DRIVE + "/files?" + qs({
+      q: "appProperties has { key='ttool' and value='groups' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
+      fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
+    }));
+    var f = (j.files || [])[0], made = false;
+    if (!f) {
+      var name = (label || year + "학년도") + " 모둠 편성 기록";
+      var cell = function (v) { return { userEnteredValue: { stringValue: v }, userEnteredFormat: { textFormat: { bold: true }, backgroundColor: { red: .9, green: .97, blue: .93 } } }; };
+      var c = await call(SHEETS + "?fields=spreadsheetId", { method: "POST", body: JSON.stringify({
+        properties: { title: name, locale: "ko_KR", timeZone: "Asia/Seoul" },
+        sheets: [{ properties: { title: "모둠 편성", gridProperties: { rowCount: 2000, columnCount: 5, frozenRowCount: 1 } },
+          data: [{ startRow: 0, startColumn: 0, rowData: [{ values: HEAD.map(cell) }], columnMetadata: [{ pixelSize: 110 }, { pixelSize: 130 }, { pixelSize: 180 }, { pixelSize: 80 }, { pixelSize: 140 }] }] }]
+      }) });
+      await call(DRIVE + "/files/" + encodeURIComponent(c.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "groups", year: year } }) });
+      f = { id: c.spreadsheetId, name: name }; made = true;
+    }
+    S.sheet = { email: u.email, id: f.id, year: year, name: f.name }; keep();
+    if (made) toast("내 드라이브에 \"" + f.name + "\" 시트를 만들었습니다.");
+    return f.id;
+  }
+  async function readHist(id) {
+    var j = await call(SHEETS + "/" + encodeURIComponent(id) + "/values/" + encodeURIComponent("A2:E") + "?valueRenderOption=FORMATTED_VALUE");
+    var by = {}, order = [];
+    (j.values || []).forEach(function (row) {
+      var run = String(row[1] || "").trim(), name = String(row[4] || "").trim(), grp = String(row[3] || "").trim();
+      if (!run || !name || !grp) return;
+      if (!by[run]) { by[run] = { id: run, d: String(row[0] || ""), title: String(row[2] || ""), map: {}, keys: [] }; order.push(run); }
+      if (!by[run].map[grp]) { by[run].map[grp] = []; by[run].keys.push(grp); }
+      by[run].map[grp].push(name);
+    });
+    return order.map(function (run) { var h = by[run]; return { id: h.id, d: h.d, title: h.title, g: h.keys.map(function (k) { return h.map[k]; }) }; });
+  }
+  function rowsOf(h) {
+    var rows = [];
+    h.g.forEach(function (grp, gi) { grp.forEach(function (name) { rows.push([h.d, h.id, h.title, (gi + 1) + "모둠", name]); }); });
+    return rows;
+  }
+  async function syncOnce() {
+    var id = await ensureSheet(), remote;
+    try { remote = await readHist(id); }
+    catch (e) {
+      if (e.code !== "notfound") throw e;
+      S.sheet = null; keep(); id = await ensureSheet(); remote = await readHist(id);
+    }
+    var have = {}; remote.forEach(function (h) { have[h.id] = 1; });
+    var send = S.hist.filter(function (h) { return S.pending.indexOf(h.id) >= 0 && !have[h.id]; });
+    if (send.length) {
+      var rows = []; send.forEach(function (h) { rows = rows.concat(rowsOf(h)); });
+      await call(SHEETS + "/" + encodeURIComponent(id) + "/values/" + encodeURIComponent("A1:E1") + ":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS", { method: "POST", body: JSON.stringify({ values: rows }) });
+    }
+    var sentIds = send.map(function (h) { return h.id; });
+    // the sheet is the record: rows deleted there are forgotten here too; runs confirmed meanwhile are kept
+    var later = S.hist.filter(function (h) { return S.pending.indexOf(h.id) >= 0 && sentIds.indexOf(h.id) < 0 && !have[h.id]; });
+    S.hist = remote.concat(send, later);
+    S.pending = later.map(function (h) { return h.id; });
+    keep();
+    await syncRules();
+  }
+  // the rules live in the hidden app folder, never in the sheet; the newer side wins
+  async function syncRules() {
+    if (!rulesLoaded) {
+      var f = await TTDrive.readAppJson(RULES_FILE);
+      rulesLoaded = true;
+      if (f) {
+        rulesId = f.id;
+        if (f.data && +f.data.t > S.rt) { S.rules = cleanRules(f.data.rules); S.rt = +f.data.t; keep(); return; }
+      }
+    }
+    if (S.rt && (!rulesSent || rulesSent < S.rt)) {
+      rulesId = await TTDrive.writeAppJson(RULES_FILE, { v: 1, t: S.rt, rules: S.rules }, rulesId);
+      rulesSent = S.rt;
+    }
+  }
+  var rulesSent = 0;
+  function sync() {
+    if (!linked()) return Promise.resolve();
+    if (syncP) return syncP;
+    st.busy = true; st.err = ""; drawSync();
+    syncP = syncOnce().then(function () {}, function (e) { st.err = (e && e.code) || "api"; }).then(function () {
+      syncP = null; st.busy = false;
+      if (view === "prep") drawPrep(); else drawMsg();
+    });
+    return syncP;
+  }
+
+  /* ---- prep screen ---- */
+  var view = "prep", picked = [], result = null, fixed = false, swapA = null, rolling = 0, reveal = false;
+  function sheetLink() { return S.sheet ? "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(S.sheet.id) + "/edit" : ""; }
+  var ICO = '<span class="nt-sync-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></span>';
+  function drawSync() {
+    var box = $("gpSync"), u = user(), cls = "nt-sync", h = ICO;
+    if (!window.TTAuth || !window.TTDrive) h += '<div class="nt-sync-txt"><b>이 기기에만 저장됩니다</b></div>';
+    else if (!u) { cls += " is-off"; h += '<div class="nt-sync-txt"><b>구글로 로그인하면 편성 기록이 내 구글 시트에 쌓입니다</b><small>지금은 이 기기에만 저장됩니다. 로그인하면 다른 기기에서도 같은 기록과 조건으로 편성할 수 있습니다.</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-gp="connect">구글 로그인하고 시트에 저장</button></div>'; }
+    else if (!linked()) { cls += " is-off"; h += '<div class="nt-sync-txt"><b>구글 시트에 연결해 주세요</b><small>' + (S.pending.length ? "아직 시트로 보내지 않은 편성이 " + S.pending.length + "회 있습니다. " : "") + '연결하면 편성 기록과 조건을 불러옵니다.</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-gp="connect">구글 시트 연결</button></div>'; }
+    else if (st.err) {
+      cls += " is-err";
+      h += '<div class="nt-sync-txt"><b>구글 시트와 주고받지 못했습니다</b><small>' + (st.err === "apioff" ? "구글 시트 기능이 아직 켜져 있지 않습니다." : st.err === "network" ? "인터넷 연결을 확인해 주세요." : st.err === "auth" ? "구글 연결이 끊겼습니다. 다시 연결해 주세요." : "잠시 뒤 다시 해 주세요.") + ' 기록은 이 기기에 남아 있습니다.</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-gp="' + (st.err === "auth" ? "connect" : "retry") + '">다시 시도</button></div>';
+    } else { cls += " is-on"; h += '<div class="nt-sync-txt"><b>내 구글 시트에 기록 중</b><small>' + esc(S.sheet ? S.sheet.name : "모둠 편성 기록") + (st.busy ? " · 주고받는 중..." : "") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>"; }
+    box.className = cls; box.innerHTML = h;
+  }
+  function planText() {
+    var total = present().length, k = groupCount(total);
+    if (!k) return "";
+    var sz = sizes(total, k), big = sz[0], small = sz[sz.length - 1];
+    return total + "명을 " + k + "모둠으로 나눕니다. " + (big === small ? "모둠마다 " + big + "명입니다." : big + "명 모둠 " + sz.filter(function (s) { return s === big; }).length + "개, " + small + "명 모둠 " + sz.filter(function (s) { return s === small; }).length + "개입니다.");
+  }
+  function drawPrep() {
+    drawSync();
+    var total = S.names.length, here = present().length;
+    $("gpCount").textContent = total ? total + "명" + (here < total ? " (오늘 " + here + "명)" : "") : "";
+    $("gpAbsent").innerHTML = S.names.map(function (n, i) {
+      var off = S.absent.indexOf(n) >= 0;
+      return '<button type="button" class="gp-chip' + (off ? " is-off" : "") + '" data-ab="' + i + '" aria-pressed="' + off + '" aria-label="' + esc(n) + (off ? ", 이번 편성에서 뺌" : "") + '">' + esc(n) + "</button>";
+    }).join("");
+    document.querySelectorAll('input[name="gpMode"]').forEach(function (r) { r.checked = r.value === S.mode; });
+    if (document.activeElement !== $("gpN")) $("gpN").value = S.n;
+    $("gpUnit").textContent = S.mode === "count" ? "모둠" : "명씩";
+    $("gpPlan").textContent = planText();
+    $("gpHist").checked = S.useHist;
+    $("gpHistInfo").textContent = S.hist.length ? "지금까지 확정한 편성 " + S.hist.length + "회" + (S.hist[S.hist.length - 1].d ? " (마지막 " + S.hist[S.hist.length - 1].d + ")" : "") + "를 참고합니다." : "아직 확정한 편성이 없습니다. 처음에는 무작위로 나눕니다.";
+    if (document.activeElement !== $("gpTitle")) $("gpTitle").value = S.title;
+    drawRules();
+    $("gpSum").textContent = here >= 2 ? planText() : "학생을 두 명 이상 넣어 주세요.";
+    $("gpRunBtn").disabled = here < 2;
+  }
+  function drawRules() {
+    $("gpRuleCount").textContent = S.rules.length ? S.rules.length + "개 저장됨" : "없음";
+    if (!$("gpSecret").open) { $("gpRules").innerHTML = ""; $("gpPick").innerHTML = ""; $("gpWarn").hidden = true; return; }   // nothing in the page while folded
+    $("gpRules").innerHTML = S.rules.map(function (r, i) {
+      return '<div class="gp-rule"><b class="' + r.k + '">' + (r.k === "apart" ? "떨어뜨리기" : "붙여 두기") + "</b><span>" + r.m.map(function (n) { return S.names.indexOf(n) >= 0 ? esc(n) : "<s>" + esc(n) + "</s>"; }).join(", ") + '</span><button type="button" class="btn small" data-rule="' + i + '">지우기</button></div>';
+    }).join("") || '<p class="gp-hint">저장된 조건이 없습니다.</p>';
+    picked = picked.filter(function (n) { return S.names.indexOf(n) >= 0; });
+    $("gpPick").innerHTML = S.names.map(function (n, i) {
+      var on = picked.indexOf(n) >= 0;
+      return '<button type="button" class="gp-chip' + (on ? " is-on" : "") + '" data-pick="' + i + '" aria-pressed="' + on + '">' + esc(n) + "</button>";
+    }).join("") || '<span class="gp-hint">먼저 명단을 넣어 주세요.</span>';
+    var bad = ruleProblems();
+    $("gpWarn").hidden = !bad.length;
+    $("gpWarn").textContent = bad.length ? "지킬 수 없는 조건이 있습니다. " + bad.join(" ") : "";
+  }
+  function rulesChanged() { S.rt = Date.now(); keep(); drawRules(); if (linked()) sync(); }
+
+  $("gpNames").addEventListener("input", function () {
+    S.names = cleanNames(this.value);
+    S.absent = S.absent.filter(function (n) { return S.names.indexOf(n) >= 0; });
+    keep(); drawPrep();
+  });
+  $("gpClass").addEventListener("click", function () {
+    if (!window.TTClass) { toast("명단을 불러오지 못했습니다. 새로고침해 주세요."); return; }
+    TTClass.names().then(function (list) {
+      if (!list.length) { toast("내 학급에 등록한 학생이 없습니다. 먼저 학생을 등록해 주세요."); location.hash = "#myclass"; return; }
+      S.names = cleanNames(list.join("\n")); S.absent = [];
+      $("gpNames").value = S.names.join("\n");
+      keep(); drawPrep(); toast("내 학급 명단 " + S.names.length + "명을 넣었습니다.");
+    }, function () { toast("명단을 불러오지 못했습니다."); });
+  });
+  $("gpAbsent").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ab]"); if (!b) return;
+    var n = S.names[+b.dataset.ab], i = S.absent.indexOf(n);
+    if (i >= 0) S.absent.splice(i, 1); else S.absent.push(n);
+    keep(); drawPrep();
+  });
+  document.querySelectorAll('input[name="gpMode"]').forEach(function (r) {
+    r.addEventListener("change", function () { if (this.checked) { S.mode = this.value; keep(); drawPrep(); } });
+  });
+  $("gpN").addEventListener("input", function () { var v = Math.round(+this.value); if (v >= 2 && v <= 20) { S.n = v; keep(); drawPrep(); } });
+  $("gpN").addEventListener("blur", function () { this.value = S.n; });
+  $("gpHist").addEventListener("change", function () { S.useHist = this.checked; keep(); });
+  $("gpTitle").addEventListener("input", function () { S.title = this.value.trim().slice(0, 30); keep(); });
+  $("gpSecret").addEventListener("toggle", function () { picked = []; drawRules(); });
+  $("gpPick").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pick]"); if (!b) return;
+    var n = S.names[+b.dataset.pick], i = picked.indexOf(n);
+    if (i >= 0) picked.splice(i, 1); else picked.push(n);
+    drawRules();
+  });
+  $("gpRuleAdd").addEventListener("click", function () {
+    if (picked.length < 2) { toast("학생을 두 명 이상 눌러 주세요."); return; }
+    if (S.rules.length >= 40) { toast("조건은 40개까지 넣을 수 있습니다."); return; }
+    var kind = document.querySelector('input[name="gpKind"]:checked').value;
+    S.rules.push({ k: kind, m: picked.slice(0, 12) }); picked = [];
+    rulesChanged();
+  });
+  $("gpRules").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-rule]"); if (!b) return;
+    S.rules.splice(+b.dataset.rule, 1); rulesChanged();
+  });
+  $("gpSync").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-gp]"); if (!b || !window.TTDrive) return;
+    if (b.dataset.gp === "connect") TTDrive.connect().then(sync, function () {}); else sync();
+  });
+  $("gpRunBtn").addEventListener("click", function () {
+    if (present().length < 2) return;
+    var bad = ruleProblems();
+    if (bad.length && !window.confirm("지킬 수 없는 조건이 있습니다.\n" + bad.join("\n") + "\n\n지킬 수 있는 만큼만 지키고 실행할까요?")) return;
+    show("run");
+  });
+
+  /* ---- run screen: nothing about the rules is ever drawn here ---- */
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function drawRun() {
+    $("gpRunTitle").textContent = S.title || "모둠 편성";
+    var has = !!result;
+    $("gpStart").hidden = has; $("gpBoard").hidden = !has; $("gpCtrl").hidden = !has;
+    if (!has) { $("gpStartInfo").textContent = planText(); return; }
+    $("gpBoard").innerHTML = result.map(function (grp, gi) {
+      return '<div class="gp-group" style="--gc:' + COLORS[gi % COLORS.length] + ";animation-delay:" + (rolling ? 0 : gi * 90) + 'ms"><h4>' + (gi + 1) + "모둠<small>" + grp.length + "명</small></h4>" + grp.map(function (n, ni) {
+        var pick = swapA && swapA[0] === gi && swapA[1] === ni;
+        return '<button type="button" class="gp-mem' + (pick ? " is-pick" : "") + '" data-mem="' + gi + "," + ni + '"' + (rolling ? " disabled" : "") + ">" + esc(n) + "</button>";
+      }).join("") + "</div>";
+    }).join("");
+    $("gpBoard").classList.toggle("is-rolling", !!rolling);
+    $("gpBoard").classList.toggle("is-new", reveal); reveal = false;
+    ["gpAgain", "gpCopy", "gpPrint", "gpFix"].forEach(function (id) { $(id).disabled = !!rolling; });
+    $("gpFix").disabled = !!rolling || fixed;
+    $("gpFix").textContent = fixed ? "확정됨" : "이 편성으로 확정";
+    $("gpFull").textContent = fsEl() === $("gpStage") ? "작게 보기" : "크게 보기";
+    drawMsg();
+  }
+  function drawMsg() {
+    var el = $("gpMsg");
+    el.className = "gp-msg";
+    if (rolling) el.textContent = "섞는 중...";
+    else if (swapA) el.textContent = "바꿀 다른 학생을 누르세요.";
+    else if (fixed) { el.classList.add("is-ok"); el.textContent = linked() ? (st.busy ? "확정했습니다. 시트에 기록하는 중..." : st.err ? "확정했습니다. 시트에는 나중에 기록됩니다." : "확정했습니다. 구글 시트에 기록했습니다.") : "확정했습니다. 이 기기에 기록했습니다."; }
+    else el.textContent = "이름 두 개를 차례로 누르면 자리를 맞바꿉니다.";
+  }
+  function make() {
+    var people = present(), out = solve(people);
+    if (!out) { toast("학생이 두 명 이상 있어야 합니다."); show("prep"); return; }
+    fixed = false; swapA = null;
+    // a short shuffle on screen, then the real result
+    clearInterval(rolling);
+    var ticks = 0, sz = out.groups.map(function (g) { return g.length; });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var step = function () {
+      var mix = people.slice().sort(function () { return Math.random() - .5; }), at = 0;
+      result = sz.map(function (s) { var g = mix.slice(at, at + s); at += s; return g; });
+      drawRun();
+      if (++ticks >= 9) { clearInterval(rolling); rolling = 0; result = out.groups; reveal = true; drawRun(); }
+    };
+    if (reduce) { result = out.groups; rolling = 0; drawRun(); return; }
+    rolling = setInterval(step, 130); step();
+  }
+  $("gpStartBtn").addEventListener("click", make);
+  $("gpAgain").addEventListener("click", make);
+  $("gpBoard").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mem]"); if (!b || rolling) return;
+    var p = b.dataset.mem.split(",").map(Number);
+    if (!swapA) { swapA = p; drawRun(); return; }
+    if (swapA[0] === p[0] && swapA[1] === p[1]) { swapA = null; drawRun(); return; }
+    var x = result[swapA[0]][swapA[1]];
+    result[swapA[0]][swapA[1]] = result[p[0]][p[1]]; result[p[0]][p[1]] = x;
+    swapA = null;
+    if (fixed) { fixed = false; }                    // changed after confirming: confirm again to record it
+    drawRun();
+  });
+  $("gpFix").addEventListener("click", function () {
+    if (!result || fixed || rolling) return;
+    var id = today().replace(/-/g, "") + "-" + Date.now().toString(36).slice(-5);
+    S.hist.push({ id: id, d: today(), title: S.title, g: result.map(function (g) { return g.slice(); }) });
+    S.pending.push(id);
+    if (S.hist.length > 300) S.hist = S.hist.slice(-300);
+    fixed = true; keep(); drawRun();
+    if (linked()) sync();
+  });
+  function plain() { return (S.title ? "[" + S.title + "]\n" : "") + result.map(function (g, i) { return (i + 1) + "모둠: " + g.join(", "); }).join("\n"); }
+  $("gpCopy").addEventListener("click", function () {
+    var text = plain(), done = function () { toast("복사했습니다. 붙여 넣어 쓰세요."); };
+    var old = function () {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;left:-999px;top:0";
+      (fsEl() || document.body).appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); if (ok) done(); else toast("복사하지 못했습니다.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, old); else old();
+  });
+  $("gpPrint").addEventListener("click", function () {
+    var box = document.querySelector("body > .gp-print");
+    if (!box) { box = document.createElement("div"); box.className = "gp-print"; document.body.appendChild(box); }
+    box.innerHTML = "<h3>" + esc(S.title || "모둠 편성") + " (" + today() + ")</h3><table>" + result.map(function (g, i) { return "<tr><th>" + (i + 1) + "모둠</th><td>" + esc(g.join(", ")) + "</td></tr>"; }).join("") + "</table>";
+    document.body.classList.add("gp-printing");
+    var off = function () { document.body.classList.remove("gp-printing"); window.removeEventListener("afterprint", off); };
+    window.addEventListener("afterprint", off);
+    var go = function () { window.print(); setTimeout(off, 1000); };
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); setTimeout(go, 400); } else go();
+  });
+  $("gpFull").addEventListener("click", function () {
+    var stage = $("gpStage");
+    if (fsEl() === stage) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    var req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    if (!req) { toast("이 브라우저는 크게 보기를 지원하지 않습니다."); return; }
+    try { var p = req.call(stage); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  });
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+    document.addEventListener(ev, function () { $("gpStage").classList.toggle("is-full", fsEl() === $("gpStage")); if (view === "run") drawRun(); });
+  });
+  $("gpBack").addEventListener("click", function () { show("prep"); });
+
+  function show(v) {
+    view = v;
+    if (v === "prep") {
+      clearInterval(rolling); rolling = 0;
+      if (fsEl() === $("gpStage")) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+      $("gpSecret").open = false; picked = [];           // always folded when the prep screen appears
+      $("gpNames").value = S.names.join("\n");
+      drawPrep();
+    } else {
+      // leave nothing about the rules in the page while the class is watching
+      $("gpSecret").open = false; picked = [];
+      $("gpRules").innerHTML = ""; $("gpPick").innerHTML = ""; $("gpWarn").hidden = true; $("gpWarn").textContent = "";
+      result = null; fixed = false; swapA = null; drawRun();
+    }
+    $("gpPrep").hidden = v !== "prep"; $("gpRun").hidden = v !== "run";
+    $("gpSub").hidden = v === "run";
+    window.scrollTo(0, 0);
+  }
+
+  var started = false;
+  function enter() {
+    if (location.hash.slice(1) !== PANEL) { clearInterval(rolling); rolling = 0; return; }
+    if (!started) { started = true; if (window.TTAuth) TTAuth.onChange(function () { st.err = ""; rulesLoaded = false; rulesId = null; if (view === "prep") drawPrep(); }); }
+    show("prep");
+    if (linked()) sync();
+  }
+  window.addEventListener("hashchange", enter);
   enter();
 })();
 </script>
