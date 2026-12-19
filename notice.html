@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>알림장 | TeachersTool</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/* 학부모용 알림장 보기: 선생님이 "학부모 공개"를 켠 구글 시트를 읽어서 보여 주는 한 장짜리 화면입니다.
+   주소의 s= 뒤가 시트 번호, n= 뒤가 학급 이름입니다. 이 화면은 읽기만 하고 아무것도 저장하지 않습니다. */
+:root { --fg: #151826; --muted: #5b6277; --line: #e4e7ef; --accent: #5b45f2; --accent-dark: #4832dc; --soft: #f2efff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f7fb; color: var(--fg); font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; font-size: 17px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { margin: 6px 0 16px; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.35; }
+h1 small { display: block; color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.nav { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.nav b { flex: 1 1 auto; min-width: 0; font-size: 19px; font-weight: 800; }
+.nav b small { margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--soft); color: var(--accent-dark); font-size: 12px; font-weight: 700; vertical-align: middle; }
+button { font: inherit; cursor: pointer; }
+.btn { min-width: 44px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--fg); font-size: 15px; font-weight: 700; }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn:not(:disabled):hover { border-color: var(--accent); }
+ol { margin: 0; padding: 0; list-style: none; }
+ol li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+ol li:first-child { border-top: 0; }
+ol li i { flex: none; width: 1.6em; color: var(--accent-dark); font-style: normal; font-weight: 800; }
+ol li.sub { padding: 0 0 9px calc(1.6em + 10px); border-top: 0; color: var(--muted); font-size: .94em; }
+.msg { margin: 0; color: var(--muted); }
+h2 { margin: 26px 0 10px; font-size: 15px; font-weight: 800; }
+.days { display: flex; flex-wrap: wrap; gap: 6px; }
+.days button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--fg); font-size: 14px; }
+.days button[aria-current="true"] { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 700; }
+footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+footer a { color: var(--accent-dark); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><small id="cls"></small>알림장</h1>
+  <div class="card">
+    <div class="nav" id="nav" hidden>
+      <b id="day"></b>
+      <button type="button" class="btn" id="prev" aria-label="앞 알림장">◀</button>
+      <button type="button" class="btn" id="next" aria-label="다음 알림장">▶</button>
+    </div>
+    <ol id="list"></ol>
+    <p class="msg" id="msg">알림장을 불러오는 중입니다...</p>
+  </div>
+  <h2 id="daysHead" hidden>지난 알림장</h2>
+  <div class="days" id="days"></div>
+  <footer>선생님이 공개한 알림장을 그대로 보여 주는 화면입니다. 이 화면은 아무 정보도 모으거나 저장하지 않습니다. <a href="./">TeachersTool</a></footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  var q = new URLSearchParams(location.search), id = q.get("s") || "", name = (q.get("n") || "").slice(0, 60);
+  var days = {}, keys = [], cur = "";
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function nice(k) { var p = k.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + "월 " + (+p[2]) + "일 " + WEEK[d.getDay()] + "요일"; }
+  function todayKey() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function stop(text) { $("msg").textContent = text; $("msg").hidden = false; $("nav").hidden = true; $("list").textContent = ""; }
+
+  if (name) { $("cls").textContent = name; document.title = name + " 알림장"; }
+  if (!/^[A-Za-z0-9_-]{20,}$/.test(id)) { stop("주소가 올바르지 않습니다. 선생님께 받은 주소를 다시 확인해 주세요."); return; }
+
+  // a date cell comes as text ("2026-12-18") or, when it was typed into the sheet by hand, as Date(2026,11,18)
+  function dateOf(c) {
+    if (!c || c.v == null) return "";
+    var m = String(c.v).match(/^Date\((\d+),(\d+),(\d+)/);
+    if (m) return m[1] + "-" + pad(+m[2] + 1) + "-" + pad(+m[3]);
+    m = String(c.f || c.v).match(/\d+/g);
+    if (!m || m.length < 3) return "";
+    return (+m[0] < 100 ? 2000 + +m[0] : +m[0]) + "-" + pad(+m[1]) + "-" + pad(+m[2]);
+  }
+  function show(k) {
+    cur = k;
+    var i = keys.indexOf(k), list = $("list");
+    $("day").textContent = k.slice(0, 4) + "년 " + nice(k);
+    if (k === todayKey()) { var s = document.createElement("small"); s.textContent = "오늘"; $("day").appendChild(s); }
+    list.textContent = "";
+    var n = 0;
+    days[k].forEach(function (t) {
+      var li = document.createElement("li"), sub = /^\s*[-–·•]/.test(t) && n > 0;
+      if (sub) { li.className = "sub"; li.textContent = "- " + t.replace(/^\s*[-–·•]\s*/, ""); }
+      else {
+        n++;
+        var num = document.createElement("i"), span = document.createElement("span");
+        num.textContent = n + "."; span.textContent = t;
+        li.appendChild(num); li.appendChild(span);
+      }
+      list.appendChild(li);
+    });
+    $("prev").disabled = i <= 0; $("next").disabled = i >= keys.length - 1;
+    [].forEach.call($("days").children, function (b) { b.setAttribute("aria-current", b.dataset.k === k ? "true" : "false"); });
+  }
+  window.ttNotice = function (res) {
+    clearTimeout(timer);
+    if (!res || res.status !== "ok" || !res.table) { stop("알림장을 볼 수 없습니다. 선생님이 공개를 껐거나 주소가 바뀌었을 수 있습니다."); return; }
+    var last = "";
+    (res.table.rows || []).forEach(function (r) {
+      var c = r.c || [], text = c[1] && c[1].v != null ? String(c[1].v).replace(/\s+/g, " ").trim() : "";
+      var d = dateOf(c[0]) || last;
+      if (d) last = d;
+      if (!d || !text) return;
+      (days[d] = days[d] || []).push(text);
+    });
+    keys = Object.keys(days).sort();
+    if (!keys.length) { stop("아직 쓴 알림장이 없습니다."); return; }
+    $("msg").hidden = true; $("nav").hidden = false; $("daysHead").hidden = keys.length < 2;
+    var box = $("days");
+    keys.slice(-30).reverse().forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.dataset.k = k; b.textContent = (+k.slice(5, 7)) + "/" + (+k.slice(8)) + "(" + WEEK[new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8)).getDay()] + ")";
+      box.appendChild(b);
+    });
+    if (keys.length < 2) box.hidden = true;
+    // open on today's, or the newest one written up to today
+    var t = todayKey(), pick = keys[keys.length - 1];
+    for (var i = keys.length - 1; i >= 0; i--) if (keys[i] <= t) { pick = keys[i]; break; }
+    show(pick);
+  };
+  $("prev").addEventListener("click", function () { var i = keys.indexOf(cur); if (i > 0) show(keys[i - 1]); });
+  $("next").addEventListener("click", function () { var i = keys.indexOf(cur); if (i < keys.length - 1) show(keys[i + 1]); });
+  $("days").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { show(b.dataset.k); window.scrollTo(0, 0); } });
+
+  var timer = setTimeout(function () { stop("알림장을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요."); }, 15000);
+  var sc = document.createElement("script");
+  sc.src = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(id) + "/gviz/tq?tqx=" + encodeURIComponent("out:json;responseHandler:ttNotice") + "&headers=1&tq=" + encodeURIComponent("select A, C");
+  sc.onerror = function () { clearTimeout(timer); stop("알림장을 볼 수 없습니다. 선생님이 공개를 껐거나 주소가 바뀌었을 수 있습니다."); };
+  document.head.appendChild(sc);
+})();
+</script>
+</body>
+</html>
