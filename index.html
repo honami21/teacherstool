@@ -3297,6 +3297,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
               <span id="gpUnit"></span>
             </div>
             <p class="gp-hint" id="gpPlan"></p>
+            <label class="check" id="gpSexRow" hidden><input type="checkbox" id="gpSex"> 남녀 고르게 섞기</label>
             <label class="check"><input type="checkbox" id="gpHist"> 지금까지 덜 만난 친구와 먼저 편성</label>
             <p class="gp-hint" id="gpHistInfo"></p>
             <div class="rl-title-field"><label for="gpTitle">편성 제목 (선택)</label><input type="text" class="gp-in title" id="gpTitle" maxlength="30" placeholder="예: 과학 실험 모둠"></div>
@@ -13795,7 +13796,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   /* ---- what is kept in this browser ---- */
   // rules: [{ k: "apart" | "together", m: [names] }], rt: when the rules last changed
   // hist: [{ id, d, title, g: [[names]] }], pending: ids not yet written to the sheet
-  var S = { names: [], absent: [], mode: "count", n: 4, useHist: true, title: "", rules: [], rt: 0, hist: [], pending: [], sheet: null };
+  // sex: { name: "남" | "여" } as far as 내 학급 knows it; mix: spread boys and girls evenly
+  var S = { names: [], absent: [], mode: "count", n: 4, useHist: true, title: "", rules: [], rt: 0, hist: [], pending: [], sheet: null, sex: {}, mix: true };
   try {
     var raw = JSON.parse(localStorage.getItem(KEY) || "null");
     if (raw && typeof raw === "object") {
@@ -13804,6 +13806,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       if (raw.mode === "size") S.mode = "size";
       if (+raw.n >= 2 && +raw.n <= 20) S.n = Math.round(+raw.n);
       S.useHist = raw.useHist !== false;
+      S.mix = raw.mix !== false;
+      if (raw.sex && typeof raw.sex === "object") S.names.forEach(function (n) { if (raw.sex[n] === "남" || raw.sex[n] === "여") S.sex[n] = raw.sex[n]; });
       S.title = String(raw.title || "").slice(0, 30);
       S.rules = cleanRules(raw.rules); S.rt = +raw.rt || 0;
       S.hist = cleanHist(raw.hist);
@@ -13860,6 +13864,11 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
       var a = people[i] < people[j] ? people[i] + "\n" + people[j] : people[j] + "\n" + people[i];
       var c = met[a] || 0; w[i][j] = w[j][i] = c * c + c;
+    }
+    if (S.mix) {                                      // two of the same sex together cost a little: that spreads them out
+      for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+        if (S.sex[people[i]] && S.sex[people[i]] === S.sex[people[j]]) { w[i][j] += 4; w[j][i] += 4; }
+      }
     }
     var must = [];                                    // pairs that have to share a group
     S.rules.forEach(function (r) {
@@ -14070,6 +14079,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     $("gpUnit").textContent = S.mode === "count" ? "모둠" : "명씩";
     $("gpPlan").textContent = planText();
     $("gpHist").checked = S.useHist;
+    var sexed = present().filter(function (n) { return S.sex[n]; }).length;
+    $("gpSexRow").hidden = !sexed;
+    $("gpSex").checked = S.mix;
     $("gpHistInfo").textContent = S.hist.length ? "지금까지 확정한 편성 " + S.hist.length + "회" + (S.hist[S.hist.length - 1].d ? " (마지막 " + S.hist[S.hist.length - 1].d + ")" : "") + "를 참고합니다." : "아직 확정한 편성이 없습니다. 처음에는 무작위로 나눕니다.";
     if (document.activeElement !== $("gpTitle")) $("gpTitle").value = S.title;
     drawRules();
@@ -14100,9 +14112,11 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   });
   $("gpClass").addEventListener("click", function () {
     if (!window.TTClass) { toast("명단을 불러오지 못했습니다. 새로고침해 주세요."); return; }
-    TTClass.names().then(function (list) {
-      if (!list) return;
+    TTClass.pick().then(function (cl) {
+      if (!cl) return;
+      var list = cl.students.map(function (st) { return st.name; });
       if (!list.length) { toast("내 학급에 등록한 학생이 없습니다. 먼저 학생을 등록해 주세요."); location.hash = "#myclass"; return; }
+      S.sex = {}; cl.students.forEach(function (st) { if (st.sex) S.sex[st.name] = st.sex; });
       S.names = cleanNames(list.join("\n")); S.absent = [];
       $("gpNames").value = S.names.join("\n");
       keep(); drawPrep(); toast("내 학급 명단 " + S.names.length + "명을 넣었습니다.");
@@ -14120,6 +14134,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   $("gpN").addEventListener("input", function () { var v = Math.round(+this.value); if (v >= 2 && v <= 20) { S.n = v; keep(); drawPrep(); } });
   $("gpN").addEventListener("blur", function () { this.value = S.n; });
   $("gpHist").addEventListener("change", function () { S.useHist = this.checked; keep(); });
+  $("gpSex").addEventListener("change", function () { S.mix = this.checked; keep(); });
   $("gpTitle").addEventListener("input", function () { S.title = this.value.trim().slice(0, 30); keep(); });
   $("gpSecret").addEventListener("toggle", function () { picked = []; drawRules(); });
   $("gpPick").addEventListener("click", function (e) {
