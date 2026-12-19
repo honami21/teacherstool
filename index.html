@@ -771,6 +771,44 @@ ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; 
 .nt-found span { display: block; margin-top: 2px; font-size: 14px; overflow-wrap: anywhere; }
 .nt-found mark { background: #fff1a8; color: inherit; border-radius: 3px; }
 .nt-found p { margin: 0; color: var(--muted); font-size: 14px; }
+.nt-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.nt-due { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.nt-due .nt-date-in { padding: 4px 8px; font-size: 13px; font-weight: 500; }
+.nt-suggest { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; background: #fff8e6; border: 1px solid #f3e2b3; }
+.nt-suggest-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; color: #8a5a00; }
+.nt-sg { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid #ecd9a3; background: #fff; font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
+.nt-sg:hover { border-color: var(--accent); }
+.nt-sg small { color: #a25b00; font-weight: 700; }
+.nt-rep summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--accent-dark); width: max-content; max-width: 100%; }
+.nt-rep summary small { margin-left: 6px; color: var(--muted); font-weight: 500; }
+.nt-rep .nt-hint { margin: 8px 0; }
+.nt-rep-list { display: flex; flex-direction: column; gap: 6px; }
+.nt-rep-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.nt-rep-item b { flex: none; color: var(--accent-dark); font-size: 13px; }
+.nt-rep-item span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.nt-rep-add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.nt-rep-add input[type="text"] { flex: 1 1 160px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px; }
+.nt-rep-days { display: inline-flex; gap: 4px; }
+.nt-rep-days label { position: relative; cursor: pointer; }
+.nt-rep-days input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.nt-rep-days span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--muted); }
+.nt-rep-days input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.nt-rep-days input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nt-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.nt-tag { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.nt-tag[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.nt-found i { font-style: normal; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: var(--sunken); font-size: 12px; font-weight: 700; color: var(--muted); }
+.nt-last { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.nt-last h4 { margin: 0; font-size: 14px; font-weight: 800; }
+.nt-last-day { padding: 10px 12px; border-radius: 10px; background: var(--sunken); font-size: 14px; }
+.nt-last-day b { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--accent-dark); margin-bottom: 4px; }
+.nt-last-day ol { margin: 0; padding: 0; list-style: none; }
+.nt-last-day li i { font-style: normal; font-weight: 700; margin-right: 6px; }
+.nt-last-day li.is-sub { padding-left: 1.2em; color: var(--muted); }
+.nt-pub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 18px; border: 1px solid var(--line); border-radius: var(--radius-card); font-size: 14px; }
+.nt-pub b { font-weight: 800; }
+.nt-pub .nt-pub-link { flex: 1 1 240px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunken); font-family: var(--font-data); font-size: 12.5px; }
+.nt-pub span { flex: 1 1 240px; min-width: 0; color: var(--muted); }
 .nt-big { display: none; }
 .nt-big.is-open { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 400; background: #fff; padding: clamp(18px, 3vw, 44px); overflow: auto; }
 .nt-big.is-dark { background: #14161f; color: #f4f5f9; }
@@ -898,6 +936,19 @@ ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; 
 .tc-box .tc-cancel { align-self: flex-end; text-align: center; font-weight: 500; }
 @media (max-width: 640px) { .fs-cls.has-memo { grid-template-columns: 1fr 1fr 1fr; } .fs-st.v2 { grid-template-columns: auto minmax(0, 1fr) auto; } .fs-st.v2 .fs-refs { grid-column: 1 / -1; } .fs-st.v2 .fs-st-acts { grid-column: 1 / -1; justify-content: flex-end; } }
 
+.gp-meet { border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+.gp-meet > summary { padding: 16px 20px; cursor: pointer; font-weight: 800; font-size: 16px; }
+.gp-meet > summary small { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.gp-meet-body { display: flex; flex-direction: column; gap: 12px; padding: 0 20px 20px; }
+.gp-meet-body p { margin: 0; font-size: 14px; }
+.gp-meet-wrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 10px; }
+.gp-meet-tb { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.gp-meet-tb th, .gp-meet-tb td { border: 1px solid var(--line); padding: 4px 5px; text-align: center; min-width: 26px; white-space: nowrap; }
+.gp-meet-tb thead th { position: sticky; top: 0; background: var(--sunken); writing-mode: vertical-rl; padding: 6px 3px; z-index: 1; }
+.gp-meet-tb tbody th { position: sticky; left: 0; background: var(--sunken); text-align: left; }
+.gp-meet-tb td.me { background: var(--sunken); }
+.st-print .st-desk.has-face { flex-direction: column; gap: 2mm; padding: 2mm 1mm; }
+.st-print .st-desk img { width: 16mm; height: 16mm; border-radius: 50%; object-fit: cover; }
 /* ===== 자리 배치 (seat) ===== */
 .st-room { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .st-front { align-self: center; padding: 6px 34px; border-radius: 8px; background: #2c3e37; color: #fff; font-size: .8em; font-weight: 700; letter-spacing: .1em; }
@@ -2985,6 +3036,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       <div class="field">
         <span class="label">이름 불러오기</span>
         <button type="button" class="btn small primary" id="ldClass">내 학급 명단 넣기</button>
+        <button type="button" class="btn small" id="ldGroups">모둠 넣기</button>
         <button type="button" class="btn small" id="ldRoster">명렬표 엑셀 불러오기</button>
         <input type="file" id="ldRosterIn" accept=".xlsx,.xls,.csv" hidden>
         <button type="button" class="btn small ghost" id="ldClearNames">이름 비우기</button>
@@ -3061,6 +3113,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
         <button type="button" class="btn small" id="rlFillNum">번호로 채우기</button>
         <button type="button" class="btn small" id="rlFillLd">사다리타기 이름 가져오기</button>
         <button type="button" class="btn small primary" id="rlClass">내 학급 명단 넣기</button>
+        <button type="button" class="btn small" id="rlGroups">모둠 넣기</button>
         <button type="button" class="btn small" id="rlRoster">명렬표 엑셀 불러오기</button>
         <input type="file" id="rlRosterIn" accept=".xlsx,.xls,.csv" hidden>
         <button type="button" class="btn small ghost" id="rlClear">비우기</button>
@@ -3247,6 +3300,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       <p class="sub">오늘의 알림장을 쓰고 교실 TV에 크게 띄우세요. 구글로 로그인하면 쓴 내용이 내 구글 시트에 날짜별로 쌓여, 언제든 다시 찾아볼 수 있습니다.</p>
     </div>
     <div class="nt-sync" id="ntSync" aria-live="polite"></div>
+    <div class="nt-pub" id="ntPub" hidden></div>
     <div class="nt-layout">
       <div class="nt-card">
         <div class="nt-date">
@@ -3258,8 +3312,26 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
         </div>
         <textarea class="nt-text" id="ntText" spellcheck="false" aria-label="알림장 내용" placeholder="한 줄에 하나씩 쓰세요. 번호는 자동으로 붙습니다.&#10;예)&#10;내일 체육복 입고 오기&#10;수학 익힘책 42쪽 풀기&#10;- 틀린 문제는 다시 풀기"></textarea>
         <p class="nt-hint">한 줄이 한 항목입니다. 줄 앞에 - 를 붙이면 번호 없이 윗줄에 딸린 설명이 됩니다.</p>
+        <div class="nt-tools">
+          <label class="nt-due">마감일 <input type="date" class="nt-date-in" id="ntDue" aria-label="마감일"></label>
+          <button type="button" class="btn small" id="ntDueAdd">마지막 줄에 붙이기</button>
+          <button type="button" class="btn small" id="ntTt">다음 날 시간표 넣기</button>
+        </div>
+        <div class="nt-suggest" id="ntSuggest" hidden></div>
         <div class="nt-ph-head"><span>자주 쓰는 문구 (누르면 들어갑니다)</span><button type="button" class="btn small" id="ntPhEdit" aria-pressed="false">문구 고치기</button></div>
         <div class="nt-phrases" id="ntPhrases"></div>
+        <details class="nt-rep" id="ntRep">
+          <summary>반복 항목 <small id="ntRepCount"></small></summary>
+          <p class="nt-hint">요일을 정해 두면 그 요일 알림장을 쓸 때 "넣을 항목"으로 나타납니다.</p>
+          <div class="nt-rep-list" id="ntRepList"></div>
+          <form class="nt-rep-add" id="ntRepAdd">
+            <input type="text" id="ntRepIn" maxlength="40" placeholder="예: 실내화 가져가기" aria-label="반복 항목">
+            <span class="nt-rep-days" role="group" aria-label="요일">
+              <label><input type="checkbox" value="1"><span>월</span></label><label><input type="checkbox" value="2"><span>화</span></label><label><input type="checkbox" value="3"><span>수</span></label><label><input type="checkbox" value="4"><span>목</span></label><label><input type="checkbox" value="5"><span>금</span></label>
+            </span>
+            <button type="submit" class="btn small primary">넣기</button>
+          </form>
+        </details>
         <form class="nt-ph-add" id="ntPhAdd" hidden><input type="text" id="ntPhIn" maxlength="40" placeholder="새 문구" aria-label="새 문구"><button type="submit" class="btn small primary">넣기</button></form>
         <div class="nt-acts">
           <div class="nt-save" id="ntSave" aria-live="polite"></div>
@@ -3278,7 +3350,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
         </div>
         <div class="nt-cal" id="ntCal"></div>
         <input type="search" class="nt-search" id="ntSearch" placeholder="낱말로 찾기 (예: 현장체험학습)" aria-label="지난 알림장에서 낱말로 찾기">
+        <div class="nt-tags" id="ntTags" role="group" aria-label="분류로 모아 보기"></div>
         <div class="nt-found" id="ntFound" aria-live="polite"></div>
+        <div class="nt-last" id="ntLast" hidden></div>
       </div>
     </div>
     <ul class="foot">
@@ -3286,6 +3360,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       <li>구글 시트는 내 드라이브에 만들어지며 나만 볼 수 있습니다. 시트에서 직접 고친 내용도 이 화면에 반영됩니다. 첫 줄의 제목(날짜, 번호, 내용)과 열 순서는 바꾸지 마세요.</li>
       <li>"복사"를 누르면 학부모 안내 앱이나 문자에 붙여 넣기 좋은 글로 복사됩니다.</li>
       <li>달력에서 점이 찍힌 날은 알림장을 쓴 날입니다. 날짜를 누르면 그날 알림장을 보고 고칠 수 있습니다.</li>
+      <li>항목은 내용을 보고 숙제, 준비물, 행사, 안내로 자동 분류해 시트에 함께 적습니다. 줄 앞에 [숙제]처럼 쓰면 그 분류로 정해집니다.</li>
+      <li>줄 끝에 (~12/24)처럼 마감일이 붙은 항목은 그날까지 "넣을 항목"에 계속 나타나, 다음 날 알림장에 쉽게 다시 넣을 수 있습니다.</li>
+      <li>"학부모 공개"를 켜면 주소를 아는 사람은 누구나 로그인 없이 이 알림장 시트의 내용을 볼 수 있습니다. 학생 이름 같은 개인 정보는 알림장에 쓰지 마세요.</li>
     </ul>
     <div class="nt-big" id="ntBigView">
       <div class="nt-big-head">
@@ -3336,6 +3413,10 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
           </div>
         </div>
       </div>
+      <details class="gp-meet" id="gpMeet">
+        <summary>만남 현황 <small>지금까지 누가 누구와 같은 모둠이었는지 봅니다.</small></summary>
+        <div class="gp-meet-body" id="gpMeetBody"></div>
+      </details>
       <details class="gp-secret" id="gpSecret">
         <summary>조건 <small>학생에게 보이지 않는 칸입니다. 눌러서 펼칩니다.</small><em id="gpRuleCount"></em></summary>
         <div class="gp-secret-body">
@@ -3452,6 +3533,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       <ul class="foot">
         <li>교실 화면에 띄우기 전에 명단, 책상 모양, 조건을 미리 넣어 두세요. 저장되므로 수업 때는 "실행"만 누르면 됩니다. 조건 칸은 이 화면에 돌아와도 접힌 채로 열립니다.</li>
         <li>"모둠별"은 모둠 편성에서 마지막으로 확정한 모둠끼리 가까이 앉힙니다. "남녀 짝"은 내 학급 명단에 성별이 들어 있어야 합니다.</li>
+        <li>내 학급에 얼굴 사진을 넣어 둔 학생이 있으면 실행 화면에 "사진 자리표 인쇄"가 나타납니다. 학기 초나 보결 수업용으로 쓰기 좋습니다.</li>
         <li>책상이 학생보다 많으면 뒤쪽 자리부터 비웁니다. 실행 화면에서 "이 배치로 확정"을 눌러야 기록에 남습니다.</li>
         <li>구글로 로그인해 연결하면 확정한 배치가 내 구글 시트에 쌓입니다. 조건은 시트에 적지 않고, 내 드라이브의 보이지 않는 저장 칸에 따로 둡니다.</li>
       </ul>
@@ -3470,6 +3552,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
           <button type="button" class="btn" id="stAgain">다시 뽑기</button>
           <button type="button" class="btn" id="stFlip" aria-pressed="false">교탁에서 보기</button>
           <button type="button" class="btn" id="stPrint">인쇄</button>
+          <button type="button" class="btn" id="stPhoto" hidden>사진 자리표 인쇄</button>
           <button type="button" class="btn" id="stFull">크게 보기</button>
           <button type="button" class="btn primary" id="stFix">이 배치로 확정</button>
         </div>
@@ -10069,7 +10152,18 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     toast(total > LD_MAX ? total + "명 중 " + LD_MAX + "명까지만 넣었습니다. 사다리는 30명까지 할 수 있습니다." : total + "명을 불러왔습니다.");
   }
   rosterHook("ldRoster", "ldRosterIn", "panel-ladder", ldTake);
+  // "모둠 넣기": 1모둠, 2모둠 ... from the grouping confirmed last in 모둠 편성
+  function groupHook(btn, apply) {
+    $(btn).addEventListener("click", function () {
+      var n = 0;
+      try { var g = JSON.parse(localStorage.getItem("toolbox-groups") || "null"), last = g && Array.isArray(g.hist) && g.hist[g.hist.length - 1]; n = last && Array.isArray(last.g) ? last.g.length : 0; } catch (err) {}
+      if (n < 2) { toast("모둠 편성에서 확정한 편성이 없습니다. 먼저 모둠을 편성하고 확정해 주세요."); return; }
+      var list = []; for (var i = 1; i <= n; i++) list.push(i + "모둠");
+      apply(list);
+    });
+  }
   classHook("ldClass", ldTake);
+  groupHook("ldGroups", ldTake);
 
   /* ================= roulette ================= */
   // The winning slice is picked first (every remaining item equally likely), then the wheel is
@@ -10356,6 +10450,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   }
   rosterHook("rlRoster", "rlRosterIn", "panel-roulette", rlTake);
   classHook("rlClass", rlTake);
+  groupHook("rlGroups", rlTake);
   function rlTitle() {
     var t = $("rlTitleIn").value.trim();
     $("rlTitle").textContent = t;
@@ -13179,10 +13274,21 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     names: function () { return start().then(pickClass).then(function (c) { return c ? c.students.map(function (st) { return st.name; }) : null; }); },
     // The same, with everything known: { label, students: [{ no, name, sex }] } or null
     pick: function () { return start().then(pickClass); },
+    // { name: small face picture } for every student who has one (all classes)
+    faces: function () { return start().then(function () {
+      stash();
+      var out = {};
+      S.classes.forEach(function (c) { c.students.forEach(function (st) { if (!st.out && st.refs.length && st.refs[0].thumb && !out[st.name]) out[st.name] = st.refs[0].thumb; }); });
+      return out;
+    }); },
     // "2026학년도 OO초 3학년 2반" (empty until the class details are filled in) and the school year
     label: function () { return start().then(function () { return hasCls() ? rootName().replace(/ 학급사진$/, "") : ""; }); },
     year: function () { return start().then(function () { return S.cls.year || schoolYear(); }); },
     times: function () { return start().then(function () { return S.tt.times.filter(function (p) { return p.s && p.e; }); }); },
+    // subjects of one weekday (1 = Monday ... 5 = Friday), in period order, empty ones left out
+    subjects: function (day) { return start().then(function () {
+      return S.tt.subj.map(function (row) { return String((row || [])[day - 1] || "").trim(); }).filter(Boolean);
+    }); },
     // Drive was connected somewhere else on the site: exchange the roster now (this also renames the folder if needed)
     sync: function () { return start().then(function () { return S.owner !== "guest" && window.TTDrive && TTDrive.ready() && !S.drive.on ? syncRoster() : renameNow(); }); },
     folder: function () { return start().then(function () { return S.rootId ? { id: S.rootId, name: S.rootName || ROOT_NAME, next: renamePending() } : null; }); }
@@ -13419,7 +13525,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   var PANEL = "notice", KEY = "toolbox-notice", SET = "toolbox-notice-set";
   var SCOPES = ["https://www.googleapis.com/auth/drive.file", "https://www.googleapis.com/auth/drive.appdata"];
   var SHEETS = "https://sheets.googleapis.com/v4/spreadsheets", DRIVE = "https://www.googleapis.com/drive/v3";
-  var HEAD = ["날짜", "번호", "내용"];
+  var HEAD = ["날짜", "번호", "내용", "분류", "마감일"];
   var DEF_PHRASES = ["실내화 가져오기", "독서록 제출하기", "일기 쓰기", "가정통신문 확인하기", "내일 준비물 챙기기", "차 조심, 길 조심"];
   var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -13441,7 +13547,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   /* ---- what is kept in this browser ---- */
   // days: { "2026-12-18": "text" }, dirty: days changed here and not yet in the sheet, sheet: { email, id, year, name }
   var D = { days: {}, dirty: {}, sheet: null };
-  var V = { phrases: DEF_PHRASES.slice(), font: 5, dark: false };
+  var V = { phrases: DEF_PHRASES.slice(), font: 5, dark: false, repeats: [] };   // repeats: [{ t, days: [1..5] }] (1 = Monday)
+  var TAGS = ["숙제", "준비물", "행사", "안내"];
   try {
     var raw = JSON.parse(localStorage.getItem(KEY) || "null");
     if (raw && typeof raw === "object") {
@@ -13456,6 +13563,10 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       if (Array.isArray(rawV.phrases)) V.phrases = rawV.phrases.filter(function (p) { return typeof p === "string" && p.trim(); }).map(function (p) { return p.trim().slice(0, 40); }).slice(0, 30);
       if (+rawV.font >= 1 && +rawV.font <= 12) V.font = Math.round(+rawV.font);
       V.dark = !!rawV.dark;
+      if (Array.isArray(rawV.repeats)) V.repeats = rawV.repeats.map(function (r) {
+        var days = r && Array.isArray(r.days) ? r.days.filter(function (d, i, a) { return d >= 1 && d <= 5 && a.indexOf(d) === i; }).sort() : [];
+        return r && typeof r.t === "string" && r.t.trim() && days.length ? { t: r.t.trim().slice(0, 40), days: days } : null;
+      }).filter(Boolean).slice(0, 20);
     }
   } catch (e) {}
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
@@ -13471,10 +13582,30 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       var t = line.trim();
       if (sub) t = t.replace(/^[-–·•]\s*/, "");
       else { t = t.replace(/^\d{1,2}\s*[.)]\s*/, ""); n++; }
-      if (t) out.push({ n: sub ? 0 : n, t: t });
-      else if (!sub) n--;
+      if (!t) { if (!sub) n--; return; }
+      var it = { n: sub ? 0 : n, t: t, tag: "", due: "" };
+      if (!sub) {
+        var m = t.match(/^\[(숙제|준비물|행사|안내)\]\s*/);
+        if (m) { it.t = t.slice(m[0].length) || t; it.tag = m[1]; it.fixedTag = true; } else it.tag = tagOf(t);
+        var d = it.t.match(/\(~\s*(\d{1,2})\s*[\/.]\s*(\d{1,2})\s*\)\s*$/);
+        if (d && +d[1] >= 1 && +d[1] <= 12 && +d[2] >= 1 && +d[2] <= 31) it.md = [+d[1], +d[2]];
+      }
+      out.push(it);
     });
     return out;
+  }
+  // what kind of line it is, from its words
+  function tagOf(t) {
+    if (/준비물|가져오|가져 오|챙기|챙겨|입고 오|신고 오/.test(t)) return "준비물";
+    if (/체험학습|운동회|학예회|행사|방학|개학|졸업|입학|상담 주간|공개 수업|공개수업|현장 학습|현장학습|소풍|수련/.test(t)) return "행사";
+    if (/숙제|풀기|풀어|쓰기|써 오|읽기|읽어|외우|제출|내기|해 오기|해오기|연습|복습|예습|일기|독서록|익힘/.test(t)) return "숙제";
+    return "안내";
+  }
+  // "(~12/24)" on a line written on `date` -> "2026-12-24" (the next such day on or after that date)
+  function dueOf(date, md) {
+    if (!md) return "";
+    var y = +date.slice(0, 4), s = y + "-" + pad(md[0]) + "-" + pad(md[1]);
+    return s < date ? (y + 1) + "-" + pad(md[0]) + "-" + pad(md[1]) : s;
   }
   function listHtml(text) {
     return items(text).map(function (it) {
@@ -13505,8 +13636,10 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       if (r.status === 403 && /insufficient|ACCESS_TOKEN_SCOPE/i.test(txt)) { TTAuth.dropToken(); throw fail("auth", 403); }
       if (r.status === 404) throw fail("notfound", 404);
       if (r.status === 429) throw fail("busy", 429);
+      if (r.status === 403) throw fail("denied", 403);
       throw fail("api", r.status);
     }
+    if (r.status === 204) return {};
     return r.json();
   }
   function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
@@ -13533,8 +13666,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     var j = await call(SHEETS + "?fields=spreadsheetId", { method: "POST", body: JSON.stringify({
       properties: { title: name, locale: "ko_KR", timeZone: "Asia/Seoul" },
       sheets: [{
-        properties: { title: "알림장", gridProperties: { rowCount: 2000, columnCount: 3, frozenRowCount: 1 } },
-        data: [{ startRow: 0, startColumn: 0, rowData: [{ values: HEAD.map(cell) }], columnMetadata: [{ pixelSize: 110 }, { pixelSize: 56 }, { pixelSize: 640 }] }]
+        properties: { title: "알림장", gridProperties: { rowCount: 2000, columnCount: 5, frozenRowCount: 1 } },
+        data: [{ startRow: 0, startColumn: 0, rowData: [{ values: HEAD.map(cell) }], columnMetadata: [{ pixelSize: 110 }, { pixelSize: 56 }, { pixelSize: 560 }, { pixelSize: 80 }, { pixelSize: 110 }] }]
       }]
     }) });
     await call(DRIVE + "/files/" + encodeURIComponent(j.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "notice", year: year } }) });
@@ -13562,10 +13695,17 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return y + "-" + pad(mo) + "-" + pad(d);
   }
   async function readSheet(id, year) {
-    var j = await call(SHEETS + "/" + encodeURIComponent(id) + "/values/" + encodeURIComponent("A2:C") + "?valueRenderOption=FORMATTED_VALUE");
+    var j = await call(SHEETS + "/" + encodeURIComponent(id) + "/values/" + encodeURIComponent("A2:E") + "?valueRenderOption=FORMATTED_VALUE");
+    readSheet.rows = (j.values || []).length;
+    return parseRows(j.values, year);
+  }
+  function parseRows(values, year) {
     var days = {}, last = "";
-    (j.values || []).forEach(function (row) {
+    (values || []).forEach(function (row) {
       var text = String(row[2] == null ? "" : row[2]).replace(/\s*\r?\n\s*/g, " ");
+      // a kind chosen by hand (in the sheet or with [숙제] here) differs from what the words suggest: keep it
+      var kind = String(row[3] == null ? "" : row[3]).trim();
+      if (TAGS.indexOf(kind) >= 0 && text.trim() && !/^\s*[-–·•\[]/.test(text) && tagOf(text.trim()) !== kind) text = "[" + kind + "] " + text.trim();
       var date = readDate(row[0], year) || last;
       if (!date || !text.trim()) { if (date) last = date; return; }
       last = date;
@@ -13573,29 +13713,28 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       (days[date] = days[date] || []).push(text.replace(/\s+$/, ""));
     });
     Object.keys(days).forEach(function (k) { days[k] = days[k].join("\n"); });
-    readSheet.rows = (j.values || []).length;
     return days;
   }
   function rowsOf(days) {
     var rows = [];
     Object.keys(days).sort().forEach(function (date) {
-      items(days[date]).forEach(function (it) { rows.push([date, it.n ? String(it.n) : "", it.n ? it.t : "- " + it.t]); });
+      items(days[date]).forEach(function (it) { rows.push([date, it.n ? String(it.n) : "", it.n ? it.t : "- " + it.t, it.tag, dueOf(date, it.md)]); });
     });
     return rows;
   }
   // One request writes every row and blanks the rows left over from before, so a failure cannot leave half of it.
   async function writeSheet(id, days, before) {
     var rows = rowsOf(days), sid = encodeURIComponent(id);
-    while (rows.length < before) rows.push(["", "", ""]);
-    var meta = await call(SHEETS + "/" + sid + "?fields=" + encodeURIComponent("sheets(properties(sheetId,index,gridProperties(rowCount)))"));
+    while (rows.length < before) rows.push(["", "", "", "", ""]);
+    rows.unshift(HEAD);
+    var meta = await call(SHEETS + "/" + sid + "?fields=" + encodeURIComponent("sheets(properties(sheetId,index,gridProperties(rowCount,columnCount)))"));
     var first = (meta.sheets || []).sort(function (a, b) { return a.properties.index - b.properties.index; })[0];
-    var have = first ? first.properties.gridProperties.rowCount : 1000;
-    if (first && rows.length + 2 > have) {
-      await call(SHEETS + "/" + sid + ":batchUpdate", { method: "POST", body: JSON.stringify({ requests: [{ appendDimension: { sheetId: first.properties.sheetId, dimension: "ROWS", length: rows.length + 2 - have + 500 } }] }) });
-    }
-    if (rows.length) {
-      await call(SHEETS + "/" + sid + "/values/" + encodeURIComponent("A2:C" + (rows.length + 1)) + "?valueInputOption=RAW", { method: "PUT", body: JSON.stringify({ values: rows }) });
-    }
+    var have = first ? first.properties.gridProperties.rowCount : 1000, wide = first ? first.properties.gridProperties.columnCount : 26, grow = [];
+    if (first && rows.length + 2 > have) grow.push({ appendDimension: { sheetId: first.properties.sheetId, dimension: "ROWS", length: rows.length + 2 - have + 500 } });
+    // sheets made before the kind and due-date columns existed are three columns wide
+    if (first && wide < HEAD.length) grow.push({ appendDimension: { sheetId: first.properties.sheetId, dimension: "COLUMNS", length: HEAD.length - wide } });
+    if (grow.length) await call(SHEETS + "/" + sid + ":batchUpdate", { method: "POST", body: JSON.stringify({ requests: grow }) });
+    await call(SHEETS + "/" + sid + "/values/" + encodeURIComponent("A1:E" + rows.length) + "?valueInputOption=RAW", { method: "PUT", body: JSON.stringify({ values: rows }) });
   }
 
   // Read the sheet, put in the days changed here, write back when there was something to send.
@@ -13634,6 +13773,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     }).then(function () {
       syncP = null; st.state = "idle";
       drawAll(true);
+      if (!st.err) { loadPub(); loadLast(); }
       if (again && !st.err) { again = false; return sync(); }
       again = false;
     });
@@ -13704,21 +13844,26 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     }
     $("ntCal").innerHTML = h;
   }
+  var tagSel = "";
+  function drawTags() {
+    $("ntTags").innerHTML = TAGS.map(function (t) { return '<button type="button" class="nt-tag" data-tag="' + t + '" aria-pressed="' + (tagSel === t ? "true" : "false") + '">' + t + "</button>"; }).join("");
+  }
   function drawFound() {
     var q = $("ntSearch").value.trim(), box = $("ntFound");
-    if (!q) { box.innerHTML = ""; return; }
+    if (!q && !tagSel) { box.innerHTML = ""; return; }
     var low = q.toLowerCase(), h = "", n = 0;
     Object.keys(D.days).sort().reverse().forEach(function (date) {
       if (n >= 60) return;
-      var hit = items(D.days[date]).filter(function (it) { return it.t.toLowerCase().indexOf(low) >= 0; });
+      var hit = items(D.days[date]).filter(function (it) { return (!tagSel || it.tag === tagSel) && (!q || it.t.toLowerCase().indexOf(low) >= 0); });
       if (!hit.length) return;
       n++;
       h += '<button type="button" data-day="' + date + '"><b>' + esc(date.slice(0, 4) + "년 " + nice(date)) + "</b>" + hit.slice(0, 4).map(function (it) {
-        var i = it.t.toLowerCase().indexOf(low);
-        return "<span>" + esc(it.t.slice(0, i)) + "<mark>" + esc(it.t.slice(i, i + q.length)) + "</mark>" + esc(it.t.slice(i + q.length)) + "</span>";
+        var i = q ? it.t.toLowerCase().indexOf(low) : -1, kind = it.tag ? "<i>" + it.tag + "</i>" : "";
+        if (i < 0) return "<span>" + kind + esc(it.t) + "</span>";
+        return "<span>" + kind + esc(it.t.slice(0, i)) + "<mark>" + esc(it.t.slice(i, i + q.length)) + "</mark>" + esc(it.t.slice(i + q.length)) + "</span>";
       }).join("") + "</button>";
     });
-    box.innerHTML = h || "<p>찾는 낱말이 들어간 알림장이 없습니다.</p>";
+    box.innerHTML = h || "<p>" + (q ? "찾는 낱말이 들어간 알림장이 없습니다." : "이 분류의 항목이 아직 없습니다.") + "</p>";
   }
   function drawPhrases() {
     $("ntPhrases").innerHTML = V.phrases.map(function (p, i) {
@@ -13741,14 +13886,14 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   function drawAll(fromSheet) {
     var ta = $("ntText");
     if (!fromSheet || !D.dirty[cur]) { if (ta.value !== (D.days[cur] || "")) ta.value = D.days[cur] || ""; }
-    drawSync(); drawSave(); drawDay(); drawCal(); drawFound(); drawBig();
+    drawSync(); drawSave(); drawDay(); drawCal(); drawFound(); drawBig(); drawSuggest(); drawPub(); drawLast();
   }
 
   function go(date) {
     if (!/^\d{4}-\d\d-\d\d$/.test(date)) return;
     cur = date; setCal(cur);
     $("ntText").value = D.days[cur] || "";
-    drawSave(); drawDay(); drawCal(); drawBig();
+    drawSave(); drawDay(); drawCal(); drawBig(); drawSuggest(); drawLast();
   }
   function shift(n) { var d = fromIso(cur); d.setDate(d.getDate() + n); go(iso(d)); }
   function later() { clearTimeout(saveT); saveT = setTimeout(function () { if (Object.keys(D.dirty).length) sync(); }, 1500); }
@@ -13759,7 +13904,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     D.dirty[cur] = 1;
     if (!v.trim() && !linked() && !D.sheet) delete D.dirty[cur];
     keep();
-    drawSave(); drawDay(); drawCal(); drawBig();
+    drawSave(); drawDay(); drawCal(); drawBig(); drawSuggest();
     if (linked()) later();
   }
   function addLine(text) {
@@ -13840,6 +13985,176 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     setTimeout(off, 1000);
   });
 
+  /* ---- kinds, due dates, repeating lines, tomorrow's timetable ---- */
+  $("ntTags").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tag]"); if (!b) return;
+    tagSel = tagSel === b.dataset.tag ? "" : b.dataset.tag;
+    drawTags(); drawFound();
+  });
+  $("ntDueAdd").addEventListener("click", function () {
+    var v = $("ntDue").value;
+    if (!v) { toast("마감일을 먼저 고르세요."); $("ntDue").focus(); return; }
+    var ta = $("ntText"), lines = ta.value.split("\n"), i = lines.length - 1;
+    while (i >= 0 && !lines[i].trim()) i--;
+    if (i < 0) { toast("마감일을 붙일 줄을 먼저 쓰세요."); ta.focus(); return; }
+    var d = fromIso(v);
+    lines[i] = lines[i].replace(/\s*\(~\s*\d{1,2}\s*[\/.]\s*\d{1,2}\s*\)\s*$/, "").replace(/\s+$/, "") + " (~" + (d.getMonth() + 1) + "/" + d.getDate() + ")";
+    ta.value = lines.join("\n");
+    edited();
+  });
+  // lines to offer for the day on screen: earlier lines whose due date has not passed, and this weekday's repeating lines
+  function suggestions() {
+    var have = {}, out = [], seen = {};
+    items(D.days[cur]).forEach(function (it) { have[it.t] = 1; });
+    var from = fromIso(cur); from.setDate(from.getDate() - 90);
+    var lo = iso(from);
+    Object.keys(D.days).sort().reverse().forEach(function (date) {
+      if (date >= cur || date < lo) return;
+      items(D.days[date]).forEach(function (it) {
+        if (!it.md || seen[it.t] || have[it.t]) return;
+        var due = dueOf(date, it.md);
+        if (due < cur) return;
+        seen[it.t] = 1;
+        out.push({ t: (it.fixedTag ? "[" + it.tag + "] " : "") + it.t, note: "마감 " + it.md[0] + "/" + it.md[1], due: due });
+      });
+    });
+    out.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
+    var wd = fromIso(cur).getDay();
+    V.repeats.forEach(function (r) {
+      if (r.days.indexOf(wd) < 0 || have[r.t] || seen[r.t]) return;
+      seen[r.t] = 1;
+      out.push({ t: r.t, note: "매주 " + WEEK[wd] + "요일" });
+    });
+    return out;
+  }
+  var sgList = [];
+  function drawSuggest() {
+    var box = $("ntSuggest");
+    sgList = suggestions();
+    box.hidden = !sgList.length;
+    if (!sgList.length) { box.innerHTML = ""; return; }
+    box.innerHTML = '<div class="nt-suggest-head"><span>넣을 항목 (누르면 들어갑니다)</span>' + (sgList.length > 1 ? '<button type="button" class="btn small" data-sg="all">모두 넣기</button>' : "") + '</div><div class="nt-phrases">' +
+      sgList.map(function (g, i) { return '<button type="button" class="nt-sg" data-sg="' + i + '">' + esc(g.t.replace(/\s*\(~[^)]*\)\s*$/, "")) + "<small>" + esc(g.note) + "</small></button>"; }).join("") + "</div>";
+  }
+  $("ntSuggest").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sg]"); if (!b) return;
+    if (b.dataset.sg === "all") addLine(sgList.map(function (g) { return g.t; }).join("\n"));
+    else if (sgList[+b.dataset.sg]) addLine(sgList[+b.dataset.sg].t);
+  });
+  function drawRep() {
+    $("ntRepCount").textContent = V.repeats.length ? V.repeats.length + "개" : "없음";
+    $("ntRepList").innerHTML = V.repeats.map(function (r, i) {
+      return '<div class="nt-rep-item"><b>' + r.days.map(function (d) { return WEEK[d]; }).join("·") + "</b><span>" + esc(r.t) + '</span><button type="button" class="btn small" data-rep="' + i + '" aria-label="' + esc(r.t) + ' 지우기">지우기</button></div>';
+    }).join("");
+  }
+  $("ntRepList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-rep]"); if (!b) return;
+    V.repeats.splice(+b.dataset.rep, 1); keepV(); drawRep(); drawSuggest();
+  });
+  $("ntRepAdd").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = $("ntRepIn").value.trim(), boxes = [].slice.call(this.querySelectorAll('input[type="checkbox"]'));
+    var days = boxes.filter(function (c) { return c.checked; }).map(function (c) { return +c.value; });
+    if (!t) { $("ntRepIn").focus(); return; }
+    if (!days.length) { toast("요일을 하나 이상 고르세요."); return; }
+    if (V.repeats.length >= 20) { toast("반복 항목은 20개까지 넣을 수 있습니다."); return; }
+    V.repeats.push({ t: t, days: days }); keepV();
+    $("ntRepIn").value = ""; boxes.forEach(function (c) { c.checked = false; });
+    drawRep(); drawSuggest();
+  });
+  $("ntTt").addEventListener("click", function () {
+    if (!window.TTClass || !TTClass.subjects) { toast("시간표를 불러오지 못했습니다. 새로고침해 주세요."); return; }
+    var d = fromIso(cur);
+    do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6);
+    var day = iso(d), at = cur;
+    TTClass.subjects(d.getDay()).then(function (list) {
+      if (at !== cur) return;
+      if (!list.length) { toast("내 학급의 시간표에 " + WEEK[d.getDay()] + "요일 과목이 없습니다. 프로필 메뉴의 \"내 학급\"에서 시간표를 적어 주세요."); return; }
+      addLine(short(day) + " 시간표: " + list.join(", "));
+    }, function () { toast("시간표를 불러오지 못했습니다."); });
+  });
+
+  /* ---- the same week a year ago (from last school year's sheet) ---- */
+  var last = { year: "", days: null, busy: false };
+  function loadLast() {
+    if (!linked() || !D.sheet || last.busy) return;
+    var prev = String(+D.sheet.year - 1);
+    if (last.year === prev) return;
+    last.busy = true;
+    findSheet(prev).then(function (f) {
+      if (!f) return {};
+      return call(SHEETS + "/" + encodeURIComponent(f.id) + "/values/" + encodeURIComponent("A2:E") + "?valueRenderOption=FORMATTED_VALUE").then(function (j) { return parseRows(j.values, prev); });
+    }).then(function (days) { last.year = prev; last.days = days; }, function () {}).then(function () { last.busy = false; drawLast(); });
+  }
+  function drawLast() {
+    var box = $("ntLast");
+    if (!last.days || !linked()) { box.hidden = true; box.innerHTML = ""; return; }
+    // 52 weeks back lands on the same weekday; show that week (three days either side)
+    var mid = fromIso(cur); mid.setDate(mid.getDate() - 364);
+    var h = "";
+    for (var i = -3; i <= 3; i++) {
+      var d = new Date(mid); d.setDate(d.getDate() + i);
+      var k = iso(d);
+      if (!items(last.days[k]).length) continue;
+      h += '<div class="nt-last-day"><b><span>' + esc(k.slice(0, 4) + "년 " + nice(k)) + '</span><button type="button" class="btn small" data-last="' + k + '">이 날에 넣기</button></b><ol>' + listHtml(last.days[k]) + "</ol></div>";
+    }
+    box.hidden = !h;
+    box.innerHTML = h ? "<h4>작년 이맘때</h4>" + h : "";
+  }
+  $("ntLast").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-last]"); if (!b || !last.days) return;
+    addLine(items(last.days[b.dataset.last]).map(function (it) { return (it.n ? (it.fixedTag ? "[" + it.tag + "] " : "") : "- ") + it.t.replace(/\s*\(~[^)]*\)\s*$/, ""); }).join("\n"));
+    toast(short(cur) + " 알림장에 넣었습니다.");
+  });
+
+  /* ---- a page parents can read: the sheet is shared as "anyone with the link can view" ---- */
+  var pub = { known: false, on: false, busy: false, id: "" };
+  function pubLink() {
+    var u = new URL("notice.html", location.href);
+    u.hash = ""; u.search = "?s=" + encodeURIComponent(D.sheet.id) + "&n=" + encodeURIComponent((D.sheet.name || "").replace(/\s*알림장$/, ""));
+    return u.href;
+  }
+  function loadPub() {
+    if (!linked() || !D.sheet || pub.busy || (pub.known && pub.id === D.sheet.id)) return;
+    var id = D.sheet.id;
+    pub.busy = true;
+    call(DRIVE + "/files/" + encodeURIComponent(id) + "/permissions?fields=" + encodeURIComponent("permissions(id,type,role)")).then(function (j) {
+      pub.known = true; pub.id = id;
+      pub.on = (j.permissions || []).some(function (p) { return p.type === "anyone"; });
+    }, function () {}).then(function () { pub.busy = false; drawPub(); });
+  }
+  function drawPub() {
+    var box = $("ntPub");
+    if (!linked() || !D.sheet || !pub.known || pub.id !== D.sheet.id || st.err) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = pub.on ?
+      '<b>학부모 공개 켜짐</b><input type="text" class="nt-pub-link" id="ntPubLink" readonly aria-label="학부모용 주소" value="' + esc(pubLink()) + '">' +
+      '<button type="button" class="btn small primary" data-pub="copy">주소 복사</button><a class="btn small" href="' + esc(pubLink()) + '" target="_blank" rel="noopener">열어 보기</a><button type="button" class="btn small" data-pub="off"' + (pub.busy ? " disabled" : "") + ">공개 끄기</button>" :
+      '<b>학부모 공개 꺼짐</b><span>켜면 주소를 받은 학부모가 로그인 없이 알림장을 볼 수 있습니다.</span><button type="button" class="btn small" data-pub="on"' + (pub.busy ? " disabled" : "") + ">학부모 공개 켜기</button>";
+  }
+  function setPub(on) {
+    if (pub.busy || !D.sheet) return;
+    var id = D.sheet.id, base = DRIVE + "/files/" + encodeURIComponent(id) + "/permissions";
+    pub.busy = true; drawPub();
+    (on ? call(base + "?fields=id", { method: "POST", body: JSON.stringify({ role: "reader", type: "anyone" }) })
+        : call(base + "/anyoneWithLink", { method: "DELETE" }).catch(function (e) { if (e.code !== "notfound") throw e; }))
+      .then(function () { pub.on = on; toast(on ? "학부모 공개를 켰습니다. 주소를 복사해 전달하세요." : "학부모 공개를 껐습니다. 이제 나만 볼 수 있습니다."); },
+        function (e) { toast(e && e.code === "denied" ? "이 구글 계정은 외부 공개가 막혀 있습니다. (학교·기관 계정은 관리자가 막아 둔 경우가 있습니다.)" : "바꾸지 못했습니다. 잠시 뒤 다시 해 주세요."); })
+      .then(function () { pub.busy = false; drawPub(); });
+  }
+  $("ntPub").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pub]"); if (!b) return;
+    if (b.dataset.pub === "on") {
+      if (window.confirm("학부모 공개를 켜면 주소를 아는 사람은 누구나 이 알림장 시트의 내용을 볼 수 있습니다.\n학생 이름 같은 개인 정보가 알림장에 없는지 확인하세요.\n\n켤까요?")) setPub(true);
+    } else if (b.dataset.pub === "off") setPub(false);
+    else {
+      var text = pubLink(), inp = $("ntPubLink");
+      var ok = function () { toast("주소를 복사했습니다."); };
+      var old = function () { inp.focus(); inp.select(); var done = false; try { done = document.execCommand("copy"); } catch (e2) {} if (done) ok(); else toast("주소를 직접 선택해 복사해 주세요."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, old); else old();
+    }
+  });
+
   /* ---- big view ---- */
   function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
   function openBig() {
@@ -13873,8 +14188,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (location.hash.slice(1) !== PANEL) { closeBig(); return; }
     if (!started) {
       started = true;
-      drawPhrases();
-      if (window.TTAuth) TTAuth.onChange(function () { st.err = ""; drawAll(true); });
+      drawPhrases(); drawRep(); drawTags();
+      if (window.TTAuth) TTAuth.onChange(function () { st.err = ""; pub.known = false; last.year = ""; last.days = null; drawAll(true); });
     }
     cur = today(); setCal(cur);
     drawAll(false);
@@ -14209,6 +14524,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     $("gpHistInfo").textContent = S.hist.length ? "지금까지 확정한 편성 " + S.hist.length + "회" + (S.hist[S.hist.length - 1].d ? " (마지막 " + S.hist[S.hist.length - 1].d + ")" : "") + "를 참고합니다." : "아직 확정한 편성이 없습니다. 처음에는 무작위로 나눕니다.";
     if (document.activeElement !== $("gpTitle")) $("gpTitle").value = S.title;
     drawRules();
+    drawMeet();
     $("gpSum").textContent = here >= 2 ? planText() : "학생을 두 명 이상 넣어 주세요.";
     $("gpRunBtn").disabled = here < 2;
   }
@@ -14228,6 +14544,38 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     $("gpWarn").textContent = bad.length ? "지킬 수 없는 조건이 있습니다. " + bad.join(" ") : "";
   }
   function rulesChanged() { S.rt = Date.now(); keep(); drawRules(); if (linked()) sync(); }
+  // who has been in a group with whom, over every confirmed grouping
+  function drawMeet() {
+    var box = $("gpMeetBody");
+    if (!$("gpMeet").open) { box.innerHTML = ""; return; }
+    var names = S.names, n = names.length;
+    if (!S.hist.length || n < 2) { box.innerHTML = "<p>" + (n < 2 ? "먼저 명단을 넣어 주세요." : "아직 확정한 편성이 없습니다. 실행 화면에서 \"이 편성으로 확정\"을 누르면 여기에 쌓입니다.") + "</p>"; return; }
+    var cnt = {}, top = 0;
+    S.hist.forEach(function (hh) { hh.g.forEach(function (grp) {
+      for (var i = 0; i < grp.length; i++) for (var j = i + 1; j < grp.length; j++) {
+        var k = grp[i] < grp[j] ? grp[i] + "\n" + grp[j] : grp[j] + "\n" + grp[i];
+        cnt[k] = (cnt[k] || 0) + 1;
+      }
+    }); });
+    var of = function (a, b) { return cnt[a < b ? a + "\n" + b : b + "\n" + a] || 0; };
+    var never = 0, total = n * (n - 1) / 2, most = null;
+    for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) {
+      var c = of(names[i], names[j]);
+      if (!c) never++;
+      if (c > top) { top = c; most = names[i] + ", " + names[j]; }
+    }
+    var html = "<p>확정한 편성 <b>" + S.hist.length + "회</b> 기준입니다. 한 번도 같은 모둠이 아니었던 짝은 전체 " + total + "쌍 가운데 <b>" + never + "쌍</b>입니다." + (most && top > 1 ? " 가장 많이 만난 짝은 " + esc(most) + " (" + top + "번)입니다." : "") + "</p>";
+    html += '<div class="gp-meet-wrap"><table class="gp-meet-tb"><thead><tr><th></th>' + names.map(function (p) { return "<th>" + esc(p) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    names.forEach(function (a, x) {
+      html += "<tr><th>" + esc(a) + "</th>" + names.map(function (b, y) {
+        if (x === y) return '<td class="me"></td>';
+        var c2 = of(a, b);
+        return c2 ? '<td style="background:rgba(91,69,242,' + Math.min(.75, .12 + .6 * c2 / Math.max(top, 3)).toFixed(2) + ')">' + c2 + "</td>" : "<td></td>";
+      }).join("") + "</tr>";
+    });
+    box.innerHTML = html + "</tbody></table></div><p class=\"gp-hint\">칸의 숫자는 두 학생이 같은 모둠이 된 횟수입니다. 빈 칸은 아직 만나지 않은 짝입니다.</p>";
+  }
+  $("gpMeet").addEventListener("toggle", drawMeet);
 
   $("gpNames").addEventListener("input", function () {
     S.names = cleanNames(this.value);
@@ -14402,6 +14750,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       // leave nothing about the rules in the page while the class is watching
       $("gpSecret").open = false; picked = [];
       $("gpRules").innerHTML = ""; $("gpPick").innerHTML = ""; $("gpWarn").hidden = true; $("gpWarn").textContent = "";
+      $("gpMeet").open = false; $("gpMeetBody").innerHTML = "";
       result = null; fixed = false; swapA = null; drawRun();
     }
     $("gpPrep").hidden = v !== "prep"; $("gpRun").hidden = v !== "run";
@@ -14879,10 +15228,12 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   /* ---- run screen: nothing about the rules is ever drawn here ---- */
   function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
   function allShown() { return !!result && order.every(function (k) { return shown[k]; }); }
-  function boardHtml(forPrint) {
+  var faces = {};
+  function boardHtml(forPrint, withFaces) {
     return roomHtml(function (r, c) {
       var k = key(r, c), name = result[k];
       if (S.off[k]) return { cls: "is-none" };
+      if (withFaces && name && faces[name] && /^data:image\//.test(faces[name])) return { cls: "has-face", text: '<img src="' + esc(faces[name]) + '" alt="">' + esc(name) };
       if (!name) return { tag: forPrint ? "div" : "button", cls: "is-empty", attrs: forPrint ? "" : ' data-k="' + k + '" aria-label="빈 자리"', text: "" };
       if (!forPrint && !shown[k]) return { cls: "is-hidden", text: "?" };
       return { tag: forPrint ? "div" : "button", cls: (swapA === k ? "is-pick" : "") + (shown[k] === 2 ? " is-new" : ""), attrs: forPrint ? "" : ' data-k="' + k + '"', text: esc(name) };
@@ -14897,7 +15248,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     Object.keys(shown).forEach(function (k) { if (shown[k] === 2) shown[k] = 1; });   // the pop-in plays once
     var done = allShown();
     $("stAll").hidden = done;
-    ["stAgain", "stPrint"].forEach(function (id) { $(id).disabled = !done; });
+    ["stAgain", "stPrint", "stPhoto"].forEach(function (id) { $(id).disabled = !done; });
+    $("stPhoto").hidden = !S.names.some(function (p) { return faces[p]; });
     $("stFix").disabled = !done || fixed;
     $("stFix").textContent = fixed ? "확정됨" : "이 배치로 확정";
     $("stFlip").setAttribute("aria-pressed", flip ? "true" : "false");
@@ -14956,17 +15308,19 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (linked()) sync();
   });
   $("stFlip").addEventListener("click", function () { flip = !flip; drawRun(); });
-  $("stPrint").addEventListener("click", function () {
+  function printBoard(withFaces) {
     if (!allShown()) return;
     var box = document.querySelector("body > .st-print");
     if (!box) { box = document.createElement("div"); box.className = "st-print"; document.body.appendChild(box); }
-    box.innerHTML = "<h3>" + esc(S.title || "자리 배치") + " (" + today() + ")" + (flip ? " · 교탁에서 본 모습" : "") + '</h3><div class="st-room">' + boardHtml(true) + "</div>";
+    box.innerHTML = "<h3>" + esc(S.title || "자리 배치") + " (" + today() + ")" + (flip ? " · 교탁에서 본 모습" : "") + '</h3><div class="st-room">' + boardHtml(true, withFaces) + "</div>";
     document.body.classList.add("st-printing");
     var off = function () { document.body.classList.remove("st-printing"); window.removeEventListener("afterprint", off); };
     window.addEventListener("afterprint", off);
     var go = function () { window.print(); setTimeout(off, 1000); };
     if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); setTimeout(go, 400); } else go();
-  });
+  }
+  $("stPrint").addEventListener("click", function () { printBoard(false); });
+  $("stPhoto").addEventListener("click", function () { printBoard(true); });
   $("stFull").addEventListener("click", function () {
     var stage = $("stStage");
     if (fsEl() === stage) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
@@ -14989,7 +15343,11 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       if (fsEl() === $("stStage")) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
       $("stNames").value = S.names.join("\n");
       drawPrep();
-    } else { result = null; shown = {}; order = []; fixed = false; swapA = null; flip = false; drawRun(); }
+    } else {
+      result = null; shown = {}; order = []; fixed = false; swapA = null; flip = false; drawRun();
+      // face pictures registered under 내 학급, for the printed seating chart
+      if (window.TTClass && TTClass.faces) TTClass.faces().then(function (f) { faces = f || {}; if (view === "run") drawRun(); }, function () {});
+    }
     $("stPrep").hidden = v !== "prep"; $("stRun").hidden = v !== "run";
     $("stSub").hidden = v === "run";
     window.scrollTo(0, 0);
