@@ -870,6 +870,34 @@ ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; 
   .gp-print th { width: 22%; white-space: nowrap; }
 }
 
+/* ===== 내 학급: 여러 학급, 번호·성별·전출 ===== */
+.fs-classbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fs-classbar .fs-ctab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: inherit; font-weight: 700; cursor: pointer; }
+.fs-classbar .fs-ctab:hover { border-color: var(--accent); }
+.fs-classbar .fs-ctab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.fs-classbar .fs-ctab small { margin-left: 6px; font-weight: 500; opacity: .75; }
+.fs-cls.has-memo { grid-template-columns: 90px minmax(0, 1fr) 70px 70px minmax(0, .8fr); }
+.fs-cls-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.fs-st.v2 { grid-template-columns: auto minmax(4em, 8em) auto minmax(0, 1fr) auto; }
+.fs-st.is-out { opacity: .55; }
+.fs-st .fs-noin { width: 52px; padding: 6px 4px; text-align: center; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.fs-sex { min-width: 40px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: var(--subtle); }
+.fs-sex[data-v="남"] { background: #eaf2ff; border-color: #c5dafc; color: #1f5fc4; }
+.fs-sex[data-v="여"] { background: #ffeef4; border-color: #f8cbdb; color: #c2336b; }
+.fs-bulk summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent-dark); width: max-content; max-width: 100%; }
+.fs-bulk textarea { display: block; width: 100%; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; line-height: 1.5; resize: vertical; }
+.fs-bulk-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.fs-sum { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.fs-pickclass { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.fs-pickclass select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; font-weight: 700; }
+.tc-back { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; padding: 20px; background: rgba(20, 22, 40, .45); }
+.tc-box { width: min(420px, 100%); max-height: 80vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.tc-box h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+.tc-box .btn { text-align: left; padding: 12px 14px; font-weight: 700; white-space: normal; }
+.tc-box .btn small { margin-left: 8px; font-weight: 500; color: var(--muted); }
+.tc-box .tc-cancel { align-self: flex-end; text-align: center; font-weight: 500; }
+@media (max-width: 640px) { .fs-cls.has-memo { grid-template-columns: 1fr 1fr 1fr; } .fs-st.v2 { grid-template-columns: auto minmax(0, 1fr) auto; } .fs-st.v2 .fs-refs { grid-column: 1 / -1; } .fs-st.v2 .fs-st-acts { grid-column: 1 / -1; justify-content: flex-end; } }
+
 .toast {
   position: fixed;
   left: 50%;
@@ -2753,6 +2781,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
 
     <div class="fs-card">
       <h3>1. 학생 명단</h3>
+      <p class="fs-pickclass" id="fsPickClass" hidden><label for="fsClassSel">분류할 학급</label><select id="fsClassSel"></select></p>
       <p class="fs-help" id="fsRosterSum">학생 명단을 불러오고 있습니다…</p>
       <div><a class="btn" href="#myclass">내 학급에서 학생 관리</a></div>
     </div>
@@ -2832,26 +2861,35 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     </div>
     <div class="note fs-consent"><strong>학생·보호자 동의를 받은 학급에서만 사용하세요.</strong> 얼굴 인식은 이 기기 안에서만 합니다. 명단은 이 기기에 보관하고, 구글 드라이브에 연결하면 내 구글 드라이브에도 보관합니다.</div>
     <p class="fs-status" data-fs-status role="status" hidden></p>
+    <div class="fs-classbar" id="fsClassBar" role="group" aria-label="학급 고르기"></div>
     <div class="fs-card">
       <h3>학급 정보</h3>
-      <p class="fs-help">구글 드라이브에 사진을 저장할 때 폴더 이름으로 씁니다. 비워 두어도 됩니다.</p>
-      <div class="fs-cls">
+      <p class="fs-help">학급 이름과 구글 드라이브 폴더 이름으로 씁니다. 여러 학급을 맡았다면 위의 "학급 추가"로 학급을 더 만들 수 있습니다.</p>
+      <div class="fs-cls has-memo">
         <label><span>학년도</span><input type="text" class="fs-in" id="fsClsYear" inputmode="numeric" maxlength="4" autocomplete="off"></label>
         <label class="wide"><span>학교</span><input type="text" class="fs-in" id="fsClsSchool" maxlength="20" placeholder="예: 깨비초" autocomplete="off"></label>
         <label><span>학년</span><input type="text" class="fs-in" id="fsClsGrade" inputmode="numeric" maxlength="4" autocomplete="off"></label>
         <label><span>반</span><input type="text" class="fs-in" id="fsClsKlass" maxlength="8" autocomplete="off"></label>
+        <label><span>메모 (선택)</span><input type="text" class="fs-in" id="fsClsMemo" maxlength="10" placeholder="예: 과학" autocomplete="off"></label>
       </div>
       <p class="fs-clsname">드라이브 폴더 이름: <b id="fsClsName"></b></p>
       <p class="fs-help" id="fsClsPend" hidden></p>
       <p class="fs-help" id="fsClsHint">학교, 학년, 반을 넣으면 "2026학년도 OO초 O학년 O반 학급사진"처럼 바뀝니다.</p>
+      <div class="fs-cls-foot"><span></span><button type="button" class="btn ghost small" id="fsClassDel" hidden>이 학급 지우기</button></div>
     </div>
     <div class="fs-card">
       <h3>학생 등록</h3>
-      <p class="fs-help">이름을 넣은 뒤, 학생마다 얼굴이 정면으로 또렷하게 보이는 사진을 3~5장 넣어 주세요. 한 사진에 여러 명이 있으면 가장 크게 찍힌 얼굴을 씁니다.</p>
+      <p class="fs-help">번호, 이름, 성별을 넣어 두면 모둠 편성 같은 도구에서 불러 씁니다. 사진은 학급 사진 분류를 쓸 때만 넣으면 됩니다. 학생마다 얼굴이 정면으로 또렷하게 보이는 사진 3~5장이 좋습니다.</p>
+      <details class="fs-bulk" id="fsBulk">
+        <summary>명렬표 붙여 넣어 한꺼번에 등록</summary>
+        <textarea id="fsBulkText" rows="6" spellcheck="false" placeholder="엑셀이나 나이스 명렬표에서 번호, 이름, 성별 칸을 복사해 붙여 넣으세요.&#10;예)&#10;1&#9;김하늘&#9;여&#10;2&#9;박바다&#9;남&#10;이름만 한 줄에 하나씩 넣어도 됩니다."></textarea>
+        <div class="fs-bulk-bar"><span id="fsBulkInfo"></span><button type="button" class="btn small primary" id="fsBulkApply">등록하기</button></div>
+      </details>
       <form class="fs-add" id="fsAddForm">
         <input type="text" class="fs-in" id="fsName" maxlength="200" placeholder="학생 이름 (여러 명은 쉼표로 구분)" aria-label="학생 이름" autocomplete="off">
         <button type="submit" class="btn primary">학생 추가</button>
       </form>
+      <p class="fs-sum" id="fsStSum"></p>
       <ul class="fs-students" id="fsStudents"></ul>
       <p class="fs-empty" id="fsNoStudents">아직 등록한 학생이 없습니다.</p>
       <div class="fs-drive" id="fsDriveRow"></div>
@@ -2883,7 +2921,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     </div>
     <div><a class="btn primary" href="#facesort">학급 사진 분류로 가기</a></div>
     <ul class="foot">
-      <li>번호는 위에서부터 차례로 붙습니다. 화살표로 순서를 바꿀 수 있습니다. 여기 등록한 이름은 사다리타기와 룰렛 돌리기의 "내 학급 명단 넣기"로 불러올 수 있습니다.</li>
+      <li>번호는 직접 넣은 그대로 둡니다. 전학으로 가운데 번호가 비어도 다시 매기지 않습니다. 명단은 번호 순서로 보입니다.</li>
+      <li>전학 간 학생은 "전출"을 누르세요. 명단 불러오기와 사진 분류에서는 빠지고, 등록 정보는 남습니다.</li>
+      <li>여기 등록한 명단은 다른 도구의 "내 학급 명단 넣기"로 불러올 수 있습니다. 학급이 여러 개면 불러올 때 학급을 고릅니다.</li>
       <li>기준 사진에 주황색 테두리가 보이면, 다른 학생과 매우 닮았거나 그 학생의 다른 사진과 많이 달라 보인다는 뜻입니다. 사진이 바뀌지 않았는지 확인해 주세요.</li>
       <li>기준 사진을 처음 넣을 때 얼굴 인식 파일(약 14MB)을 공개 저장소(jsDelivr CDN)에서 한 번 내려받습니다. 사진과 얼굴 정보는 보내지 않습니다.</li>
       <li>명단은 이 기기의 이 브라우저에 보관합니다. 로그인해서 구글 드라이브에 연결하면 내 드라이브의 이 사이트 전용 칸에도 보관해, 다른 기기에서 로그인하고 연결하면 그대로 불러옵니다. 이 칸은 드라이브의 파일 목록에는 보이지 않습니다.</li>
@@ -9889,6 +9929,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     $(btn).addEventListener("click", function () {
       if (!window.TTClass) { toast("명단을 불러오지 못했습니다. 새로고침해 주세요."); return; }
       TTClass.names().then(function (list) {
+        if (!list) return;
         if (!list.length) { toast("내 학급에 등록한 학생이 없습니다. 먼저 학생을 등록해 주세요."); go("myclass"); return; }
         apply(list);
       }, function () { toast("명단을 불러오지 못했습니다."); });
@@ -11849,6 +11890,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     rootName: "", rootYear: "",   // the name that folder has now, and the school year it was made for
     cls: { year: "", school: "", grade: "", klass: "" },   // class details, used for the folder name
     tt: { times: [], subj: [] },   // timetable: times[i] = { s, e } "HH:MM"; subj[i] = five subjects, Monday to Friday
+    // A teacher may have several classes. The fields above (students, rootId..., cls, tt) and memo are those of the class
+    // being shown; the others wait in classes[]. stash() copies the shown one back before saving or switching.
+    classes: [], cur: 0, memo: "",
     drive: { on: false, id: null, err: "" },
     saving: false,
     filter: "",           // which chip's photos are shown: "", "group", "review" or "n:" + a name
@@ -11864,26 +11908,99 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return (Array.isArray(list) ? list : []).filter(function (r) { return r && r.d && r.d.length === 128; })
       .map(function (r) { return { d: new Float32Array(r.d), thumb: String(r.thumb || "") }; }).slice(0, MAX_REFS);
   }
+  function cleanNo(v) { var n = parseInt(v, 10); return n >= 1 && n <= 99 ? n : ""; }
+  function cleanSex(v) { v = String(v == null ? "" : v).trim(); return /^(남|남자|M|m|male)$/.test(v) ? "남" : /^(여|여자|F|f|female)$/.test(v) ? "여" : ""; }
   function readStudents(list) {
-    var out = [];
+    var out = [], numbered = false;
     (Array.isArray(list) ? list : []).forEach(function (st) {
       if (!st || typeof st.name !== "string" || !st.name.trim() || st.name.trim() === TEACHER) return;
-      out.push({ id: seq++, name: st.name.trim().slice(0, 20), refs: readRefs(st.refs) });
+      if ("no" in st) numbered = true;
+      out.push({ id: seq++, name: st.name.trim().slice(0, 20), no: cleanNo(st.no), sex: cleanSex(st.sex), out: !!st.out, refs: readRefs(st.refs) });
     });
-    return out.slice(0, 60);
+    out = out.slice(0, 60);
+    // a roster from before numbers existed: number it in the order it was kept
+    if (!numbered) out.forEach(function (st, i) { st.no = i + 1; });
+    return out;
+  }
+  function byNo(list) {
+    return list.map(function (st, i) { return [st, i]; }).sort(function (a, b) {
+      var x = a[0].no === "" ? 1000 : a[0].no, y = b[0].no === "" ? 1000 : b[0].no;
+      return x - y || a[1] - b[1];
+    }).map(function (p) { return p[0]; });
+  }
+  function nextNo() { var m = 0; S.students.forEach(function (st) { if (st.no > m) m = st.no; }); return m < 99 ? m + 1 : ""; }
+  function active() { return S.students.filter(function (st) { return !st.out; }); }
+  /* ---- several classes ---- */
+  var CLASS_MAX = 12, classSeq = 1;
+  function blankClass() { return { id: "c" + Date.now().toString(36) + (classSeq++), cls: { year: "", school: "", grade: "", klass: "" }, memo: "", tt: { times: [], subj: [] }, rootId: "", rootName: "", rootYear: "", students: [] }; }
+  function readClass(c) {
+    var o = blankClass();
+    if (!c || typeof c !== "object") return o;
+    if (typeof c.id === "string" && /^[\w-]{1,24}$/.test(c.id)) o.id = c.id;
+    if (c.cls && typeof c.cls === "object") o.cls = cleanCls(c.cls);
+    o.memo = String(c.memo || "").replace(/\s+/g, " ").trim().slice(0, 10);
+    if (c.tt && typeof c.tt === "object") o.tt = cleanTt(c.tt);
+    o.rootId = typeof c.rootId === "string" ? c.rootId : "";
+    o.rootName = typeof c.rootName === "string" ? c.rootName : ""; o.rootYear = typeof c.rootYear === "string" ? c.rootYear : "";
+    o.students = readStudents(c.students);
+    return o;
+  }
+  // a saved record (old: one class at the top level; new: classes[]) -> list of classes
+  function classesOf(v) {
+    if (v && Array.isArray(v.classes) && v.classes.length) return v.classes.slice(0, CLASS_MAX).map(readClass);
+    return [readClass(v)];
+  }
+  function recCount(v) {
+    if (!v) return 0;
+    if (Array.isArray(v.classes) && v.classes.length) return v.classes.reduce(function (n, c) { return n + (c && Array.isArray(c.students) ? c.students.length : 0); }, 0);
+    return Array.isArray(v.students) ? v.students.length : 0;
+  }
+  function stash() {
+    var c = S.classes[S.cur];
+    if (!c) return;
+    c.cls = S.cls; c.memo = S.memo; c.tt = S.tt; c.rootId = S.rootId; c.rootName = S.rootName; c.rootYear = S.rootYear; c.students = S.students;
+  }
+  function unstash() {
+    var c = S.classes[S.cur];
+    S.cls = c.cls; S.memo = c.memo; S.tt = c.tt; S.rootId = c.rootId; S.rootName = c.rootName; S.rootYear = c.rootYear; S.students = c.students;
+  }
+  function setClasses(list, cur) {
+    S.classes = list.length ? list : [blankClass()];
+    S.cur = cur >= 0 && cur < S.classes.length ? cur : 0;
+    unstash();
+  }
+  function classLabel(c, i) {
+    var parts = [];
+    if (c.cls.grade) parts.push(c.cls.grade + "학년");
+    if (c.cls.klass) parts.push(c.cls.klass + "반");
+    if (c.memo) parts.push(c.memo);
+    return parts.join(" ") || "학급 " + (i + 1);
+  }
+  function drawClassBar() {
+    stash();
+    $("fsClassBar").innerHTML = S.classes.map(function (c, i) {
+      var n = c.students.filter(function (st) { return !st.out; }).length;
+      return '<button type="button" class="fs-ctab" data-class="' + i + '" aria-pressed="' + (i === S.cur) + '">' + esc(classLabel(c, i)) + "<small>" + n + "명</small></button>";
+    }).join("") + (S.classes.length < CLASS_MAX ? '<button type="button" class="btn small" id="fsClassAdd">+ 학급 추가</button>' : "");
+    $("fsClassDel").hidden = S.classes.length < 2;
+    $("fsPickClass").hidden = S.classes.length < 2;
+    $("fsClassSel").innerHTML = S.classes.map(function (c, i) { return '<option value="' + i + '"' + (i === S.cur ? " selected" : "") + ">" + esc(classLabel(c, i)) + "</option>"; }).join("");
+  }
+  function showClass(i) {
+    if (i === S.cur || !S.classes[i] || S.saving) return;
+    stash(); S.cur = i; unstash();
+    drawCls(); drawTt(); drawStudents(); reclassify(); saveLocal(); pushDrive();
   }
   function readTeacher(v) { return { id: seq++, name: TEACHER, refs: readRefs(v && v.teacher && v.teacher.refs), teacher: true }; }
   function writeRefs(refs) {
     return refs.map(function (r) { return { d: Array.prototype.map.call(r.d, function (x) { return Math.round(x * 1e5) / 1e5; }), thumb: r.thumb }; });
   }
   // everyone a face can belong to: the students, then the teacher
-  function people() { return S.students.concat([S.teacher]); }
+  function people() { return active().concat([S.teacher]); }
   function known(st) { return st === S.teacher || S.students.indexOf(st) >= 0; }
   function readSettings(v) {
     if (v.groupMin >= 2 && v.groupMin <= 60) S.groupMin = Math.round(v.groupMin);
     if (LEVELS[v.level]) S.level = v.level;
-    if (v.cls && typeof v.cls === "object") S.cls = cleanCls(v.cls);
-    if (v.tt && typeof v.tt === "object") S.tt = cleanTt(v.tt);
   }
   var TT_MAX = 8, DAYS = ["월", "화", "수", "목", "금"];
   function cleanTt(t) {
@@ -11936,6 +12053,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   function drawCls() {
     $("fsClsYear").value = S.cls.year || schoolYear();
     $("fsClsSchool").value = S.cls.school; $("fsClsGrade").value = S.cls.grade; $("fsClsKlass").value = S.cls.klass;
+    $("fsClsMemo").value = S.memo;
+    drawClassBar();
     $("fsClsName").textContent = rootName();
     $("fsClsHint").hidden = hasCls();
     drawClsNote();
@@ -11945,11 +12064,16 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     $("fsClsPend").hidden = !pend;
     if (pend) $("fsClsPend").textContent = "드라이브의 폴더는 아직 \"" + (S.rootName || ROOT_NAME) + "\"입니다. 구글 드라이브에 연결하거나 사진을 저장하면 새 이름으로 바뀝니다.";
   }
+  function writeStudents(list) { return list.map(function (st) { return { name: st.name, no: st.no, sex: st.sex, out: st.out, refs: writeRefs(st.refs) }; }); }
   function toRecord() {
+    stash();
     return {
-      v: 1, t: S.t, synced: S.synced, rootId: S.rootId, rootName: S.rootName, rootYear: S.rootYear, cls: S.cls, tt: S.tt, groupMin: S.groupMin, level: S.level,
+      v: 2, t: S.t, synced: S.synced, groupMin: S.groupMin, level: S.level,
       teacher: { refs: writeRefs(S.teacher.refs) },
-      students: S.students.map(function (st) { return { name: st.name, refs: writeRefs(st.refs) }; })
+      cur: S.cur,
+      classes: S.classes.map(function (c) { return { id: c.id, cls: c.cls, memo: c.memo, tt: c.tt, rootId: c.rootId, rootName: c.rootName, rootYear: c.rootYear, students: writeStudents(c.students) }; }),
+      // the class being shown, once more in the old place, for pages still open with the older code
+      rootId: S.rootId, rootName: S.rootName, rootYear: S.rootYear, cls: S.cls, tt: S.tt, students: writeStudents(S.students)
     };
   }
   function drawSettings() {
@@ -11962,26 +12086,24 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     loadingOwner = owner;
     rosterP = dbGet("facesort:" + owner).catch(function () { S.saveFailed = true; return null; }).then(function (v) {
       // logged in for the first time on this device: bring along the roster made before logging in
-      if (owner !== "guest" && !(v && ((Array.isArray(v.students) && v.students.length) || v.tt || v.cls))) {
+      if (owner !== "guest" && !recCount(v)) {
         return dbGet("facesort:guest").catch(function () { return null; }).then(function (g) {
-          var has = function (o, k) { return o && o[k] && (k === "tt" ? Array.isArray(o.tt.times) && o.tt.times.length : o.cls.school || o.cls.grade || o.cls.klass); };
-          return g && Array.isArray(g.students) && g.students.length ? { groupMin: g.groupMin, level: g.level, students: g.students, teacher: g.teacher,
-            cls: has(v, "cls") ? v.cls : g.cls, tt: has(v, "tt") ? v.tt : g.tt, t: Date.now(), carried: true } : v;
+          if (!recCount(g)) return v;
+          var copy = {}; Object.keys(g).forEach(function (k) { copy[k] = g[k]; });
+          copy.t = Date.now(); copy.synced = false; copy.carried = true;
+          return copy;
         });
       }
       return v;
     }).then(function (v) {
       S.owner = owner;
-      S.students = []; S.t = 0; S.synced = false; S.rootId = ""; S.rootName = ""; S.rootYear = "";
-      S.cls = { year: "", school: "", grade: "", klass: "" };
-      S.tt = { times: [], subj: [] };
+      S.t = 0; S.synced = false;
       S.teacher = readTeacher(v);
       S.drive = { on: false, id: null, err: "" };
+      setClasses(classesOf(v), v ? +v.cur || 0 : 0);
       if (v && typeof v === "object") {
         readSettings(v);
-        S.students = readStudents(v.students);
-        S.t = +v.t || 0; S.synced = !!v.synced; S.rootId = typeof v.rootId === "string" ? v.rootId : "";
-        S.rootName = typeof v.rootName === "string" ? v.rootName : ""; S.rootYear = typeof v.rootYear === "string" ? v.rootYear : "";
+        S.t = +v.t || 0; S.synced = !!v.synced;
         if (v.carried) saveLocal();
       }
       drawSettings(); drawCls(); drawTt(); drawStudents(); drawDrive(); reclassify();
@@ -12021,40 +12143,69 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       drawDrive();
     }, 1200);
   }
-  function rootMeta(rd) {
-    S.rootName = typeof rd.rootName === "string" ? rd.rootName : ""; S.rootYear = typeof rd.rootYear === "string" ? rd.rootYear : "";
-  }
   async function syncRoster() {
     var owner = S.owner;
     if (owner === "guest" || !window.TTDrive || !TTDrive.ready()) return;
     try {
       var remote = await TTDrive.readAppJson(RFILE);
       if (S.owner !== owner) return;
-      var rd = remote && remote.data && Array.isArray(remote.data.students) ? remote.data : null;
+      var rd = remote && remote.data && (Array.isArray(remote.data.students) || Array.isArray(remote.data.classes)) ? remote.data : null;
       var push = true;
       S.drive.id = remote ? remote.id : null;
       if (rd && !S.synced) {
         // first exchange on this device: keep everyone from both sides, so nothing is lost
-        var have = {};
-        S.students.forEach(function (st) { have[st.name] = st; });
-        var extra = readStudents(rd.students).filter(function (st) {
-          var mine = have[st.name];
-          if (mine && !mine.refs.length) mine.refs = st.refs;   // same name: keep the side that has reference photos
-          return !mine;
-        });
-        if (!S.students.length) { readSettings(rd); push = false; S.t = +rd.t || Date.now(); }
-        else S.t = Date.now();
-        S.students = S.students.concat(extra).slice(0, 60);
+        stash();
+        var theirs = classesOf(rd), mineCount = S.classes.reduce(function (n, c) { return n + c.students.length; }, 0);
+        if (!mineCount) {
+          // nothing here yet: take the Drive copy, keeping class details or a timetable typed here meanwhile
+          var old = S.classes[0];
+          setClasses(theirs, +rd.cur || 0);
+          if (old && S.classes.length === 1) {
+            if (!hasCls() && (old.cls.school || old.cls.grade || old.cls.klass)) S.cls = old.cls;
+            if (!S.tt.times.length && old.tt.times.length) S.tt = old.tt;
+          }
+          readSettings(rd); push = false; S.t = +rd.t || Date.now();
+        } else {
+          var keyOf = function (c) { return [c.cls.year, c.cls.school, c.cls.grade, c.cls.klass, c.memo].join("|"); };
+          theirs.forEach(function (rc) {
+            var mine = null;
+            S.classes.forEach(function (c) { if (!mine && (c.id === rc.id || keyOf(c) === keyOf(rc))) mine = c; });
+            // an old single-class copy on both sides is the same class even when only one side has the details
+            if (!mine && theirs.length === 1 && S.classes.length === 1) mine = S.classes[0];
+            if (!mine) { if (S.classes.length < CLASS_MAX && rc.students.length) S.classes.push(rc); return; }
+            var have = {};
+            mine.students.forEach(function (st) { have[st.name] = st; });
+            rc.students.forEach(function (st) {
+              var m = have[st.name];
+              if (!m) {
+                if (mine.students.length >= 60) return;
+                // a number already taken here: give the newcomer the next free one
+                if (st.no !== "" && mine.students.some(function (o) { return o.no === st.no; })) {
+                  var top = 0; mine.students.forEach(function (o) { if (o.no > top) top = o.no; });
+                  st.no = top < 99 ? top + 1 : "";
+                }
+                mine.students.push(st); return;
+              }
+              if (!m.refs.length) m.refs = st.refs;   // same name: keep the side that has reference photos
+              if (m.sex === "") m.sex = st.sex;
+            });
+            if (!(mine.cls.school || mine.cls.grade || mine.cls.klass)) mine.cls = rc.cls;
+            if (!mine.tt.times.length) mine.tt = rc.tt;
+            if (!mine.rootId && rc.rootId) { mine.rootId = rc.rootId; mine.rootName = rc.rootName; mine.rootYear = rc.rootYear; }
+          });
+          unstash();
+          S.t = Date.now();
+        }
         if (!S.teacher.refs.length) S.teacher = readTeacher(rd);
-        if (!hasCls() && rd.cls && typeof rd.cls === "object") S.cls = cleanCls(rd.cls);
-        if (!S.tt.times.length && rd.tt && typeof rd.tt === "object") S.tt = cleanTt(rd.tt);
-        if (!S.rootId && typeof rd.rootId === "string") { S.rootId = rd.rootId; rootMeta(rd); }
       } else if (rd && (+rd.t || 0) > S.t) {
-        // changed on another device since: take that copy
+        // changed on another device since: take that copy (but stay on the class being shown here)
+        var showing = S.classes[S.cur] ? S.classes[S.cur].id : "";
         readSettings(rd);
-        S.students = readStudents(rd.students); S.teacher = readTeacher(rd);
+        var list = classesOf(rd), at = -1;
+        list.forEach(function (c, i) { if (c.id === showing) at = i; });
+        setClasses(list, at >= 0 ? at : +rd.cur || 0);
+        S.teacher = readTeacher(rd);
         S.t = +rd.t;
-        if (typeof rd.rootId === "string") { S.rootId = rd.rootId; rootMeta(rd); }
         push = false;
       } else if (!S.t) S.t = Date.now();
       S.synced = true; S.drive.on = true; S.drive.err = "";
@@ -12419,23 +12570,31 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   function drawStudents() {
     var html = "";
     drawTeacher();
+    S.students = byNo(S.students);
     S.students.forEach(function (st, si) {
       var rr = refsHtml(st), warns = rr.warns, refs = rr.html;
       var note = !st.refs.length ? '<small class="warn">기준 사진을 넣어 주세요</small>' :
         warns ? '<small class="warn">주황색 테두리 사진을 확인해 주세요</small>' :
         "<small>기준 사진 " + st.refs.length + "장" + (st.refs.length < 3 ? " (3장 이상 권장)" : "") + "</small>";
-      html += '<li class="fs-st"><div class="fs-st-name"><span class="fs-no">' + (si + 1) + "</span>" + esc(st.name) + note + '</div><div class="fs-refs">' + refs + "</div>" +
-        '<div class="fs-st-acts">' + (st.refs.length < MAX_REFS ? '<button type="button" class="btn small" data-fs="addref" data-id="' + st.id + '">사진 추가</button>' : "") +
-        '<button type="button" class="btn ghost x" data-fs="up" data-id="' + st.id + '" aria-label="' + esc(st.name) + ' 위로"' + (si ? "" : " disabled") + ">↑</button>" +
-        '<button type="button" class="btn ghost x" data-fs="down" data-id="' + st.id + '" aria-label="' + esc(st.name) + ' 아래로"' + (si < S.students.length - 1 ? "" : " disabled") + ">↓</button>" +
+      if (st.out) note = "<small>전출</small>";
+      else if (!st.refs.length) note = "<small>사진 없음</small>";
+      html += '<li class="fs-st v2' + (st.out ? " is-out" : "") + '"><input type="number" class="fs-in fs-noin" data-fsno="' + st.id + '" min="1" max="99" inputmode="numeric" value="' + st.no + '" aria-label="' + esc(st.name) + ' 번호">' +
+        '<div class="fs-st-name">' + esc(st.name) + note + "</div>" +
+        '<button type="button" class="fs-sex" data-fs="sex" data-id="' + st.id + '" data-v="' + st.sex + '" aria-label="' + esc(st.name) + " 성별: " + (st.sex || "정하지 않음") + '. 누르면 바뀝니다">' + (st.sex || "성별") + "</button>" +
+        '<div class="fs-refs">' + refs + "</div>" +
+        '<div class="fs-st-acts">' + (!st.out && st.refs.length < MAX_REFS ? '<button type="button" class="btn small" data-fs="addref" data-id="' + st.id + '">사진 추가</button>' : "") +
+        '<button type="button" class="btn small" data-fs="out" data-id="' + st.id + '" aria-pressed="' + st.out + '">' + (st.out ? "재학으로" : "전출") + "</button>" +
         '<button type="button" class="btn ghost x" data-fs="delst" data-id="' + st.id + '" aria-label="' + esc(st.name) + ' 지우기">×</button></div></li>';
     });
+    var act = active(), boys = act.filter(function (st) { return st.sex === "남"; }).length, girls = act.filter(function (st) { return st.sex === "여"; }).length;
+    $("fsStSum").textContent = S.students.length ? "재학 " + act.length + "명" + (boys || girls ? " (남 " + boys + ", 여 " + girls + ")" : "") + (S.students.length > act.length ? " · 전출 " + (S.students.length - act.length) + "명" : "") : "";
+    drawClassBar();
     $("fsStudents").innerHTML = html;
     $("fsNoStudents").hidden = S.students.length > 0;
     $("fsReset").hidden = !S.students.length && !S.teacher.refs.length;
-    var noRef = S.students.filter(function (st) { return !st.refs.length; }).length;
-    $("fsRosterSum").textContent = !S.students.length ? "아직 등록한 학생이 없습니다. 먼저 내 학급에서 학생 이름과 기준 사진을 넣어 주세요." :
-      "등록 학생 " + S.students.length + "명" + (noRef ? " · 기준 사진이 없는 학생 " + noRef + "명 (이 학생들은 알아보지 못합니다)" : " · 모두 기준 사진이 있습니다");
+    var noRef = act.filter(function (st) { return !st.refs.length; }).length;
+    $("fsRosterSum").textContent = !act.length ? "아직 등록한 학생이 없습니다. 먼저 내 학급에서 학생 이름과 기준 사진을 넣어 주세요." :
+      "등록 학생 " + act.length + "명" + (noRef ? " · 기준 사진이 없는 학생 " + noRef + "명 (이 학생들은 알아보지 못합니다)" : " · 모두 기준 사진이 있습니다");
     drawOwner();
   }
   function studentOf(id) {
@@ -12450,12 +12609,47 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       if (!n) return;
       if (n === TEACHER || S.students.some(function (st) { return st.name === n; })) { dup++; return; }
       if (S.students.length >= 60) return;
-      S.students.push({ id: seq++, name: n, refs: [] });
+      S.students.push({ id: seq++, name: n, no: nextNo(), sex: "", out: false, refs: [] });
       added++;
     });
     if (dup) toast("이미 있는 이름 " + dup + "개는 넣지 않았습니다. 같은 이름이 있으면 \"김민수A\"처럼 구분해 주세요.");
     if (added) { drawStudents(); save(); reclassify(); }
     return added;
+  }
+
+  // Rows pasted from a spreadsheet or a roster: a number, a name and a sex in any order; a name alone is fine too.
+  function parseBulk(text) {
+    var rows = [];
+    String(text || "").split(/\r?\n/).forEach(function (line) {
+      var no = "", sex = "", name = [];
+      line.split(/[\s,;]+/).filter(Boolean).forEach(function (c) {
+        if (no === "" && /^\d{1,2}(번|\.)?$/.test(c)) no = cleanNo(c);
+        else if (!sex && cleanSex(c)) sex = cleanSex(c);
+        else if (/[가-힣A-Za-z]/.test(c) && !/^(번호|이름|성명|성별|학년|반|비고|연번)$/.test(c) && name.length < 3) name.push(c);
+      });
+      name = name.join(" ").slice(0, 20);
+      if (name && name !== TEACHER) rows.push({ no: no, sex: sex, name: name });
+    });
+    return rows;
+  }
+  function applyBulk(rows) {
+    var added = 0, fixed = 0, full = 0;
+    rows.forEach(function (r) {
+      var st = null;
+      S.students.forEach(function (o) { if (o.name === r.name) st = o; });
+      if (st) {
+        var was = st.no + "|" + st.sex;
+        if (r.no !== "") st.no = r.no;
+        if (r.sex) st.sex = r.sex;
+        if (was !== st.no + "|" + st.sex) fixed++;
+        return;
+      }
+      if (S.students.length >= 60) { full++; return; }
+      S.students.push({ id: seq++, name: r.name, no: r.no !== "" ? r.no : nextNo(), sex: r.sex, out: false, refs: [] });
+      added++;
+    });
+    if (added || fixed) { drawStudents(); save(); reclassify(); }
+    return { added: added, fixed: fixed, full: full };
   }
 
   function thumbOf(canvas, b) {
@@ -12718,14 +12912,13 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (!st) return;
     if (act === "addref") { refTarget = st; $("fsRefInput").value = ""; $("fsRefInput").click(); }
     else if (act === "delref") { st.refs.splice(+el.dataset.i, 1); drawStudents(); save(); reclassify(); }
-    else if (act === "up" || act === "down") {
-      var i = S.students.indexOf(st), j = act === "up" ? i - 1 : i + 1;
-      if (j < 0 || j >= S.students.length) return;
-      S.students[i] = S.students[j]; S.students[j] = st;
-      drawStudents(); save(); reclassify();
-      var again = document.querySelector('[data-fs="' + act + '"][data-id="' + st.id + '"]');
-      if (again && !again.disabled) again.focus();
+    else if (act === "sex" && st !== S.teacher) {
+      st.sex = st.sex === "" ? "남" : st.sex === "남" ? "여" : "";
+      drawStudents(); save();
+      var again = document.querySelector('[data-fs="sex"][data-id="' + st.id + '"]');
+      if (again) again.focus();
     }
+    else if (act === "out" && st !== S.teacher) { st.out = !st.out; drawStudents(); save(); reclassify(); }
     else if (act === "delst") {
       if (st.refs.length && !window.confirm(st.name + " 학생과 기준 사진 " + st.refs.length + "장을 지울까요?")) return;
       S.students.splice(S.students.indexOf(st), 1); drawStudents(); save(); reclassify();
@@ -12734,8 +12927,49 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   panel.addEventListener("click", onClick);
   $("panel-" + ROSTER).addEventListener("click", onClick);
   $("fsRefInput").addEventListener("change", function () { if (refTarget && this.files.length) addRefs(refTarget, this.files); });
+  $("fsStudents").addEventListener("change", function (e) {
+    var el = e.target.closest("[data-fsno]"); if (!el) return;
+    var st = studentOf(el.dataset.fsno); if (!st || st === S.teacher) return;
+    var n = cleanNo(el.value);
+    if (n !== "" && S.students.some(function (o) { return o !== st && !o.out && o.no === n; })) toast(n + "번이 이미 있습니다. 번호를 확인해 주세요.");
+    st.no = n; drawStudents(); save();
+  });
+  $("fsBulkText").addEventListener("input", function () {
+    var n = parseBulk(this.value).length;
+    $("fsBulkInfo").textContent = n ? n + "명을 알아봤습니다." : "";
+  });
+  $("fsBulkApply").addEventListener("click", function () {
+    var rows = parseBulk($("fsBulkText").value);
+    if (!rows.length) { toast("붙여 넣은 내용에서 이름을 찾지 못했습니다."); return; }
+    var r = applyBulk(rows), parts = [];
+    if (r.added) parts.push(r.added + "명 등록");
+    if (r.fixed) parts.push(r.fixed + "명의 번호·성별 고침");
+    if (r.full) parts.push(r.full + "명은 60명이 넘어 넣지 못함");
+    toast(parts.length ? parts.join(", ") + "." : "이미 모두 등록되어 있습니다.");
+    if (r.added || r.fixed) { $("fsBulkText").value = ""; $("fsBulkInfo").textContent = ""; $("fsBulk").open = false; }
+  });
+  $("fsClassBar").addEventListener("click", function (e) {
+    var tab = e.target.closest("[data-class]");
+    if (tab) { showClass(+tab.dataset["class"]); return; }
+    if (!e.target.closest("#fsClassAdd") || S.classes.length >= CLASS_MAX || S.saving) return;
+    stash();
+    var c = blankClass();
+    c.cls = cleanCls({ year: S.cls.year, school: S.cls.school, grade: "", klass: "" });
+    S.classes.push(c); S.cur = S.classes.length - 1; unstash();
+    drawCls(); drawTt(); drawStudents(); reclassify(); save();
+    toast("새 학급을 만들었습니다. 학년과 반을 넣어 주세요.");
+    $("fsClsGrade").focus();
+  });
+  $("fsClassSel").addEventListener("change", function () { showClass(+this.value); });
+  $("fsClassDel").addEventListener("click", function () {
+    if (S.classes.length < 2 || S.saving) return;
+    if (!window.confirm("\"" + classLabel(S.classes[S.cur], S.cur) + "\" 학급과 학생 " + S.students.length + "명의 등록 정보를 지울까요? 되돌릴 수 없습니다. 구글 드라이브에 저장한 사진은 지워지지 않습니다.")) return;
+    S.classes.splice(S.cur, 1); S.cur = Math.max(0, S.cur - 1); unstash();
+    drawCls(); drawTt(); drawStudents(); reclassify(); save();
+  });
+  $("fsClsMemo").addEventListener("change", function () { S.memo = this.value.replace(/\s+/g, " ").trim().slice(0, 10); drawCls(); save(); });
   $("fsReset").addEventListener("click", function () {
-    if (!window.confirm("등록한 학생 " + S.students.length + "명과 기준 사진을 모두 지울까요? " + (S.drive.on ? "구글 드라이브에 보관한 명단도 함께 지워집니다. " : "") + "되돌릴 수 없습니다.")) return;
+    if (!window.confirm("이 학급에 등록한 학생 " + S.students.length + "명과 기준 사진을 모두 지울까요? " + (S.drive.on ? "구글 드라이브에 보관한 명단도 함께 지워집니다. " : "") + "되돌릴 수 없습니다.")) return;
     S.students = []; S.teacher.refs = []; drawStudents(); save(); reclassify();
   });
   ["fsClsYear", "fsClsSchool", "fsClsGrade", "fsClsKlass"].forEach(function (id) {
@@ -12817,7 +13051,10 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   }
   // What other tools may ask the class for (each answers with a Promise).
   window.TTClass = {
-    names: function () { return start().then(function () { return S.students.map(function (st) { return st.name; }); }); },
+    // Names for another tool. With several classes the teacher is asked which one; null when they cancel.
+    names: function () { return start().then(pickClass).then(function (c) { return c ? c.students.map(function (st) { return st.name; }) : null; }); },
+    // The same, with everything known: { label, students: [{ no, name, sex }] } or null
+    pick: function () { return start().then(pickClass); },
     // "2026학년도 OO초 3학년 2반" (empty until the class details are filled in) and the school year
     label: function () { return start().then(function () { return hasCls() ? rootName().replace(/ 학급사진$/, "") : ""; }); },
     year: function () { return start().then(function () { return S.cls.year || schoolYear(); }); },
@@ -12826,6 +13063,31 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     sync: function () { return start().then(function () { return S.owner !== "guest" && window.TTDrive && TTDrive.ready() && !S.drive.on ? syncRoster() : renameNow(); }); },
     folder: function () { return start().then(function () { return S.rootId ? { id: S.rootId, name: S.rootName || ROOT_NAME, next: renamePending() } : null; }); }
   };
+  function classInfo(c, i) {
+    return { label: classLabel(c, i), students: byNo(c.students.filter(function (st) { return !st.out; })).map(function (st) { return { no: st.no, name: st.name, sex: st.sex }; }) };
+  }
+  function pickClass() {
+    stash();
+    var list = S.classes.map(classInfo).filter(function (c) { return c.students.length; });
+    if (list.length < 2) return Promise.resolve(list[0] || classInfo(S.classes[S.cur], S.cur));
+    return new Promise(function (ok) {
+      var back = document.createElement("div");
+      back.className = "tc-back";
+      back.innerHTML = '<div class="tc-box" role="dialog" aria-modal="true" aria-label="학급 고르기"><h3>어느 학급 명단을 넣을까요?</h3>' +
+        list.map(function (c, i) { return '<button type="button" class="btn" data-i="' + i + '">' + esc(c.label) + "<small>" + c.students.length + "명</small></button>"; }).join("") +
+        '<button type="button" class="btn small tc-cancel" data-i="-1">취소</button></div>';
+      var done = function (v) { document.removeEventListener("keydown", onKey); back.remove(); ok(v); };
+      var onKey = function (e) { if (e.key === "Escape") done(null); };
+      back.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-i]");
+        if (b) done(+b.dataset.i >= 0 ? list[+b.dataset.i] : null);
+        else if (e.target === back) done(null);
+      });
+      document.addEventListener("keydown", onKey);
+      (document.fullscreenElement || document.body).appendChild(back);
+      back.querySelector("[data-i]").focus();
+    });
+  }
   function enter() {
     var here = location.hash.slice(1);
     if (here !== PANEL && here !== ROSTER) return;
@@ -13839,6 +14101,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   $("gpClass").addEventListener("click", function () {
     if (!window.TTClass) { toast("명단을 불러오지 못했습니다. 새로고침해 주세요."); return; }
     TTClass.names().then(function (list) {
+      if (!list) return;
       if (!list.length) { toast("내 학급에 등록한 학생이 없습니다. 먼저 학생을 등록해 주세요."); location.hash = "#myclass"; return; }
       S.names = cleanNames(list.join("\n")); S.absent = [];
       $("gpNames").value = S.names.join("\n");
