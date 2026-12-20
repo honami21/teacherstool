@@ -961,6 +961,9 @@ ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; 
 .sb-cat[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .sb-cat[aria-pressed="true"] small { color: inherit; opacity: .8; }
 .sb-rooms { align-items: center; }
+.sb-start { flex: 1 1 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 34px 20px; border: 1px dashed #cfc8ff; border-radius: 14px; background: var(--accent-soft); text-align: center; }
+.sb-start b { font-size: 19px; font-weight: 800; }
+.sb-start span { max-width: 460px; color: var(--muted); font-size: 14px; }
 .sb-room { border-radius: 10px; }
 .sb-cat-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
 .sb-cat-list span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
@@ -3144,8 +3147,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     </div>
     <ul class="foot">
       <li>체크하는 대로 자동 저장됩니다. 로그인하지 않으면 이 기기에만 저장되고, 나중에 구글 시트를 연결하면 그동안 체크한 내용이 시트로 옮겨집니다.</li>
-      <li>여러 반을 가르치면 "학급 추가"로 반을 나눠 반마다 명단과 항목을 따로 둡니다. 분류는 모든 반이 함께 씁니다.</li>
-      <li>구글 시트에는 분류마다 탭이 하나씩 생기고(학생이 줄, 항목이 칸, 학급이 여러 개면 "3-1 안내장"처럼 반마다 따로), "전체 기록" 탭에는 모든 체크가 한 줄씩 적힙니다. 피벗 테이블이나 차트로 바로 쓸 수 있습니다.</li>
+      <li>먼저 "학급 추가"로 학급을 만들고 명단을 넣습니다. 여러 반을 가르치면 반마다 추가해 명단과 항목을 따로 둡니다. 분류는 모든 반이 함께 씁니다.</li>
+      <li>구글 시트에는 "3-1 안내장"처럼 학급과 분류마다 탭이 하나씩 생기고(학생이 줄, 항목이 칸), "전체 기록" 탭에는 모든 체크가 한 줄씩 적힙니다. 피벗 테이블이나 차트로 바로 쓸 수 있습니다.</li>
       <li>시트는 이 화면의 내용을 그대로 옮겨 적은 것입니다. 시트에서 직접 고친 내용은 다음 저장 때 이 화면의 내용으로 다시 바뀝니다.</li>
       <li>마감일이 지난 뒤에 체크하면 "늦게 제출"로 적힙니다. 낼 필요가 없는 학생은 "해당 없음"으로 표시하면 미제출에서 빠집니다.</li>
       <li>시트는 내 드라이브에 만들어지며 나만 볼 수 있습니다.</li>
@@ -15600,7 +15603,14 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   function room(id) { for (var i = 0; i < S.rooms.length; i++) if (S.rooms[i].id === id) return S.rooms[i]; return null; }
   function R() { return room(S.room) || S.rooms[0]; }
   function roomName(r) { return r.name || "학급 " + (S.rooms.indexOf(r) + 1); }
+  // nothing can be checked until a class has been added: a class without a name, students or items is "no class yet"
+  function isBlank(r) { return !r.name && !r.roster.length && !S.items.some(function (it) { return it.room === r.id; }); }
+  function noClass() { return S.rooms.length === 1 && isBlank(S.rooms[0]); }
+  function freeName() { var n = 1; while (S.rooms.some(function (r) { return r.name === "학급 " + n; })) n++; return "학급 " + n; }
   function fixCats() {
+    if (S.rooms.length > 1) { var real = S.rooms.filter(function (r) { return !isBlank(r); }); S.rooms = real.length ? real : S.rooms.slice(0, 1); }
+    // a class kept before names were required gets one (its sheet tabs follow)
+    S.rooms.forEach(function (r) { if (!r.name && !isBlank(r)) { r.name = freeName(); r.rt += 1; S.ren.push({ a: "", b: r.name }); } });
     if (!room(S.room)) S.room = S.rooms[0].id;
     S.items.forEach(function (it) {
       if (!room(it.room)) it.room = S.rooms[0].id;
@@ -15707,7 +15717,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   function a1(tab) { return "'" + tab.replace(/'/g, "''") + "'"; }
   // the tab of one class and kind: "안내장", or "3-1 안내장" once the class has a name
   function tabOf(r, cat) { return (r.name ? r.name + " " : "") + cat; }
-  function liveKeys() { return Object.keys(S.dirty).filter(function (k) { var i = k.indexOf("|"); return i > 0 && room(k.slice(0, i)) && S.cats.indexOf(k.slice(i + 1)) >= 0; }); }
+  function liveKeys() { return Object.keys(S.dirty).filter(function (k) { var i = k.indexOf("|"); return i > 0 && room(k.slice(0, i)) && room(k.slice(0, i)).name && S.cats.indexOf(k.slice(i + 1)) >= 0; }); }
   async function writeTabs(id, keys) {
     var cats = keys.map(function (k) { var i = k.indexOf("|"); return { r: room(k.slice(0, i)), cat: k.slice(i + 1) }; });
     var sid = encodeURIComponent(id);
@@ -15846,16 +15856,21 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     box.className = cls; box.innerHTML = h;
   }
   function drawRooms() {
-    var many = S.rooms.length > 1;
+    var none = noClass();
+    ["sbRoster", "sbCats", "sbCatsEdit", "sbNew", "sbItems", "sbTable"].forEach(function (id) { $(id).hidden = none; });
+    $("sbRooms").classList.toggle("is-empty", none);
+    if (none) {
+      $("sbRooms").innerHTML = '<div class="sb-start"><b>먼저 학급을 추가하세요</b><span>학급마다 명단과 체크할 항목을 따로 둡니다. 담임 선생님은 한 학급만, 여러 반을 가르치는 선생님은 반마다 추가하면 됩니다.</span><button type="button" class="btn primary" data-room-add="1">+ 학급 추가</button></div>';
+      return;
+    }
+    var many = true;
     $("sbRooms").innerHTML = (many ? S.rooms.map(function (r) { return '<button type="button" class="sb-cat sb-room" data-room="' + esc(r.id) + '" aria-pressed="' + (r.id === S.room ? "true" : "false") + '">' + esc(roomName(r)) + "<small>" + r.roster.length + "명</small></button>"; }).join("") : "") +
       '<button type="button" class="btn small" data-room-add="1">+ 학급 추가</button>' + (many ? "" : '<span class="sb-hint">여러 반을 가르치는 선생님은 학급을 추가해 반마다 따로 체크할 수 있습니다.</span>');
   }
   function drawRoster() {
     var r = R();
     drawRooms();
-    $("sbRoomRow").hidden = S.rooms.length < 2 && !r.name;
     if (document.activeElement !== $("sbRoomName")) $("sbRoomName").value = r.name;
-    $("sbRoomDel").hidden = S.rooms.length < 2;
     $("sbRosterSum").textContent = r.roster.length ? r.roster.length + "명" + (r.label ? " · " + r.label : "") : "아직 없음. 눌러서 넣으세요.";
     if (document.activeElement !== $("sbNames")) $("sbNames").value = r.roster.map(function (p) { return (p.no ? p.no + " " : "") + p.name; }).join("\n");
   }
@@ -15921,32 +15936,31 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (b) { S.room = b.dataset.room; openId = null; keep(); draw(); return; }
     if (!add) return;
     if (S.rooms.length >= 12) { toast("학급은 12개까지 넣을 수 있습니다."); return; }
-    // the first class gets a name too, so the two can be told apart (in the sheet as well)
-    if (S.rooms.length === 1 && !S.rooms[0].name) rename(S.rooms[0], "학급 1");
-    var n = S.rooms.length + 1, name = "학급 " + n;
-    while (S.rooms.some(function (r) { return r.name === name; })) name = "학급 " + (++n);
-    var nr = { id: "r" + Date.now().toString(36), name: name, label: "", roster: [], rt: Date.now() };
-    S.rooms.push(nr); S.room = nr.id; openId = null;
+    var nr = { id: "r" + Date.now().toString(36), name: freeName(), label: "", roster: [], rt: Date.now() };
+    if (noClass()) S.rooms = [nr]; else S.rooms.push(nr);
+    S.room = nr.id; openId = null;
     soon(); draw();
     $("sbRoster").open = true; $("sbRoomName").focus(); $("sbRoomName").select();
   });
   $("sbRoomName").addEventListener("change", function () {
     var r = R(), v = this.value.trim().slice(0, 10);
-    if (!v && S.rooms.length > 1) { this.value = r.name; toast("학급이 여러 개일 때는 이름이 있어야 합니다."); return; }
+    if (!v) { this.value = r.name; toast("학급 이름을 적어 주세요."); return; }
     if (badName(v)) { this.value = r.name; toast("이 이름은 쓸 수 없습니다. 기호를 빼고 써 주세요."); return; }
     if (S.rooms.some(function (x) { return x !== r && x.name === v; })) { this.value = r.name; toast("같은 이름의 학급이 있습니다."); return; }
     rename(r, v); draw();
   });
   $("sbRoomDel").addEventListener("click", function () {
     var r = R();
-    if (S.rooms.length < 2) return;
     var n = S.items.filter(function (it) { return it.room === r.id; }).length;
     if (!window.confirm("\"" + roomName(r) + "\" 학급을 지울까요?" + (n ? " 이 학급의 항목 " + n + "개와 체크한 내용도 함께 지워집니다." : "") + "\n구글 시트에 이미 적힌 탭은 그대로 남습니다.")) return;
     var now = Date.now();
     S.items.forEach(function (it) { if (it.room === r.id) S.gone[it.id] = now; });
     S.items = S.items.filter(function (it) { return it.room !== r.id; });
     S.gone[r.id] = now;
-    S.rooms.splice(S.rooms.indexOf(r), 1); S.room = S.rooms[0].id; openId = null;
+    S.rooms.splice(S.rooms.indexOf(r), 1);
+    if (!S.rooms.length) S.rooms = [{ id: "r" + now.toString(36), name: "", label: "", roster: [], rt: 0 }];
+    S.room = S.rooms[0].id; openId = null;
+    $("sbRoster").open = false;
     changed(S.room, S.cats[0]); soon(); draw();
   });
 
