@@ -947,6 +947,68 @@ ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; 
 .gp-meet-tb thead th { position: sticky; top: 0; background: var(--sunken); writing-mode: vertical-rl; padding: 6px 3px; z-index: 1; }
 .gp-meet-tb tbody th { position: sticky; left: 0; background: var(--sunken); text-align: left; }
 .gp-meet-tb td.me { background: var(--sunken); }
+/* ===== 제출 확인 (submit) ===== */
+.sb-card { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-soft); }
+.sb-card h3 { margin: 0; font-size: 17px; font-weight: 800; }
+.sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.sb-roster summary, .sb-cats-edit summary, .sb-table summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent-dark); width: max-content; max-width: 100%; }
+.sb-roster summary small, .sb-table summary small { margin-left: 6px; color: var(--muted); font-weight: 500; }
+.sb-roster textarea { width: 100%; min-height: 160px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; line-height: 1.6; resize: vertical; }
+.sb-hint { margin: 0; color: var(--muted); font-size: 13px; }
+.sb-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.sb-cat { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.sb-cat small { margin-left: 5px; color: var(--muted); font-weight: 500; }
+.sb-cat[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.sb-cat[aria-pressed="true"] small { color: inherit; opacity: .8; }
+.sb-rooms { align-items: center; }
+.sb-room { border-radius: 10px; }
+.sb-cat-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.sb-cat-list span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.sb-cat-list button { border: 0; background: var(--sunken); border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font: inherit; font-size: 12px; }
+.sb-new { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sb-new input[type="text"], .sb-in { flex: 1 1 200px; min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; }
+.sb-new label, .sb-due { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sb-date { padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; }
+.sb-items { display: flex; flex-direction: column; gap: 8px; }
+.sb-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; width: 100%; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font: inherit; text-align: left; cursor: pointer; }
+.sb-item:hover { border-color: var(--accent); }
+.sb-item b { font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
+.sb-item small { color: var(--muted); font-size: 13px; }
+.sb-item .sb-num { grid-row: span 2; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent-dark); }
+.sb-item .sb-num.is-all { color: var(--ok); }
+.sb-bar { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.sb-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.sb-bar i.is-all { background: #1fa463; }
+.sb-empty { margin: 0; padding: 22px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: 14px; text-align: center; }
+.sb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sb-head .sb-in { font-size: 18px; font-weight: 800; }
+.sb-stat { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700; }
+.sb-stat span { padding: 5px 12px; border-radius: 999px; background: var(--sunken); }
+.sb-stat .ok { background: #e8f7ee; color: var(--ok); }
+.sb-stat .no { background: #fdeeec; color: var(--err); }
+.sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.sb-st { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 68px; padding: 8px 6px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); font: inherit; cursor: pointer; text-align: center; }
+.sb-st small { color: var(--muted); font-size: 12px; font-weight: 700; }
+.sb-st b { font-size: 16px; font-weight: 800; overflow-wrap: anywhere; line-height: 1.2; }
+.sb-st em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--subtle); }
+.sb-st:hover { border-color: var(--accent); }
+.sb-st.is-done { background: #e8f7ee; border-color: #8fd3ad; }
+.sb-st.is-done em { color: var(--ok); }
+.sb-st.is-late { background: #fff6e0; border-color: #f0cf80; }
+.sb-st.is-late em { color: #a25b00; }
+.sb-st.is-na { background: var(--sunken); border-style: dashed; }
+.sb-st.is-na b { color: var(--subtle); font-weight: 600; }
+.sb-table-wrap { overflow: auto; max-height: 70vh; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.sb-tb { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sb-tb th, .sb-tb td { border: 1px solid var(--line); padding: 5px 8px; text-align: center; white-space: nowrap; }
+.sb-tb thead th { position: sticky; top: 0; background: var(--sunken); z-index: 1; max-width: 120px; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.sb-tb tbody th { position: sticky; left: 0; background: var(--sunken); text-align: left; font-weight: 700; }
+.sb-tb td.ok { color: var(--ok); font-weight: 800; }
+.sb-tb td.late { color: #a25b00; font-weight: 800; }
+.sb-tb td.no { background: #fdeeec; color: var(--err); font-weight: 800; }
+.sb-tb td.na { color: var(--subtle); }
+.sb-tb td.sum { font-weight: 800; }
+@media (max-width: 640px) { .sb-card { padding: 16px; } .sb-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; } .sb-st { min-height: 60px; } }
 /* ===== 자리 배치 (seat) ===== */
 .st-room { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .st-front { align-self: center; padding: 6px 34px; border-radius: 8px; background: #2c3e37; color: #fff; font-size: .8em; font-weight: 700; letter-spacing: .1em; }
@@ -3028,6 +3090,65 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       <li>기준 사진에 주황색 테두리가 보이면, 다른 학생과 매우 닮았거나 그 학생의 다른 사진과 많이 달라 보인다는 뜻입니다. 사진이 바뀌지 않았는지 확인해 주세요.</li>
       <li>기준 사진을 처음 넣을 때 얼굴 인식 파일(약 14MB)을 공개 저장소(jsDelivr CDN)에서 한 번 내려받습니다. 사진과 얼굴 정보는 보내지 않습니다.</li>
       <li>명단은 이 기기의 이 브라우저에 보관합니다. 로그인해서 구글 드라이브에 연결하면 내 드라이브의 이 사이트 전용 칸에도 보관해, 다른 기기에서 로그인하고 연결하면 그대로 불러옵니다. 이 칸은 드라이브의 파일 목록에는 보이지 않습니다.</li>
+    </ul>
+  </section>
+  <!-- ===== 제출 확인: 안내장·과제 제출을 학생별로 체크하고 분류별로 구글 시트에 적습니다 (코드는 맨 아래 별도 script) ===== -->
+  <section class="panel" id="panel-submit" hidden>
+    <div>
+      <p class="eyebrow">학급 운영</p>
+      <h2>제출 확인</h2>
+      <p class="sub">안내장 회신, 과제, 준비물을 누가 냈는지 눌러서 체크하세요. 구글로 로그인하면 분류마다 시트 한 장씩, 내 구글 시트에 표로 쌓입니다.</p>
+    </div>
+    <div class="nt-sync" id="sbSync" aria-live="polite"></div>
+    <div class="sb-card" id="sbListView">
+      <div class="sb-cats sb-rooms" id="sbRooms" role="group" aria-label="학급"></div>
+      <details class="sb-roster" id="sbRoster">
+        <summary>명단 <small id="sbRosterSum"></small></summary>
+        <div class="sb-row" id="sbRoomRow" style="margin-top:10px"><label class="sb-due">학급 이름 <input type="text" class="sb-date" id="sbRoomName" maxlength="10" placeholder="예: 3-2" aria-label="학급 이름"></label><button type="button" class="btn small" id="sbRoomDel">이 학급 지우기</button></div>
+        <textarea id="sbNames" spellcheck="false" aria-label="학생 명단" placeholder="한 줄에 한 명씩 쓰세요.&#10;1 김가온&#10;2 이나래&#10;번호 없이 이름만 써도 됩니다."></textarea>
+        <div class="sb-row" style="margin-top:8px"><button type="button" class="btn small" id="sbClass">내 학급 명단 넣기</button><span class="sb-hint">번호와 이름을 한 줄에 한 명씩 씁니다. 전학 간 학생을 지워도 지난 기록은 남습니다.</span></div>
+      </details>
+      <div class="sb-cats" id="sbCats" role="group" aria-label="분류"></div>
+      <details class="sb-cats-edit" id="sbCatsEdit">
+        <summary>분류 고치기</summary>
+        <div class="sb-cat-list" id="sbCatList"></div>
+        <form class="sb-new" id="sbCatAdd"><input type="text" id="sbCatIn" maxlength="12" placeholder="새 분류 (예: 독서록)" aria-label="새 분류"><button type="submit" class="btn small primary">넣기</button></form>
+        <p class="sb-hint" style="margin-top:8px">분류마다 구글 시트에 탭이 하나씩 생깁니다. 항목이 들어 있는 분류는 지울 수 없습니다.</p>
+      </details>
+      <form class="sb-new" id="sbNew">
+        <input type="text" id="sbTitle" maxlength="40" placeholder="확인할 것 (예: 현장체험학습 동의서)" aria-label="확인할 것">
+        <label>마감일 <input type="date" class="sb-date" id="sbDue" aria-label="마감일"></label>
+        <button type="submit" class="btn primary">만들기</button>
+      </form>
+      <div class="sb-items" id="sbItems"></div>
+      <details class="sb-table" id="sbTable">
+        <summary>현황표 <small>이 분류의 항목을 학생별로 한눈에 봅니다.</small></summary>
+        <div id="sbTableBody"></div>
+      </details>
+    </div>
+    <div class="sb-card" id="sbOpenView" hidden>
+      <div class="sb-head">
+        <button type="button" class="btn small" id="sbBack">◀ 목록으로</button>
+        <input type="text" class="sb-in" id="sbOpenTitle" maxlength="40" aria-label="항목 이름">
+        <label class="sb-due">마감일 <input type="date" class="sb-date" id="sbOpenDue" aria-label="마감일"></label>
+      </div>
+      <div class="sb-stat" id="sbStat" aria-live="polite"></div>
+      <div class="sb-row">
+        <button type="button" class="btn small" id="sbNa" aria-pressed="false">해당 없음 표시하기</button>
+        <button type="button" class="btn small" id="sbAll">모두 제출</button>
+        <button type="button" class="btn small" id="sbCopy">미제출 명단 복사</button>
+        <button type="button" class="btn small" id="sbDel">항목 지우기</button>
+      </div>
+      <p class="sb-hint" id="sbOpenHint">이름을 누르면 제출로 바뀌고, 다시 누르면 되돌아갑니다.</p>
+      <div class="sb-grid" id="sbGrid"></div>
+    </div>
+    <ul class="foot">
+      <li>체크하는 대로 자동 저장됩니다. 로그인하지 않으면 이 기기에만 저장되고, 나중에 구글 시트를 연결하면 그동안 체크한 내용이 시트로 옮겨집니다.</li>
+      <li>여러 반을 가르치면 "학급 추가"로 반을 나눠 반마다 명단과 항목을 따로 둡니다. 분류는 모든 반이 함께 씁니다.</li>
+      <li>구글 시트에는 분류마다 탭이 하나씩 생기고(학생이 줄, 항목이 칸, 학급이 여러 개면 "3-1 안내장"처럼 반마다 따로), "전체 기록" 탭에는 모든 체크가 한 줄씩 적힙니다. 피벗 테이블이나 차트로 바로 쓸 수 있습니다.</li>
+      <li>시트는 이 화면의 내용을 그대로 옮겨 적은 것입니다. 시트에서 직접 고친 내용은 다음 저장 때 이 화면의 내용으로 다시 바뀝니다.</li>
+      <li>마감일이 지난 뒤에 체크하면 "늦게 제출"로 적힙니다. 낼 필요가 없는 학생은 "해당 없음"으로 표시하면 미제출에서 빠집니다.</li>
+      <li>시트는 내 드라이브에 만들어지며 나만 볼 수 있습니다.</li>
     </ul>
   </section>
   <!-- Ladder game -->
@@ -11289,6 +11410,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { id: "convert", name: "표준문서 변환",   desc: "HWP DOC를 표준 형식으로",   category: "document", tint: "pink",   icon: "overlap", short: "표준문서", ready: true,  featured: true },
     { id: "sign",    name: "서명 만들기",     desc: "투명 배경 서명 PNG",        category: "document", tint: "sky",    icon: "pen",     short: "서명", ready: true },
     { id: "notice",  name: "알림장",          desc: "쓰는 대로 구글 시트에 쌓이는 알림장", category: "class", tint: "green", icon: "notice", short: "알림장", ready: true },
+    { id: "submit",  name: "제출 확인",       desc: "안내장과 과제 제출을 체크해 시트에 기록", category: "class", tint: "orange", icon: "checks", short: "제출 확인", ready: true },
     { id: "groups",  name: "모둠 편성",       desc: "덜 만난 친구끼리 골고루 나누기", category: "class", tint: "lilac", icon: "users", short: "모둠 편성", ready: true },
     { id: "seat",    name: "자리 배치",       desc: "지난 짝을 피해 자리 뽑기", category: "class", tint: "sky", icon: "layout", short: "자리 배치", ready: true },
     { id: "ladder",  name: "사다리타기",      desc: "순서와 당번 공정하게",      category: "class",    tint: "teal",   icon: "ladder",  short: "사다리", ready: true },
@@ -11342,6 +11464,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
         scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
     game: '<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="13.8" r=".9"/>',
     users: '<circle cx="8.5" cy="8" r="3.2"/><path d="M2.5 20v-1a6 6 0 0 1 12 0v1"/><circle cx="17" cy="9" r="2.6"/><path d="M15.2 13.6A4.8 4.8 0 0 1 21.5 18.2V20"/>',
+    checks: '<path d="M4 6.5l1.8 1.8L9 5M4 13.5l1.8 1.8L9 12M13 7h7M13 14h7M4.5 20h15"/>',
     layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
     merge: '<path d="M4 6c6 0 7 6 12 6M4 18c6 0 7-6 12-6h4"/><path d="m17 9 3 3-3 3"/>',
@@ -11680,7 +11803,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     else if (current === "extract") openExtract(files);
     else if (current === "capture") openCapture(files);
     else if (current === "vcut") openVcut(files);
-    else if (current === "home" || current === "guide" || current === "break" || current === "myclass" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer" || current === "notice" || current === "groups" || current === "seat") return;
+    else if (current === "home" || current === "guide" || current === "break" || current === "myclass" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer" || current === "notice" || current === "groups" || current === "seat" || current === "submit") return;
     else addMosaic(files);
   });
 })();
@@ -13481,7 +13604,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { k: "toolbox-notice-set", name: "알림장의 자주 쓰는 문구" },
     { k: "toolbox-notice", name: "이 기기에 둔 알림장 내용" },
     { k: "toolbox-groups", name: "모둠 편성의 명단, 조건, 기록" },
-    { k: "toolbox-seat", name: "자리 배치의 명단, 책상 모양, 조건, 기록" }
+    { k: "toolbox-seat", name: "자리 배치의 명단, 책상 모양, 조건, 기록" },
+    { k: "toolbox-submit", name: "제출 확인의 명단, 분류, 체크한 내용" }
   ];
   function kept(k) { var v = get(k); return !!v && v !== "[]" && v !== "{}"; }
   var folder = null;
@@ -15385,6 +15509,577 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (!started) { started = true; if (window.TTAuth) TTAuth.onChange(function () { st.err = ""; rulesLoaded = false; rulesId = null; if (view === "prep") drawPrep(); }); }
     show("prep");
     if (linked()) sync();
+  }
+  window.addEventListener("hashchange", enter);
+  enter();
+})();
+</script>
+<script>
+/* 제출 확인: 안내장·과제·준비물을 누가 냈는지 교사가 눌러서 체크합니다.
+   기기에는 toolbox-submit 로 두고, 구글에 연결하면 (1) 드라이브의 숨은 앱 폴더(submit-data.json)에 그대로 보관해 다른 기기와 맞추고
+   (2) 학년도마다 구글 시트 하나에 분류별 탭(학생이 줄, 항목이 칸)과 "전체 기록" 탭(체크 하나가 한 줄)을 다시 적습니다.
+   시트는 내보낸 결과입니다. 시트에서 고친 내용은 읽어 오지 않습니다. */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("panel-submit")) return;
+  var PANEL = "submit", KEY = "toolbox-submit", FILE = "submit-data.json", LOG = "전체 기록";
+  var SCOPES = ["https://www.googleapis.com/auth/drive.file", "https://www.googleapis.com/auth/drive.appdata"];
+  var SHEETS = "https://sheets.googleapis.com/v4/spreadsheets", DRIVE = "https://www.googleapis.com/drive/v3";
+  var DEF_CATS = ["안내장", "과제", "준비물"], NA = "-";
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var toastT = 0;
+  function toast(msg) {
+    var t = $("toast"); if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 4200);
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function md(s) { return s ? (+s.slice(5, 7)) + "/" + (+s.slice(8, 10)) : ""; }
+  function schoolYear() { var d = new Date(); return String(d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1); }
+  function isDate(s) { return typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s); }
+
+  /* ---- what is kept ---- */
+  // rooms: [{ id, name, label, roster: [{ no, name }], rt }]  one per class (a subject teacher has several); room: the one on screen
+  // cats: kinds shared by every class, rt: when they last changed
+  // items: [{ id, cat, title, d, due, done: { name: "2026-12-20" | "-" }, m }]  (m: when it last changed)
+  // gone: { id: time } items deleted here, so another device does not bring them back
+  var S = { rooms: [{ id: "r1", name: "", label: "", roster: [], rt: 0 }], room: "r1", cats: DEF_CATS.slice(), rt: 0, cat: DEF_CATS[0], items: [], gone: {}, dirty: {}, ren: [], sheet: null };
+  function cleanItem(o) {
+    if (!o || typeof o.id !== "string" || typeof o.title !== "string" || !o.title.trim()) return null;
+    var done = {};
+    if (o.done && typeof o.done === "object") Object.keys(o.done).forEach(function (k) { if (isDate(o.done[k]) || o.done[k] === NA) done[k] = o.done[k]; });
+    return { id: o.id, room: typeof o.room === "string" && o.room ? o.room : "r1", cat: String(o.cat || DEF_CATS[0]).slice(0, 12), title: o.title.trim().slice(0, 40), d: isDate(o.d) ? o.d : today(), due: isDate(o.due) ? o.due : "", done: done, m: +o.m || 0 };
+  }
+  function cleanRoster(a) {
+    var seen = {};
+    return (Array.isArray(a) ? a : []).map(function (p) {
+      var name = p && typeof p.name === "string" ? p.name.trim().slice(0, 20) : "";
+      if (!name || seen[name]) return null;
+      seen[name] = 1;
+      return { no: String(p.no == null ? "" : p.no).slice(0, 4), name: name };
+    }).filter(Boolean).slice(0, 60);
+  }
+  function cleanCats(a) {
+    var out = [];
+    (Array.isArray(a) ? a : []).forEach(function (c) { c = typeof c === "string" ? c.trim().slice(0, 12) : ""; if (c && c !== LOG && out.indexOf(c) < 0) out.push(c); });
+    return out.slice(0, 10);
+  }
+  function cleanRoom(o) {
+    if (!o || typeof o.id !== "string" || !o.id) return null;
+    return { id: o.id, name: String(o.name || "").trim().slice(0, 10), label: String(o.label || "").slice(0, 60), roster: cleanRoster(o.roster), rt: +o.rt || 0 };
+  }
+  // classes as kept now, or the single roster kept before classes existed
+  function roomsOf(raw) {
+    var rooms = (Array.isArray(raw.rooms) ? raw.rooms : []).map(cleanRoom).filter(Boolean).slice(0, 12);
+    if (!rooms.length) rooms = [{ id: "r1", name: "", label: String(raw.label || "").slice(0, 60), roster: cleanRoster(raw.roster), rt: Array.isArray(raw.roster) ? +raw.rt || 0 : 0 }];
+    return rooms;
+  }
+  function take(raw) {
+    if (!raw || typeof raw !== "object") return;
+    S.rooms = roomsOf(raw);
+    var cats = cleanCats(raw.cats); if (cats.length) S.cats = cats;
+    S.rt = +raw.rt || 0;
+    S.items = (Array.isArray(raw.items) ? raw.items : []).map(cleanItem).filter(Boolean);
+    S.gone = {}; if (raw.gone && typeof raw.gone === "object") Object.keys(raw.gone).forEach(function (k) { if (+raw.gone[k]) S.gone[k] = +raw.gone[k]; });
+  }
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && typeof raw === "object") {
+      take(raw);
+      if (S.cats.indexOf(raw.cat) >= 0) S.cat = raw.cat; else S.cat = S.cats[0];
+      if (typeof raw.room === "string") S.room = raw.room;
+      if (raw.dirty && typeof raw.dirty === "object") Object.keys(raw.dirty).forEach(function (k) { S.dirty[k] = 1; });
+      if (Array.isArray(raw.ren)) S.ren = raw.ren.filter(function (r) { return r && typeof r.a === "string" && typeof r.b === "string"; }).slice(-40);
+      if (raw.sheet && typeof raw.sheet.id === "string") S.sheet = { email: String(raw.sheet.email || ""), id: raw.sheet.id, year: String(raw.sheet.year || ""), name: String(raw.sheet.name || "") };
+    }
+  } catch (e) {}
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function room(id) { for (var i = 0; i < S.rooms.length; i++) if (S.rooms[i].id === id) return S.rooms[i]; return null; }
+  function R() { return room(S.room) || S.rooms[0]; }
+  function roomName(r) { return r.name || "학급 " + (S.rooms.indexOf(r) + 1); }
+  function fixCats() {
+    if (!room(S.room)) S.room = S.rooms[0].id;
+    S.items.forEach(function (it) {
+      if (!room(it.room)) it.room = S.rooms[0].id;
+      if (S.cats.indexOf(it.cat) < 0 && S.cats.length < 10) S.cats.push(it.cat);
+    });
+    if (S.cats.indexOf(S.cat) < 0) S.cat = S.cats[0];
+  }
+  fixCats();
+
+  /* ---- counting ---- */
+  function stateOf(it, name) {
+    var v = it.done[name];
+    if (v === NA) return "na";
+    if (!v) return "no";
+    return it.due && v > it.due ? "late" : "ok";
+  }
+  var WORD = { ok: "제출", late: "늦게 제출", no: "미제출", na: "해당 없음" };
+  function count(it) {
+    var list = (room(it.room) || R()).roster, c = { ok: 0, late: 0, no: 0, na: 0, all: list.length };
+    list.forEach(function (p) { c[stateOf(it, p.name)]++; });
+    c.need = c.all - c.na; c.done = c.ok + c.late;
+    return c;
+  }
+  function inCat(cat, rid) { rid = rid || S.room; return S.items.filter(function (it) { return it.cat === cat && it.room === rid; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.m - a.m; }); }
+  function noOf(p, i) { return p.no || String(i + 1); }
+
+  /* ---- Google ---- */
+  var st = { busy: false, err: "" }, syncP = null, again = false, saveT = 0, fileId = null, fileRead = false, fileDirty = false;
+  function user() { return window.TTAuth ? TTAuth.user() : null; }
+  function linked() { return !!(user() && window.TTDrive && TTDrive.ready()); }
+  function fail(code) { var e = new Error(code); e.code = code; return e; }
+  async function call(url, opts) {
+    var t = TTAuth.tokenFor(SCOPES);
+    if (!t) throw fail("auth");
+    opts = opts || {};
+    opts.headers = Object.assign({ Authorization: "Bearer " + t }, opts.body ? { "Content-Type": "application/json; charset=UTF-8" } : {});
+    var r;
+    try { r = await fetch(url, opts); } catch (e) { throw fail("network"); }
+    if (r.status === 401) { TTAuth.dropToken(); throw fail("auth"); }
+    if (!r.ok) {
+      var txt = ""; try { txt = await r.text(); } catch (e) {}
+      if (r.status === 403 && /SERVICE_DISABLED|has not been used in project|accessNotConfigured/i.test(txt)) throw fail("apioff");
+      if (r.status === 403 && /insufficient|ACCESS_TOKEN_SCOPE/i.test(txt)) { TTAuth.dropToken(); throw fail("auth"); }
+      if (r.status === 404) throw fail("notfound");
+      if (r.status === 429) throw fail("busy");
+      throw fail("api");
+    }
+    return r.json();
+  }
+  function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  async function ensureSheet() {
+    var u = user(), year = schoolYear(), label = "";
+    try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    var j = await call(DRIVE + "/files?" + qs({
+      q: "appProperties has { key='ttool' and value='submit' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
+      fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
+    }));
+    var f = (j.files || [])[0], made = false;
+    if (!f) {
+      var name = (label || year + "학년도") + " 제출 확인";
+      var c = await call(SHEETS + "?fields=spreadsheetId", { method: "POST", body: JSON.stringify({
+        properties: { title: name, locale: "ko_KR", timeZone: "Asia/Seoul" },
+        sheets: [{ properties: { title: LOG, gridProperties: { rowCount: 2000, columnCount: 9, frozenRowCount: 1 } } }]
+      }) });
+      await call(DRIVE + "/files/" + encodeURIComponent(c.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "submit", year: year } }) });
+      f = { id: c.spreadsheetId, name: name }; made = true;
+    }
+    S.sheet = { email: u.email, id: f.id, year: year, name: f.name };
+    // a sheet this device has not written yet gets every tab
+    S.dirty = {};
+    S.rooms.forEach(function (r) { S.cats.forEach(function (c2) { if (inCat(c2, r.id).length) S.dirty[r.id + "|" + c2] = 1; }); });
+    keep();
+    if (made) toast("내 드라이브에 \"" + f.name + "\" 시트를 만들었습니다.");
+    return f.id;
+  }
+  // one tab per kind: a row per student, a column per thing to hand in
+  function matrix(r, cat) {
+    var its = inCat(cat, r.id).reverse();
+    var rows = [["번호", "이름", "미제출 수"].concat(its.map(function (it) { return it.title + " (" + md(it.d) + (it.due ? ", 마감 " + md(it.due) : "") + ")"; }))];
+    r.roster.forEach(function (p, i) {
+      var miss = 0, cells = its.map(function (it) { var s = stateOf(it, p.name); if (s === "no") miss++; return WORD[s]; });
+      rows.push([num(noOf(p, i)), p.name, miss].concat(cells));
+    });
+    return rows;
+  }
+  // every check as one row, for pivot tables and charts
+  function logRows() {
+    var rows = [["학급", "분류", "항목", "나눠 준 날", "마감일", "번호", "이름", "상태", "낸 날"]];
+    S.rooms.forEach(function (r) {
+      var name = r.name || r.label || (S.rooms.length > 1 ? roomName(r) : "");
+      S.cats.forEach(function (cat) {
+        inCat(cat, r.id).reverse().forEach(function (it) {
+          r.roster.forEach(function (p, i) {
+            var s = stateOf(it, p.name), v = it.done[p.name];
+            rows.push([name, cat, it.title, it.d, it.due, num(noOf(p, i)), p.name, WORD[s], isDate(v) ? v : ""]);
+          });
+        });
+      });
+    });
+    return rows;
+  }
+  function num(v) { return /^\d+$/.test(v) ? +v : v; }     // numbers go to the sheet as numbers, so they sort and add up
+  function a1(tab) { return "'" + tab.replace(/'/g, "''") + "'"; }
+  // the tab of one class and kind: "안내장", or "3-1 안내장" once the class has a name
+  function tabOf(r, cat) { return (r.name ? r.name + " " : "") + cat; }
+  function liveKeys() { return Object.keys(S.dirty).filter(function (k) { var i = k.indexOf("|"); return i > 0 && room(k.slice(0, i)) && S.cats.indexOf(k.slice(i + 1)) >= 0; }); }
+  async function writeTabs(id, keys) {
+    var cats = keys.map(function (k) { var i = k.indexOf("|"); return { r: room(k.slice(0, i)), cat: k.slice(i + 1) }; });
+    var sid = encodeURIComponent(id);
+    var meta = await call(SHEETS + "/" + sid + "?fields=" + encodeURIComponent("sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))"));
+    var have = {}; (meta.sheets || []).forEach(function (s) { have[s.properties.title] = s.properties; });
+    // a class was renamed: its tabs keep their contents under the new name
+    var moves = [];
+    S.ren.forEach(function (m) {
+      S.cats.forEach(function (c) {
+        var from = (m.a ? m.a + " " : "") + c, to = (m.b ? m.b + " " : "") + c;
+        if (have[from] && !have[to]) { moves.push({ updateSheetProperties: { properties: { sheetId: have[from].sheetId, title: to }, fields: "title" } }); have[to] = have[from]; delete have[from]; }
+      });
+    });
+    if (moves.length) await call(SHEETS + "/" + sid + ":batchUpdate", { method: "POST", body: JSON.stringify({ requests: moves }) });
+    S.ren = []; keep();
+    var data = [{ range: a1(LOG) + "!A1", values: logRows() }].concat(cats.map(function (c) { return { range: a1(tabOf(c.r, c.cat)) + "!A1", values: matrix(c.r, c.cat) }; }));
+    var reqs = [];
+    data.forEach(function (d, i) {
+      var tab = i ? tabOf(cats[i - 1].r, cats[i - 1].cat) : LOG, rows = d.values.length + 50, cols = Math.max(9, d.values[0].length + 2), p = have[tab];
+      if (!p) reqs.push({ addSheet: { properties: { title: tab, gridProperties: { rowCount: Math.max(rows, 100), columnCount: Math.max(cols, 12), frozenRowCount: 1, frozenColumnCount: i ? 2 : 0 } } } });
+      else {
+        if (p.gridProperties.rowCount < d.values.length) reqs.push({ appendDimension: { sheetId: p.sheetId, dimension: "ROWS", length: rows - p.gridProperties.rowCount } });
+        if (p.gridProperties.columnCount < d.values[0].length) reqs.push({ appendDimension: { sheetId: p.sheetId, dimension: "COLUMNS", length: cols - p.gridProperties.columnCount } });
+      }
+    });
+    if (reqs.length) await call(SHEETS + "/" + sid + ":batchUpdate", { method: "POST", body: JSON.stringify({ requests: reqs }) });
+    await call(SHEETS + "/" + sid + "/values:batchClear", { method: "POST", body: JSON.stringify({ ranges: data.map(function (d) { return d.range.replace(/!A1$/, ""); }) }) });
+    await call(SHEETS + "/" + sid + "/values:batchUpdate", { method: "POST", body: JSON.stringify({ valueInputOption: "RAW", data: data }) });
+  }
+  // bring together what this device and the Drive copy hold: per item the newer one wins, deletions are remembered
+  function merge(remote) {
+    var changedHere = false, rt = +remote.rt || 0, cats = cleanCats(remote.cats);
+    var gone = remote.gone && typeof remote.gone === "object" ? remote.gone : {};
+    Object.keys(gone).forEach(function (k) { if (+gone[k] && !S.gone[k]) S.gone[k] = +gone[k]; });
+    Object.keys(S.gone).forEach(function (k) { if (!gone[k]) changedHere = true; });
+    if (Array.isArray(remote.rooms) && rt > S.rt) { if (cats.length) S.cats = cats; S.rt = rt; } else if (S.rt > rt) changedHere = true;
+    // classes: the newer copy of each one wins
+    var have = {}, seen = {};
+    S.rooms.forEach(function (r) { have[r.id] = r; });
+    roomsOf(remote).forEach(function (r) {
+      seen[r.id] = 1;
+      if (!have[r.id]) { have[r.id] = r; S.rooms.push(r); }
+      else if (r.rt > have[r.id].rt) { if (have[r.id].name !== r.name) S.ren.push({ a: have[r.id].name, b: r.name }); S.rooms[S.rooms.indexOf(have[r.id])] = r; have[r.id] = r; }
+      else if (have[r.id].rt > r.rt) changedHere = true;
+    });
+    S.rooms.forEach(function (r) { if (!seen[r.id]) changedHere = true; });
+    var left = S.rooms.filter(function (r) { return !(S.gone[r.id] && S.gone[r.id] >= r.rt); });
+    S.rooms = (left.length ? left : S.rooms.slice(0, 1)).slice(0, 12);
+    var mine = {}; S.items.forEach(function (it) { mine[it.id] = it; });
+    var theirs = {};
+    (Array.isArray(remote.items) ? remote.items : []).map(cleanItem).filter(Boolean).forEach(function (it) {
+      theirs[it.id] = 1;
+      if (!mine[it.id] || it.m > mine[it.id].m) { mine[it.id] = it; S.dirty[it.room + "|" + it.cat] = 1; }
+      else if (mine[it.id].m > it.m) changedHere = true;
+    });
+    S.items = Object.keys(mine).map(function (k) { return mine[k]; }).filter(function (it) {
+      if (!theirs[it.id]) changedHere = true;
+      return !(S.gone[it.id] && S.gone[it.id] >= it.m);
+    });
+    fixCats();
+    return changedHere;
+  }
+  function pack() { return { v: 2, rooms: S.rooms, cats: S.cats, rt: S.rt, items: S.items, gone: S.gone }; }
+  async function syncOnce() {
+    if (!fileRead) {
+      var f = await TTDrive.readAppJson(FILE);
+      fileRead = true;
+      if (f) { fileId = f.id; if (f.data && merge(f.data)) fileDirty = true; }
+      else if (S.items.length || S.rooms.length > 1 || S.rooms[0].roster.length) fileDirty = true;
+      keep();
+    }
+    if (fileDirty) { fileDirty = false; try { fileId = await TTDrive.writeAppJson(FILE, pack(), fileId); } catch (e) { fileDirty = true; throw e; } }
+    var id = await ensureSheet();
+    var cats = liveKeys();
+    if (!cats.length) return;
+    try { await writeTabs(id, cats); }
+    catch (e) {
+      if (e.code !== "notfound") throw e;
+      S.sheet = null; keep(); id = await ensureSheet();          // the sheet was deleted: make another and write everything
+      cats = liveKeys();
+      await writeTabs(id, cats);
+    }
+    cats.forEach(function (c) { if (!changedSince[c]) delete S.dirty[c]; });
+    var live = liveKeys();
+    Object.keys(S.dirty).forEach(function (c) { if (live.indexOf(c) < 0) delete S.dirty[c]; });
+    keep();
+  }
+  var changedSince = {};
+  function sync() {
+    if (!linked()) return Promise.resolve();
+    if (syncP) { again = true; return syncP; }
+    st.busy = true; st.err = ""; changedSince = {}; drawSync();
+    syncP = syncOnce().then(function () {}, function (e) { st.err = (e && e.code) || "api"; }).then(function () {
+      syncP = null; st.busy = false;
+      draw();
+      if (again && !st.err) { again = false; return sync(); }
+      again = false;
+    });
+    return syncP;
+  }
+  function connect() { if (window.TTDrive) TTDrive.connect().then(function () { return sync(); }, function () {}); }
+  // something changed: remember it, and send it soon
+  function changed(rid, cat, all) {
+    (all ? S.cats : [cat]).forEach(function (c) { if (c) { S.dirty[rid + "|" + c] = 1; changedSince[rid + "|" + c] = 1; } });
+    fileDirty = true;
+    keep();
+    if (linked()) { clearTimeout(saveT); saveT = setTimeout(sync, 1500); }
+    drawSync();
+  }
+
+  /* ---- the screen ---- */
+  var openId = null, naMode = false, started = false;
+  function openItem() { for (var i = 0; i < S.items.length; i++) if (S.items[i].id === openId) return S.items[i]; return null; }
+  var ICO = '<span class="nt-sync-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></span>';
+  function sheetLink() { return S.sheet ? "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(S.sheet.id) + "/edit" : ""; }
+  function drawSync() {
+    var box = $("sbSync"), u = user(), cls = "nt-sync", h = ICO, pending = Object.keys(S.dirty).length;
+    if (!window.TTAuth || !window.TTDrive) h += '<div class="nt-sync-txt"><b>이 기기에만 저장됩니다</b><small>구글 로그인 기능을 불러오지 못했습니다.</small></div>';
+    else if (!u) {
+      cls += " is-off";
+      h += '<div class="nt-sync-txt"><b>구글로 로그인하면 제출 기록이 내 구글 시트에 표로 쌓입니다</b><small>지금은 이 기기에만 저장됩니다. 로그인하면 분류마다 탭이 생기고, 다른 기기에서도 이어서 체크할 수 있습니다.</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-sb="connect">구글 로그인하고 시트에 저장</button></div>';
+    } else if (!linked()) {
+      cls += " is-off";
+      h += '<div class="nt-sync-txt"><b>구글 시트에 연결해 주세요</b><small>' + (pending ? "아직 시트로 보내지 않은 내용이 있습니다. " : "") + '버튼을 누르면 체크하는 대로 내 구글 시트에 적습니다.</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-sb="connect">구글 시트 연결</button>' + (S.sheet && S.sheet.email === u.email ? '<a class="btn" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>";
+    } else if (st.err) {
+      cls += " is-err";
+      var msg = st.err === "apioff" ? "구글 시트 기능이 아직 켜져 있지 않습니다. 사이트 관리자가 구글 클라우드에서 Google Sheets API를 사용 설정해야 합니다." :
+        st.err === "network" ? "인터넷 연결을 확인해 주세요. 체크한 내용은 이 기기에 남아 있습니다." :
+        st.err === "auth" ? "구글 연결이 끊겼습니다. 다시 연결해 주세요." :
+        st.err === "busy" ? "요청이 많아 잠시 멈췄습니다. 잠시 뒤 다시 해 주세요." : "체크한 내용은 이 기기에 남아 있습니다.";
+      h += '<div class="nt-sync-txt"><b>구글 시트에 저장하지 못했습니다</b><small>' + msg + '</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-sb="' + (st.err === "auth" ? "connect" : "retry") + '">다시 시도</button></div>';
+    } else {
+      cls += " is-on";
+      h += '<div class="nt-sync-txt"><b>' + (st.busy || pending ? "내 구글 시트에 저장하는 중..." : "내 구글 시트에 저장됨") + "</b><small>" + esc(S.sheet ? S.sheet.name : "제출 확인 시트") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>";
+    }
+    box.className = cls; box.innerHTML = h;
+  }
+  function drawRooms() {
+    var many = S.rooms.length > 1;
+    $("sbRooms").innerHTML = (many ? S.rooms.map(function (r) { return '<button type="button" class="sb-cat sb-room" data-room="' + esc(r.id) + '" aria-pressed="' + (r.id === S.room ? "true" : "false") + '">' + esc(roomName(r)) + "<small>" + r.roster.length + "명</small></button>"; }).join("") : "") +
+      '<button type="button" class="btn small" data-room-add="1">+ 학급 추가</button>' + (many ? "" : '<span class="sb-hint">여러 반을 가르치는 선생님은 학급을 추가해 반마다 따로 체크할 수 있습니다.</span>');
+  }
+  function drawRoster() {
+    var r = R();
+    drawRooms();
+    $("sbRoomRow").hidden = S.rooms.length < 2 && !r.name;
+    if (document.activeElement !== $("sbRoomName")) $("sbRoomName").value = r.name;
+    $("sbRoomDel").hidden = S.rooms.length < 2;
+    $("sbRosterSum").textContent = r.roster.length ? r.roster.length + "명" + (r.label ? " · " + r.label : "") : "아직 없음. 눌러서 넣으세요.";
+    if (document.activeElement !== $("sbNames")) $("sbNames").value = r.roster.map(function (p) { return (p.no ? p.no + " " : "") + p.name; }).join("\n");
+  }
+  function drawCats() {
+    $("sbCats").innerHTML = S.cats.map(function (c) { return '<button type="button" class="sb-cat" data-cat="' + esc(c) + '" aria-pressed="' + (c === S.cat ? "true" : "false") + '">' + esc(c) + "<small>" + inCat(c).length + "</small></button>"; }).join("");
+    $("sbCatList").innerHTML = S.cats.map(function (c, i) { return "<span>" + esc(c) + (S.items.some(function (it) { return it.cat === c; }) || S.cats.length < 2 ? "" : '<button type="button" data-catdel="' + i + '" aria-label="' + esc(c) + ' 지우기">✕</button>') + "</span>"; }).join("");
+  }
+  function drawItems() {
+    var its = inCat(S.cat), t = today();
+    $("sbItems").innerHTML = its.map(function (it) {
+      var c = count(it), all = c.need > 0 && c.done >= c.need, pct = c.need ? Math.round(c.done / c.need * 100) : 0;
+      var over = it.due && it.due < t && !all;
+      return '<button type="button" class="sb-item" data-item="' + esc(it.id) + '"><b>' + esc(it.title) + '</b><span class="sb-num' + (all ? " is-all" : "") + '">' + (all ? "모두 제출" : c.done + " / " + c.need + "명") + "</span><small>" + md(it.d) + " 나눠 줌" + (it.due ? " · 마감 " + md(it.due) + (over ? " (지남)" : "") : "") + (c.no && !all ? " · 미제출 " + c.no + "명" : "") + '</small><span class="sb-bar"><i class="' + (all ? "is-all" : "") + '" style="width:' + pct + '%"></i></span></button>';
+    }).join("") || '<p class="sb-empty">"' + esc(S.cat) + '" 분류에 아직 항목이 없습니다. 위 칸에 확인할 것을 적고 "만들기"를 누르세요.</p>';
+    drawTable();
+  }
+  function drawTable() {
+    var box = $("sbTableBody");
+    if (!$("sbTable").open) { box.innerHTML = ""; return; }
+    var its = inCat(S.cat).slice(0, 30).reverse();
+    var roster = R().roster;
+    if (!its.length || !roster.length) { box.innerHTML = '<p class="sb-hint" style="margin-top:10px">' + (roster.length ? "항목을 만들면 여기에 표가 나타납니다." : "먼저 명단을 넣어 주세요.") + "</p>"; return; }
+    var MARK = { ok: "○", late: "△", no: "✕", na: "-" };
+    var h = '<div class="sb-table-wrap"><table class="sb-tb"><thead><tr><th>번호</th><th>이름</th><th>미제출</th>' + its.map(function (it) { return '<th title="' + esc(it.title) + '">' + esc(it.title) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    roster.forEach(function (p, i) {
+      var miss = 0, cells = its.map(function (it) { var s = stateOf(it, p.name); if (s === "no") miss++; return '<td class="' + s + '">' + MARK[s] + "</td>"; }).join("");
+      h += "<tr><td>" + esc(noOf(p, i)) + "</td><th>" + esc(p.name) + '</th><td class="sum' + (miss ? " no" : "") + '">' + miss + "</td>" + cells + "</tr>";
+    });
+    box.innerHTML = h + '</tbody></table></div><p class="sb-hint" style="margin-top:8px">○ 제출, △ 늦게 제출, ✕ 미제출, - 해당 없음</p>';
+  }
+  function drawOpen() {
+    var it = openItem();
+    $("sbListView").hidden = !!it; $("sbOpenView").hidden = !it;
+    if (!it) return;
+    if (document.activeElement !== $("sbOpenTitle")) $("sbOpenTitle").value = it.title;
+    $("sbOpenDue").value = it.due;
+    var c = count(it);
+    $("sbStat").innerHTML = '<span class="ok">제출 ' + c.done + "명" + (c.late ? " (늦게 " + c.late + ")" : "") + '</span><span class="' + (c.no ? "no" : "") + '">미제출 ' + c.no + "명</span>" + (c.na ? "<span>해당 없음 " + c.na + "명</span>" : "") + "<span>" + (S.rooms.length > 1 ? esc(roomName(R())) + " · " : "") + esc(it.cat) + " · " + md(it.d) + "</span>";
+    $("sbNa").setAttribute("aria-pressed", naMode ? "true" : "false");
+    $("sbNa").classList.toggle("primary", naMode);
+    $("sbNa").textContent = naMode ? "해당 없음 표시 끝" : "해당 없음 표시하기";
+    $("sbOpenHint").textContent = naMode ? "낼 필요가 없는 학생의 이름을 누르세요. 다시 누르면 되돌아갑니다." : "이름을 누르면 제출로 바뀌고, 다시 누르면 되돌아갑니다.";
+    $("sbAll").textContent = c.no ? "모두 제출" : "모두 지우기";
+    $("sbGrid").innerHTML = R().roster.map(function (p, i) {
+      var s = stateOf(it, p.name), v = it.done[p.name];
+      return '<button type="button" class="sb-st' + (s === "ok" ? " is-done" : s === "late" ? " is-done is-late" : s === "na" ? " is-na" : "") + '" data-st="' + i + '" aria-pressed="' + (s === "ok" || s === "late" ? "true" : "false") + '"><small>' + esc(noOf(p, i)) + "번</small><b>" + esc(p.name) + "</b><em>" + (s === "no" ? "미제출" : s === "na" ? "해당 없음" : (s === "late" ? "늦게 " : "제출 ") + md(v)) + "</em></button>";
+    }).join("") || '<p class="sb-empty">명단이 없습니다. 목록으로 돌아가 명단을 먼저 넣어 주세요.</p>';
+  }
+  function draw() { drawSync(); drawRoster(); drawCats(); drawItems(); drawOpen(); }
+  function touch(it) { it.m = Date.now(); changed(it.room, it.cat); }
+  function soon() { fileDirty = true; keep(); if (linked()) { clearTimeout(saveT); saveT = setTimeout(sync, 1500); } }
+
+  /* ---- classes ---- */
+  function badName(v) { return v === LOG || /[\[\]*?:\/\\']/.test(v); }
+  function rename(r, v) {
+    if (r.name === v) return;
+    S.ren.push({ a: r.name, b: v });
+    r.name = v; r.rt = Date.now();
+    changed(r.id, "", true);
+  }
+  $("sbRooms").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-room]"), add = e.target.closest("[data-room-add]");
+    if (b) { S.room = b.dataset.room; openId = null; keep(); draw(); return; }
+    if (!add) return;
+    if (S.rooms.length >= 12) { toast("학급은 12개까지 넣을 수 있습니다."); return; }
+    // the first class gets a name too, so the two can be told apart (in the sheet as well)
+    if (S.rooms.length === 1 && !S.rooms[0].name) rename(S.rooms[0], "학급 1");
+    var n = S.rooms.length + 1, name = "학급 " + n;
+    while (S.rooms.some(function (r) { return r.name === name; })) name = "학급 " + (++n);
+    var nr = { id: "r" + Date.now().toString(36), name: name, label: "", roster: [], rt: Date.now() };
+    S.rooms.push(nr); S.room = nr.id; openId = null;
+    soon(); draw();
+    $("sbRoster").open = true; $("sbRoomName").focus(); $("sbRoomName").select();
+  });
+  $("sbRoomName").addEventListener("change", function () {
+    var r = R(), v = this.value.trim().slice(0, 10);
+    if (!v && S.rooms.length > 1) { this.value = r.name; toast("학급이 여러 개일 때는 이름이 있어야 합니다."); return; }
+    if (badName(v)) { this.value = r.name; toast("이 이름은 쓸 수 없습니다. 기호를 빼고 써 주세요."); return; }
+    if (S.rooms.some(function (x) { return x !== r && x.name === v; })) { this.value = r.name; toast("같은 이름의 학급이 있습니다."); return; }
+    rename(r, v); draw();
+  });
+  $("sbRoomDel").addEventListener("click", function () {
+    var r = R();
+    if (S.rooms.length < 2) return;
+    var n = S.items.filter(function (it) { return it.room === r.id; }).length;
+    if (!window.confirm("\"" + roomName(r) + "\" 학급을 지울까요?" + (n ? " 이 학급의 항목 " + n + "개와 체크한 내용도 함께 지워집니다." : "") + "\n구글 시트에 이미 적힌 탭은 그대로 남습니다.")) return;
+    var now = Date.now();
+    S.items.forEach(function (it) { if (it.room === r.id) S.gone[it.id] = now; });
+    S.items = S.items.filter(function (it) { return it.room !== r.id; });
+    S.gone[r.id] = now;
+    S.rooms.splice(S.rooms.indexOf(r), 1); S.room = S.rooms[0].id; openId = null;
+    changed(S.room, S.cats[0]); soon(); draw();
+  });
+
+  $("sbSync").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sb]"); if (!b) return;
+    if (b.dataset.sb === "connect") connect(); else sync();
+  });
+  ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
+    $("sbSync").addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-sb="connect"]') && window.TTDrive) TTDrive.preload(); }, { passive: true });
+  });
+  // "3 김가온", "3번 김가온", "김가온"
+  function parseNames(text) {
+    return cleanRoster(String(text).split(/\r?\n/).map(function (line) {
+      var m = line.trim().match(/^(\d{1,3})\s*번?[\s.,)\t]+(.+)$/);
+      return m ? { no: m[1], name: m[2].trim() } : { no: "", name: line.trim() };
+    }));
+  }
+  $("sbNames").addEventListener("change", function () {
+    var next = parseNames(this.value);
+    var r = R();
+    if (JSON.stringify(next) === JSON.stringify(r.roster)) return;
+    r.roster = next; r.label = ""; r.rt = Date.now();
+    changed(r.id, "", true); draw();
+  });
+  $("sbClass").addEventListener("click", function () {
+    if (!window.TTClass) { toast("명단을 불러오지 못했습니다. 새로고침해 주세요."); return; }
+    TTClass.pick().then(function (c) {
+      if (!c) return;
+      if (!c.students.length) { toast("내 학급에 학생이 없습니다. 프로필 메뉴의 \"내 학급\"에서 먼저 넣어 주세요."); return; }
+      var r = R(), m = String(c.label || "").match(/(\d+)\s*학년\s*(\d+)\s*반/), short = m ? m[1] + "-" + m[2] : "";
+      r.roster = cleanRoster(c.students.map(function (s) { return { no: s.no, name: s.name }; }));
+      r.label = c.label || ""; r.rt = Date.now();
+      // a class still called "학급 2" takes its name from 내 학급 ("3-2")
+      if (short && /^학급 \d+$/.test(r.name) && !S.rooms.some(function (x) { return x !== r && x.name === short; })) rename(r, short);
+      changed(r.id, "", true); draw();
+      toast("명단 " + r.roster.length + "명을 넣었습니다.");
+    }, function () { toast("명단을 불러오지 못했습니다."); });
+  });
+  $("sbCats").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]"); if (!b) return;
+    S.cat = b.dataset.cat; keep(); drawCats(); drawItems();
+  });
+  $("sbCatList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-catdel]"); if (!b) return;
+    var c = S.cats[+b.dataset.catdel];
+    if (!c || S.items.some(function (it) { return it.cat === c; }) || S.cats.length < 2) return;
+    S.cats.splice(+b.dataset.catdel, 1);
+    if (S.cat === c) S.cat = S.cats[0];
+    S.rt = Date.now(); fileDirty = true; keep(); drawCats(); drawItems();
+    if (linked()) { clearTimeout(saveT); saveT = setTimeout(sync, 1500); }
+  });
+  $("sbCatAdd").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("sbCatIn").value.trim();
+    if (!v) return;
+    if (badName(v)) { toast("이 이름은 분류로 쓸 수 없습니다. 기호를 빼고 써 주세요."); return; }
+    if (S.cats.indexOf(v) >= 0) { toast("이미 있는 분류입니다."); return; }
+    if (S.cats.length >= 10) { toast("분류는 10개까지 넣을 수 있습니다."); return; }
+    S.cats.push(v); S.cat = v; S.rt = Date.now(); fileDirty = true; keep();
+    $("sbCatIn").value = ""; drawCats(); drawItems();
+  });
+  $("sbNew").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var title = $("sbTitle").value.trim();
+    if (!title) { $("sbTitle").focus(); return; }
+    if (!R().roster.length) { toast("먼저 명단을 넣어 주세요."); $("sbRoster").open = true; return; }
+    var it = { id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), room: R().id, cat: S.cat, title: title.slice(0, 40), d: today(), due: isDate($("sbDue").value) ? $("sbDue").value : "", done: {}, m: Date.now() };
+    S.items.push(it);
+    $("sbTitle").value = ""; $("sbDue").value = "";
+    openId = it.id; naMode = false;
+    changed(it.room, it.cat); draw();
+  });
+  $("sbItems").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-item]"); if (!b) return;
+    openId = b.dataset.item; naMode = false; drawOpen();
+    window.scrollTo(0, 0);
+  });
+  $("sbTable").addEventListener("toggle", drawTable);
+  $("sbBack").addEventListener("click", function () { openId = null; draw(); });
+  $("sbOpenTitle").addEventListener("change", function () {
+    var it = openItem(), v = this.value.trim(); if (!it) return;
+    if (!v) { this.value = it.title; return; }
+    it.title = v.slice(0, 40); touch(it);
+  });
+  $("sbOpenDue").addEventListener("change", function () { var it = openItem(); if (!it) return; it.due = isDate(this.value) ? this.value : ""; touch(it); drawOpen(); });
+  $("sbNa").addEventListener("click", function () { naMode = !naMode; drawOpen(); });
+  $("sbGrid").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-st]"), it = openItem(); if (!b || !it) return;
+    var p = R().roster[+b.dataset.st]; if (!p) return;
+    var v = it.done[p.name];
+    if (naMode) { if (v === NA) delete it.done[p.name]; else it.done[p.name] = NA; }
+    else if (v && v !== NA) delete it.done[p.name];
+    else it.done[p.name] = today();
+    touch(it); drawOpen();
+  });
+  $("sbAll").addEventListener("click", function () {
+    var it = openItem(); if (!it) return;
+    var c = count(it), t = today();
+    if (c.no) R().roster.forEach(function (p) { if (!it.done[p.name]) it.done[p.name] = t; });
+    else { if (!window.confirm("체크를 모두 지울까요?")) return; R().roster.forEach(function (p) { if (it.done[p.name] !== NA) delete it.done[p.name]; }); }
+    touch(it); drawOpen();
+  });
+  $("sbCopy").addEventListener("click", function () {
+    var it = openItem(); if (!it) return;
+    var miss = []; R().roster.forEach(function (p, i) { if (stateOf(it, p.name) === "no") miss.push(noOf(p, i) + "번 " + p.name); });
+    if (!miss.length) { toast("미제출 학생이 없습니다."); return; }
+    var text = "[" + (S.rooms.length > 1 ? roomName(R()) + " " : "") + it.title + "] 미제출 " + miss.length + "명\n" + miss.join(", ");
+    var ok = function () { toast("미제출 명단을 복사했습니다."); };
+    var old = function () {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;left:-999px;top:0";
+      document.body.appendChild(ta); ta.select();
+      var done = false; try { done = document.execCommand("copy"); } catch (e2) {}
+      ta.remove(); if (done) ok(); else toast("복사하지 못했습니다.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, old); else old();
+  });
+  $("sbDel").addEventListener("click", function () {
+    var it = openItem(); if (!it) return;
+    if (!window.confirm("\"" + it.title + "\" 항목과 체크한 내용을 지울까요? 구글 시트에서도 사라집니다.")) return;
+    S.items = S.items.filter(function (x) { return x.id !== it.id; });
+    S.gone[it.id] = Date.now();
+    openId = null;
+    changed(it.room, it.cat); draw();
+  });
+
+  function enter() {
+    if (location.hash.slice(1) !== PANEL) return;
+    if (!started) {
+      started = true;
+      if (window.TTAuth) TTAuth.onChange(function () { st.err = ""; fileRead = false; fileId = null; draw(); });
+    }
+    draw();
+    if (linked()) { fileRead = fileDirty ? fileRead : false; sync(); }
   }
   window.addEventListener("hashchange", enter);
   enter();
