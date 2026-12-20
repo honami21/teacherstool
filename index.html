@@ -947,7 +947,7 @@ ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; 
 .gp-meet-tb thead th { position: sticky; top: 0; background: var(--sunken); writing-mode: vertical-rl; padding: 6px 3px; z-index: 1; }
 .gp-meet-tb tbody th { position: sticky; left: 0; background: var(--sunken); text-align: left; }
 .gp-meet-tb td.me { background: var(--sunken); }
-/* ===== 제출 확인 (submit) ===== */
+/* ===== 체크리스트 (submit) ===== */
 .sb-card { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-soft); }
 .sb-card h3 { margin: 0; font-size: 17px; font-weight: 800; }
 .sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
@@ -3092,11 +3092,11 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       <li>명단은 이 기기의 이 브라우저에 보관합니다. 로그인해서 구글 드라이브에 연결하면 내 드라이브의 이 사이트 전용 칸에도 보관해, 다른 기기에서 로그인하고 연결하면 그대로 불러옵니다. 이 칸은 드라이브의 파일 목록에는 보이지 않습니다.</li>
     </ul>
   </section>
-  <!-- ===== 제출 확인: 안내장·과제 제출을 학생별로 체크하고 분류별로 구글 시트에 적습니다 (코드는 맨 아래 별도 script) ===== -->
+  <!-- ===== 체크리스트: 안내장·과제 제출을 학생별로 체크하고 분류별로 구글 시트에 적습니다 (코드는 맨 아래 별도 script) ===== -->
   <section class="panel" id="panel-submit" hidden>
     <div>
       <p class="eyebrow">학급 운영</p>
-      <h2>제출 확인</h2>
+      <h2>체크리스트</h2>
       <p class="sub">안내장 회신, 과제, 준비물을 누가 냈는지 눌러서 체크하세요. 구글로 로그인하면 분류마다 시트 한 장씩, 내 구글 시트에 표로 쌓입니다.</p>
     </div>
     <div class="nt-sync" id="sbSync" aria-live="polite"></div>
@@ -11410,7 +11410,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { id: "convert", name: "표준문서 변환",   desc: "HWP DOC를 표준 형식으로",   category: "document", tint: "pink",   icon: "overlap", short: "표준문서", ready: true,  featured: true },
     { id: "sign",    name: "서명 만들기",     desc: "투명 배경 서명 PNG",        category: "document", tint: "sky",    icon: "pen",     short: "서명", ready: true },
     { id: "notice",  name: "알림장",          desc: "쓰는 대로 구글 시트에 쌓이는 알림장", category: "class", tint: "green", icon: "notice", short: "알림장", ready: true },
-    { id: "submit",  name: "제출 확인",       desc: "안내장과 과제 제출을 체크해 시트에 기록", category: "class", tint: "orange", icon: "checks", short: "제출 확인", ready: true },
+    { id: "submit",  name: "체크리스트",       desc: "안내장과 과제 제출을 체크해 시트에 기록", category: "class", tint: "orange", icon: "checks", short: "체크리스트", ready: true },
     { id: "groups",  name: "모둠 편성",       desc: "덜 만난 친구끼리 골고루 나누기", category: "class", tint: "lilac", icon: "users", short: "모둠 편성", ready: true },
     { id: "seat",    name: "자리 배치",       desc: "지난 짝을 피해 자리 뽑기", category: "class", tint: "sky", icon: "layout", short: "자리 배치", ready: true },
     { id: "ladder",  name: "사다리타기",      desc: "순서와 당번 공정하게",      category: "class",    tint: "teal",   icon: "ladder",  short: "사다리", ready: true },
@@ -13605,7 +13605,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { k: "toolbox-notice", name: "이 기기에 둔 알림장 내용" },
     { k: "toolbox-groups", name: "모둠 편성의 명단, 조건, 기록" },
     { k: "toolbox-seat", name: "자리 배치의 명단, 책상 모양, 조건, 기록" },
-    { k: "toolbox-submit", name: "제출 확인의 명단, 분류, 체크한 내용" }
+    { k: "toolbox-submit", name: "체크리스트의 명단, 분류, 체크한 내용" }
   ];
   function kept(k) { var v = get(k); return !!v && v !== "[]" && v !== "{}"; }
   var folder = null;
@@ -15515,7 +15515,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
 })();
 </script>
 <script>
-/* 제출 확인: 안내장·과제·준비물을 누가 냈는지 교사가 눌러서 체크합니다.
+/* 체크리스트: 안내장·과제·준비물을 누가 냈는지 교사가 눌러서 체크합니다.
    기기에는 toolbox-submit 로 두고, 구글에 연결하면 (1) 드라이브의 숨은 앱 폴더(submit-data.json)에 그대로 보관해 다른 기기와 맞추고
    (2) 학년도마다 구글 시트 하나에 분류별 탭(학생이 줄, 항목이 칸)과 "전체 기록" 탭(체크 하나가 한 줄)을 다시 적습니다.
    시트는 내보낸 결과입니다. 시트에서 고친 내용은 읽어 오지 않습니다. */
@@ -15661,7 +15661,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     }));
     var f = (j.files || [])[0], made = false;
     if (!f) {
-      var name = (label || year + "학년도") + " 제출 확인";
+      var name = (label || year + "학년도") + " 체크리스트";
       var c = await call(SHEETS + "?fields=spreadsheetId", { method: "POST", body: JSON.stringify({
         properties: { title: name, locale: "ko_KR", timeZone: "Asia/Seoul" },
         sheets: [{ properties: { title: LOG, gridProperties: { rowCount: 2000, columnCount: 9, frozenRowCount: 1 } } }]
@@ -15841,7 +15841,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       h += '<div class="nt-sync-txt"><b>구글 시트에 저장하지 못했습니다</b><small>' + msg + '</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-sb="' + (st.err === "auth" ? "connect" : "retry") + '">다시 시도</button></div>';
     } else {
       cls += " is-on";
-      h += '<div class="nt-sync-txt"><b>' + (st.busy || pending ? "내 구글 시트에 저장하는 중..." : "내 구글 시트에 저장됨") + "</b><small>" + esc(S.sheet ? S.sheet.name : "제출 확인 시트") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>";
+      h += '<div class="nt-sync-txt"><b>' + (st.busy || pending ? "내 구글 시트에 저장하는 중..." : "내 구글 시트에 저장됨") + "</b><small>" + esc(S.sheet ? S.sheet.name : "체크리스트 시트") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>";
     }
     box.className = cls; box.innerHTML = h;
   }
