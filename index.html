@@ -13818,9 +13818,21 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     await call(DRIVE + "/files/" + encodeURIComponent(j.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "notice", year: year } }) });
     return { id: j.spreadsheetId, name: name };
   }
+  // a sheet that was put in the trash still answers by its id, so ask Drive now and then whether it is still there
+  var aliveAt = {};
+  async function alive(id) {
+    if (Date.now() - (aliveAt[id] || 0) < 120000) return true;
+    try { var f = await call(DRIVE + "/files/" + encodeURIComponent(id) + "?fields=trashed"); if (f && f.trashed) return false; }
+    catch (e) { if (e.code === "notfound") return false; throw e; }
+    aliveAt[id] = Date.now();
+    return true;
+  }
   async function ensureSheet() {
     var u = user(), year = await classYear();
-    if (D.sheet && D.sheet.email === u.email && D.sheet.year === year) return D.sheet.id;
+    if (D.sheet && D.sheet.email === u.email && D.sheet.year === year) {
+      if (await alive(D.sheet.id)) return D.sheet.id;
+      D.sheet = null; keep();          // the sheet was deleted or put in the trash: find or make another
+    }
     var f = await findSheet(year);
     var made = f ? null : await createSheet(year);
     D.sheet = { email: u.email, id: f ? f.id : made.id, year: year, name: f ? f.name : made.name };
@@ -14540,10 +14552,22 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return r.json();
   }
   function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  // a sheet that was put in the trash still answers by its id, so ask Drive now and then whether it is still there
+  var aliveAt = {};
+  async function alive(id) {
+    if (Date.now() - (aliveAt[id] || 0) < 120000) return true;
+    try { var f = await call(DRIVE + "/files/" + encodeURIComponent(id) + "?fields=trashed"); if (f && f.trashed) return false; }
+    catch (e) { if (e.code === "notfound") return false; throw e; }
+    aliveAt[id] = Date.now();
+    return true;
+  }
   async function ensureSheet() {
     var u = user(), year = schoolYear(), label = "";
     try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
-    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) {
+      if (await alive(S.sheet.id)) return S.sheet.id;
+      S.sheet = null; keep();          // the sheet was deleted or put in the trash: find or make another
+    }
     var j = await call(DRIVE + "/files?" + qs({
       q: "appProperties has { key='ttool' and value='groups' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
       fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
@@ -15137,10 +15161,22 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return r.json();
   }
   function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  // a sheet that was put in the trash still answers by its id, so ask Drive now and then whether it is still there
+  var aliveAt = {};
+  async function alive(id) {
+    if (Date.now() - (aliveAt[id] || 0) < 120000) return true;
+    try { var f = await call(DRIVE + "/files/" + encodeURIComponent(id) + "?fields=trashed"); if (f && f.trashed) return false; }
+    catch (e) { if (e.code === "notfound") return false; throw e; }
+    aliveAt[id] = Date.now();
+    return true;
+  }
   async function ensureSheet() {
     var u = user(), year = schoolYear(), label = "";
     try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
-    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) {
+      if (await alive(S.sheet.id)) return S.sheet.id;
+      S.sheet = null; keep();          // the sheet was deleted or put in the trash: find or make another
+    }
     var j = await call(DRIVE + "/files?" + qs({
       q: "appProperties has { key='ttool' and value='seat' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
       fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
@@ -15661,10 +15697,22 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return r.json();
   }
   function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  // a sheet that was put in the trash still answers by its id, so ask Drive now and then whether it is still there
+  var aliveAt = {};
+  async function alive(id) {
+    if (Date.now() - (aliveAt[id] || 0) < 120000) return true;
+    try { var f = await call(DRIVE + "/files/" + encodeURIComponent(id) + "?fields=trashed"); if (f && f.trashed) return false; }
+    catch (e) { if (e.code === "notfound") return false; throw e; }
+    aliveAt[id] = Date.now();
+    return true;
+  }
   async function ensureSheet() {
     var u = user(), year = schoolYear(), label = "";
     try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
-    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) {
+      if (await alive(S.sheet.id)) return S.sheet.id;
+      S.sheet = null; keep();          // the sheet was deleted or put in the trash: find or make another
+    }
     var j = await call(DRIVE + "/files?" + qs({
       q: "appProperties has { key='ttool' and value='submit' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
       fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
