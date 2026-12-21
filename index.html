@@ -16350,16 +16350,16 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
      the drawings below stand in only if a theme has no picture files */
   var IMG = { tree: 1, pet: 1, cat: 1, lizard: 1, flower: 1, house: 1 };
   var THEMES = [
-    { id: "tree",   name: "나무",   verb: "나무 키우기",   st: ["씨앗", "새싹", "묘목", "나무", "꽃 핀 나무", "열매 나무"] },
-    { id: "pet",    name: "강아지", verb: "강아지 키우기", st: ["알", "깨어나는 알", "아기 강아지", "꼬마 강아지", "멋진 강아지", "왕관 강아지"] },
-    { id: "flower", name: "꽃",     verb: "꽃 피우기",     st: ["씨앗", "싹", "꽃봉오리", "꽃 한 송이", "꽃 세 송이", "꽃 화분"] },
-    { id: "cat",    name: "고양이", verb: "고양이 키우기", st: ["알", "깨어나는 알", "아기 고양이", "꼬마 고양이", "멋진 고양이", "왕관 고양이"] },
+    { id: "pet",    name: "강아지", verb: "강아지 키우기", st: ["빈 바구니", "잠든 강아지", "아기 강아지", "꼬마 강아지", "멋진 강아지", "왕관 강아지"] },
+    { id: "cat",    name: "고양이", verb: "고양이 키우기", st: ["빈 방석", "잠든 고양이", "아기 고양이", "꼬마 고양이", "멋진 고양이", "왕관 고양이"] },
     { id: "lizard", name: "도마뱀", verb: "도마뱀 키우기", st: ["알", "깨어나는 알", "아기 도마뱀", "꼬마 도마뱀", "멋진 도마뱀", "왕관 도마뱀"] },
+    { id: "tree",   name: "나무",   verb: "나무 키우기",   st: ["씨앗", "새싹", "묘목", "나무", "꽃 핀 나무", "열매 나무"] },
+    { id: "flower", name: "꽃",     verb: "꽃 피우기",     st: ["씨앗", "싹", "꽃봉오리", "꽃 한 송이", "꽃 세 송이", "꽃 화분"] },
     { id: "house",  name: "집",     verb: "집 짓기",       st: ["빈 터", "오두막", "작은 집", "2층집", "큰 집", "성"] }
   ];
   // 이/가 after a word: "꽃이", "나무가"
   function iga(w) { var c = w.charCodeAt(w.length - 1); return w + (c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? "이" : "가"); }
-  function theme(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return THEMES[0]; }
+  function theme(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return id === "tree" ? THEMES[0] : theme("tree"); }
   var O = "#3d3a4b";
   function sp(x, y, s) { var a = s * .28; return '<path stroke="none" fill="#ffd34d" d="M' + x + " " + (y - s) + "L" + (x + a) + " " + (y - a) + "L" + (x + s) + " " + y + "L" + (x + a) + " " + (y + a) + "L" + x + " " + (y + s) + "L" + (x - a) + " " + (y + a) + "L" + (x - s) + " " + y + "L" + (x - a) + " " + (y - a) + 'Z"/>'; }
   function petals(x, y, r, c, mid) {
@@ -16859,7 +16859,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return { warn: false, txt: "지금 속도면 약 " + Math.round(takes / 7) + "주 만에 완성합니다. 알맞습니다." };
   }
   function drawGoalsEdit() {
-    $("spGTheme").innerHTML = themeOpts("tree");
+    $("spGTheme").innerHTML = themeOpts(THEMES[0].id);
     $("spGPeriod").innerHTML = PERIODS.map(function (p) { return '<option value="' + p.id + '"' + (p.id === "s" ? " selected" : "") + ">" + p.name + " (" + p.n + "개)</option>"; }).join("");
     if (!$("spGoalsEdit").open) return;
     $("spGList").innerHTML = S.goals.map(function (g) {
