@@ -16533,8 +16533,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   function streak(rid, g, who) { return streaks(rid, g)[who] || { run: 0, b1: 0, b2: 0, list: [] }; }
   function giftsOf(rid, who) { return S.gifts.filter(function (x) { return x.room === rid && x.who === who; }); }
   function isAway(rid, who, d) { return S.abs.some(function (a) { return a.room === rid && a.who === who && a.d === d; }); }
-  // medals, drawn here until picture files arrive (BIMG.s1 = 1 then uses img/stamp/badge-streak1.webp, and so on)
-  var BIMG = {};
+  // medals: img/stamp/badge-streak1.webp and so on; the drawings stand in only where BIMG has no picture
+  var BIMG = { s1: 1, s2: 1, sp: 1 };
   var BFILE = { s1: "badge-streak1", s2: "badge-streak2", sp: "badge-special" };
   function medal(k) {
     if (BIMG[k]) return '<img src="img/stamp/' + BFILE[k] + '.webp" alt="" decoding="async">';
