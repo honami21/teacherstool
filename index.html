@@ -16277,14 +16277,15 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   function isDate(s) { return typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s); }
   function weekStart() { var d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); }   // this Monday
   function daysSince(s) { return Math.floor((Date.now() - new Date(s + "T00:00:00").getTime()) / 864e5); }
-  /* ---- pictures: six stages per theme, drawn here until real pictures arrive ----
-     To use picture files later, put e.g. IMG.tree = "img/stamp/tree-" and add tree-1.png ... tree-6.png to the site. */
-  var IMG = {};
+  /* ---- pictures: six stages per theme, img/stamp/<theme>-1.webp ... -6.webp ----
+     the drawings below stand in only if a theme has no picture files */
+  var IMG = { tree: 1, pet: 1, cat: 1, lizard: 1, flower: 1, house: 1 };
   var THEMES = [
     { id: "tree",   name: "나무",   verb: "나무 키우기",   st: ["씨앗", "새싹", "묘목", "나무", "꽃 핀 나무", "열매 나무"] },
     { id: "pet",    name: "강아지", verb: "강아지 키우기", st: ["알", "깨어나는 알", "아기 강아지", "꼬마 강아지", "멋진 강아지", "왕관 강아지"] },
     { id: "flower", name: "꽃",     verb: "꽃 피우기",     st: ["씨앗", "싹", "꽃봉오리", "꽃 한 송이", "꽃 세 송이", "꽃 화분"] },
-    { id: "star",   name: "별",     verb: "별 모으기",     st: ["작은 별", "별 세 개", "별자리", "토끼자리", "달과 별자리", "은하"] },
+    { id: "cat",    name: "고양이", verb: "고양이 키우기", st: ["알", "깨어나는 알", "아기 고양이", "꼬마 고양이", "멋진 고양이", "왕관 고양이"] },
+    { id: "lizard", name: "도마뱀", verb: "도마뱀 키우기", st: ["알", "깨어나는 알", "아기 도마뱀", "꼬마 도마뱀", "멋진 도마뱀", "왕관 도마뱀"] },
     { id: "house",  name: "집",     verb: "집 짓기",       st: ["빈 터", "오두막", "작은 집", "2층집", "큰 집", "성"] }
   ];
   // 이/가 after a word: "꽃이", "나무가"
@@ -16292,11 +16293,6 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   function theme(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return THEMES[0]; }
   var O = "#3d3a4b";
   function sp(x, y, s) { var a = s * .28; return '<path stroke="none" fill="#ffd34d" d="M' + x + " " + (y - s) + "L" + (x + a) + " " + (y - a) + "L" + (x + s) + " " + y + "L" + (x + a) + " " + (y + a) + "L" + x + " " + (y + s) + "L" + (x - a) + " " + (y + a) + "L" + (x - s) + " " + y + "L" + (x - a) + " " + (y - a) + 'Z"/>'; }
-  function star(x, y, r, fill, sw) {
-    var p = [];
-    for (var i = 0; i < 10; i++) { var a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; p.push((x + rr * Math.cos(a)).toFixed(1) + " " + (y + rr * Math.sin(a)).toFixed(1)); }
-    return '<path d="M' + p.join("L") + 'Z" fill="' + fill + '" stroke-width="' + (sw || 1.6) + '"/>';
-  }
   function petals(x, y, r, c, mid) {
     var h = "";
     for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i; h += '<circle cx="' + (x + r * 1.15 * Math.cos(a)).toFixed(1) + '" cy="' + (y + r * 1.15 * Math.sin(a)).toFixed(1) + '" r="' + r + '" fill="' + c + '" stroke-width="1.8"/>'; }
@@ -16336,18 +16332,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   var POT = '<path d="M33 72 H67 L62 93 H38 Z" fill="#e7926a"/><rect x="30" y="65" width="40" height="9" rx="3" fill="#f0a27c"/>';
   function stem(x1, y1, x2, y2) { return '<path d="M' + x1 + " " + y1 + " Q" + ((x1 + x2) / 2 + (x2 > x1 ? -4 : 4)) + " " + ((y1 + y2) / 2) + " " + x2 + " " + y2 + '" fill="none" stroke="#4e9a4a" stroke-width="3"/>'; }
   function leaf(x, y, rot) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="7.5" ry="4.2" fill="#8fd18a" stroke-width="1.8" transform="rotate(' + rot + " " + x + " " + y + ')"/>'; }
-  var SKY = '<circle cx="50" cy="50" r="44" fill="#2f3566"/><g stroke="none" fill="#8b93d6"><circle cx="24" cy="30" r="1"/><circle cx="76" cy="70" r="1"/><circle cx="30" cy="74" r="1.2"/><circle cx="70" cy="22" r="1"/><circle cx="82" cy="46" r="1"/><circle cx="18" cy="54" r="1"/></g>';
-  var RABBIT = [[36, 20], [42, 40], [56, 22], [54, 40], [48, 53], [37, 67], [61, 70], [70, 56]];
-  function cons(pts, links, r) {
-    var h = '<g stroke="#9fa8e8" stroke-width="1.4" fill="none">';
-    links.forEach(function (l) { h += '<path d="M' + pts[l[0]][0] + " " + pts[l[0]][1] + "L" + pts[l[1]][0] + " " + pts[l[1]][1] + '"/>'; });
-    h += "</g>";
-    pts.forEach(function (p) { h += star(p[0], p[1], r, "#ffe07a", 1.2); });
-    return h;
-  }
   var GRASS = '<ellipse cx="50" cy="85" rx="42" ry="9" fill="#a7dc8f"/>';
   function art(th, s) {
-    if (IMG[th]) return '<img src="' + IMG[th] + (s + 1) + '.png" alt="">';
+    if (IMG[th]) return '<img src="img/stamp/' + th + "-" + (s + 1) + '.webp" alt="" decoding="async">';
     var b = "";
     if (th === "tree") {
       if (s === 0) b = SOIL + '<ellipse cx="50" cy="76" rx="8" ry="5.5" fill="#8a5a3b" transform="rotate(-18 50 76)"/><ellipse stroke="none" cx="47" cy="74.5" rx="2.4" ry="1.3" fill="#b98463" transform="rotate(-18 47 74.5)"/>';
@@ -16377,18 +16364,6 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
         b += leaf(42, 56, 25) + leaf(58, 54, -25);
         fl.forEach(function (f) { b += petals(f[0], f[1], s === 4 ? 5.6 : 5, f[2]); });
         if (s === 5) b += '<g transform="translate(80 14)"><path d="M0 0 C-8 -9 -11 2 -2 3 C-10 6 -6 13 0 6 C6 13 10 6 2 3 C11 2 8 -9 0 0 Z" fill="#9fd8ff" stroke-width="1.6"/></g>' + sp(14, 22, 5) + sp(88, 62, 4);
-      }
-    } else if (th === "star") {
-      b = SKY;
-      if (s === 0) b += star(50, 50, 13, "#ffe07a");
-      else if (s === 1) b += star(34, 40, 9, "#ffe07a") + star(63, 33, 10, "#ffe07a") + star(56, 65, 8, "#ffe07a");
-      else if (s === 2) b += cons([[22, 60], [36, 40], [54, 46], [68, 28], [74, 62]], [[0, 1], [1, 2], [2, 3], [2, 4]], 6);
-      else {
-        var L = [[0, 1], [2, 3], [1, 4], [3, 4], [4, 5], [5, 6], [6, 7], [7, 4]];
-        if (s === 5) b += '<g fill="none" stroke-linecap="round" stroke="none"><path d="M18 62 C30 30 72 24 84 44" stroke="#c9b3ff" stroke-width="9" opacity=".45"/><path d="M20 40 C40 72 70 74 82 60" stroke="#ffb3c7" stroke-width="7" opacity=".4"/></g><g stroke="none" fill="#fff"><circle cx="28" cy="48" r="1.3"/><circle cx="66" cy="38" r="1.2"/><circle cx="76" cy="52" r="1.3"/><circle cx="44" cy="62" r="1"/><circle cx="58" cy="30" r="1"/></g>';
-        b += cons(RABBIT, L, s === 3 ? 5 : 4.4);
-        if (s >= 4) b += '<path d="M82 18 A12 12 0 1 0 82 40 A9 9 0 1 1 82 18 Z" fill="#ffe9a8" stroke-width="1.6"/>';
-        if (s === 5) b += sp(8, 14, 6) + sp(94, 84, 5) + sp(12, 86, 4);
       }
     } else {
       b = GRASS;
