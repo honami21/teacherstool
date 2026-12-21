@@ -1012,6 +1012,100 @@ ul.foot { color: var(--muted); font-size: 13px; margin: 0; padding-left: 1.2em; 
 .sb-tb td.na { color: var(--subtle); }
 .sb-tb td.sum { font-weight: 800; }
 @media (max-width: 640px) { .sb-card { padding: 16px; } .sb-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; } .sb-st { min-height: 60px; } }
+/* ===== 성장판 (stamp) ===== */
+.sp-card { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-soft); }
+.sp-goal-ico { display: inline-block; width: 22px; height: 22px; margin: -4px 6px -6px -4px; vertical-align: middle; }
+.sp-goal-ico svg, .sp-art svg { display: block; width: 100%; height: 100%; }
+.sp-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sp-goals-edit summary, .sp-teacher summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent-dark); width: max-content; max-width: 100%; }
+.sp-teacher summary small { margin-left: 6px; color: var(--muted); font-weight: 500; }
+.sp-glist { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.sp-grow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--sunken); }
+.sp-grow .sp-goal-ico { width: 34px; height: 34px; margin: 0; }
+.sp-grow input[type="text"] { flex: 1 1 120px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 15px; font-weight: 700; background: #fff; }
+.sp-grow select, .sp-grow input[type="number"], .sp-newg select { padding: 7px 8px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 14px; background: #fff; }
+.sp-grow input[type="number"] { width: 72px; }
+.sp-grow label { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sp-grow .sp-gnote { flex: 1 1 100%; margin: 0; font-size: 13px; color: var(--muted); }
+.sp-grow .sp-gnote.is-warn { color: #a25b00; font-weight: 700; }
+.sp-grow .sp-gnote button { margin-left: 6px; }
+.sp-newg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sp-newg input[type="text"] { flex: 1 1 180px; min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; }
+.sp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.sp-tools .sp-memo { flex: 1 1 220px; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; }
+.sp-last { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: 12px; background: #fff8e1; border: 1px solid #f3dc9b; font-size: 14px; font-weight: 700; }
+.sp-last span { flex: 1 1 200px; min-width: 0; }
+.sp-stage { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-card); background: linear-gradient(180deg, #f7f5ff 0%, #f3faf4 100%); min-height: 360px; }
+.sp-stage.is-full { border: 0; border-radius: 0; padding: 26px 32px; overflow: auto; }
+.sp-stage-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.sp-stage-head h3 { flex: 1 1 auto; margin: 0; font-size: clamp(20px, 2.2vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
+.sp-stage-head h3 small { margin-left: 8px; font-size: .55em; color: var(--muted); font-weight: 700; }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.sp-stage.is-full .sp-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.sp-kid { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 10px 12px; border: 2px solid transparent; border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(33, 34, 86, .07); font: inherit; cursor: pointer; text-align: center; transition: transform .12s, border-color .12s; }
+.sp-kid:hover { border-color: #cfc8ff; }
+.sp-kid:active { transform: scale(.97); }
+.sp-kid.is-pick { border-color: var(--accent); background: var(--accent-soft); }
+.sp-kid .sp-art { width: 92px; height: 92px; }
+.sp-stage.is-full .sp-kid .sp-art { width: 120px; height: 120px; }
+.sp-kid .sp-no { position: absolute; top: 8px; left: 10px; color: var(--subtle); font-size: 12px; font-weight: 700; }
+.sp-kid b { font-size: 17px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.sp-stage.is-full .sp-kid b { font-size: 21px; }
+.sp-kid .sp-cnt { font-size: 15px; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+.sp-stage.is-full .sp-kid .sp-cnt { font-size: 18px; }
+.sp-kid .sp-cnt small { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 3px; }
+.sp-kid .sp-next { font-size: 12px; color: var(--muted); font-weight: 600; }
+.sp-dots { display: flex; gap: 4px; margin: 3px 0 1px; }
+.sp-dots i { width: 8px; height: 8px; border-radius: 50%; background: #e2e0ef; }
+.sp-dots i.on { background: var(--accent); }
+.sp-done { margin: 1px 0 2px; padding: 1px 8px; border-radius: 99px; background: #fff3c4; color: #8a5a00; font-size: 11.5px; font-weight: 800; }
+.sp-zoom { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--sunken); color: var(--muted); cursor: pointer; }
+.sp-zoom svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.sp-zoom:hover { background: var(--accent-soft); color: var(--accent); }
+.sp-kid.is-up { animation: sp-pop .7s both; }
+.sp-kid.is-plus .sp-cnt { animation: sp-bump .4s both; }
+@keyframes sp-pop { 0% { transform: scale(1); } 30% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(91, 69, 242, .25); } 100% { transform: scale(1); } }
+@keyframes sp-bump { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.sp-cheer { position: absolute; left: 50%; top: 40%; z-index: 5; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 34px; border-radius: 22px; background: #fff; box-shadow: 0 20px 60px rgba(33, 34, 86, .22); text-align: center; pointer-events: none; animation: sp-cheer 2.6s both; }
+.sp-cheer .sp-art { width: 150px; height: 150px; }
+.sp-cheer b { font-size: clamp(20px, 2.4vw, 32px); font-weight: 800; }
+.sp-cheer small { font-size: 15px; color: var(--muted); font-weight: 700; }
+@keyframes sp-cheer { 0% { opacity: 0; transform: translate(-50%, -40%) scale(.8); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } 20% { transform: translate(-50%, -50%) scale(1); } 82% { opacity: 1; } 100% { opacity: 0; } }
+.sp-empty { margin: 0; padding: 26px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: 14px; text-align: center; background: #fff; }
+/* one student, large */
+.sp-one { display: flex; flex-direction: column; gap: 16px; }
+.sp-one-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.sp-one-head h3 { flex: 1 1 auto; margin: 0; font-size: clamp(24px, 3vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
+.sp-one-head h3 small { margin-right: 10px; font-size: .5em; color: var(--muted); }
+.sp-one-goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.sp-og { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 14px; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgba(33, 34, 86, .07); text-align: center; }
+.sp-og .sp-art { width: 160px; height: 160px; }
+.sp-stage.is-full .sp-og .sp-art { width: 210px; height: 210px; }
+.sp-og h4 { margin: 0; font-size: 19px; font-weight: 800; }
+.sp-og .sp-stg { font-size: 14px; font-weight: 700; color: var(--muted); }
+.sp-og .sp-cnt { font-size: 22px; font-weight: 800; color: var(--accent-dark); }
+.sp-og .sp-next { font-size: 13px; color: var(--muted); font-weight: 600; }
+.sp-bar { width: 100%; height: 8px; border-radius: 99px; background: #ecebf5; overflow: hidden; }
+.sp-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.sp-dex { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 6px; }
+.sp-dex .sp-art { width: 38px; height: 38px; }
+.sp-dex-t { font-size: 12px; font-weight: 800; color: #8a5a00; }
+.sp-log { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; max-height: 260px; overflow: auto; }
+.sp-log li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 10px; border-radius: 9px; background: #fff; font-size: 13.5px; }
+.sp-log li span { flex: 1 1 auto; min-width: 0; }
+.sp-log li small { color: var(--muted); }
+.sp-log li button { border: 0; background: var(--sunken); border-radius: 8px; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer; color: var(--muted); }
+.sp-log li button:hover { color: var(--err); }
+.sp-quiet { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sp-quiet span { padding: 4px 11px; border-radius: 99px; background: #fdeeec; color: var(--err); font-size: 13.5px; font-weight: 700; }
+.sp-themes { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 640px) {
+  .sp-card { padding: 16px; } .sp-stage { padding: 14px; }
+  .sp-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+  .sp-kid .sp-art { width: 70px; height: 70px; } .sp-kid b { font-size: 15px; }
+  .sp-og .sp-art { width: 130px; height: 130px; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-kid.is-up, .sp-kid.is-plus .sp-cnt, .sp-cheer { animation: none; } }
 /* ===== 자리 배치 (seat) ===== */
 .st-room { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .st-front { align-self: center; padding: 6px 34px; border-radius: 8px; background: #2c3e37; color: #fff; font-size: .8em; font-weight: 700; letter-spacing: .1em; }
@@ -3152,6 +3246,59 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       <li>시트는 이 화면의 내용을 그대로 옮겨 적은 것입니다. 시트에서 직접 고친 내용은 다음 저장 때 이 화면의 내용으로 다시 바뀝니다.</li>
       <li>마감일이 지난 뒤에 체크하면 "늦게 제출"로 적힙니다. 낼 필요가 없는 학생은 "해당 없음"으로 표시하면 미제출에서 빠집니다.</li>
       <li>시트는 내 드라이브에 만들어지며 나만 볼 수 있습니다.</li>
+    </ul>
+  </section>
+  <!-- ===== 성장판: 목표마다 도장을 모아 학생마다 캐릭터를 키웁니다 (코드는 맨 아래 별도 script) ===== -->
+  <section class="panel" id="panel-stamp" hidden>
+    <div>
+      <p class="eyebrow">학급 운영</p>
+      <h2>성장판</h2>
+      <p class="sub">발표, 배려처럼 칭찬할 일이나 독서, 줄넘기처럼 꾸준히 할 일을 목표로 정하고, 학생 이름을 눌러 도장을 찍으세요. 도장이 모이면 학생마다 나무나 동물이 한 단계씩 자랍니다.</p>
+    </div>
+    <div class="nt-sync" id="spSync" aria-live="polite"></div>
+    <div class="sp-card">
+      <div class="sb-cats sb-rooms" id="spRooms" role="group" aria-label="학급"></div>
+      <details class="sb-roster" id="spRoster">
+        <summary>명단 <small id="spRosterSum"></small></summary>
+        <div class="sb-row" style="margin-top:10px"><label class="sb-due">학급 이름 <input type="text" class="sb-date" id="spRoomName" maxlength="10" placeholder="예: 3-2" aria-label="학급 이름"></label><button type="button" class="btn small" id="spRoomDel">이 학급 지우기</button></div>
+        <textarea id="spNames" spellcheck="false" aria-label="학생 명단" placeholder="한 줄에 한 명씩 쓰세요.&#10;1 김가온&#10;2 이나래&#10;번호 없이 이름만 써도 됩니다."></textarea>
+        <div class="sb-row" style="margin-top:8px"><button type="button" class="btn small" id="spClass">내 학급 명단 넣기</button><span class="sb-hint">전학 간 학생을 지워도 지난 도장 기록은 시트에 남습니다.</span></div>
+      </details>
+      <div class="sb-cats" id="spGoals" role="group" aria-label="목표"></div>
+      <details class="sp-goals-edit" id="spGoalsEdit">
+        <summary>목표 고치기</summary>
+        <div class="sp-glist" id="spGList"></div>
+        <form class="sp-newg" id="spGAdd">
+          <input type="text" id="spGName" maxlength="12" placeholder="새 목표 (예: 독서, 정리정돈)" aria-label="새 목표 이름">
+          <select id="spGTheme" aria-label="키울 것"></select>
+          <select id="spGPeriod" aria-label="완성까지 걸릴 기간"></select>
+          <button type="submit" class="btn small primary">넣기</button>
+        </form>
+        <p class="sb-hint" style="margin-top:8px">목표마다 키울 것(나무, 동물 등)과 완성까지의 도장 수를 정합니다. 앞 단계는 도장 몇 개로 금방 오르고, 뒤로 갈수록 더 많이 모아야 합니다. 도장 수를 바꿔도 이미 오른 단계는 그대로입니다.</p>
+      </details>
+      <div class="sp-tools" id="spTools">
+        <input type="text" class="sp-memo" id="spMemo" maxlength="40" placeholder="메모 (선택, 예: 친구 도와 정리함). 시트에 함께 적힙니다." aria-label="도장 메모">
+        <button type="button" class="btn small" id="spMulti" aria-pressed="false">여러 명 고르기</button>
+        <button type="button" class="btn small primary" id="spMultiGo" hidden>고른 학생에게 도장</button>
+        <button type="button" class="btn small" id="spFull">크게 보기</button>
+      </div>
+      <div class="sp-stage" id="spStage">
+        <div class="sp-stage-head" id="spStageHead"></div>
+        <div class="sp-grid" id="spGrid"></div>
+        <div class="sp-one" id="spOne" hidden></div>
+        <div class="sp-last" id="spLast" hidden></div>
+      </div>
+      <details class="sp-teacher" id="spTeacher">
+        <summary>선생님만 보기 <small>이번 주 도장을 받지 못한 학생</small></summary>
+        <div id="spQuiet"></div>
+      </details>
+    </div>
+    <ul class="foot">
+      <li>이름을 누르면 지금 고른 목표의 도장이 하나 찍힙니다. 잘못 찍었으면 바로 나오는 "취소"를 누르거나, 돋보기 단추로 학생 화면을 열어 지울 수 있습니다.</li>
+      <li>완성 단계에 이르면 그 캐릭터는 학생의 도감에 담기고, 새 캐릭터가 처음부터 다시 자랍니다.</li>
+      <li>"크게 보기"로 교실 TV나 전자칠판에 띄울 수 있습니다. "선생님만 보기"는 크게 보기 화면에 나오지 않습니다.</li>
+      <li>구글로 로그인하면 학년도마다 시트 하나가 만들어지고, "전체 기록" 탭에 도장 하나가 한 줄씩(날짜, 학급, 목표, 이름, 메모), 학급마다 탭 하나에 학생별 도장 수와 단계가 적힙니다. 학기말 행동발달 기록에 참고하기 좋습니다.</li>
+      <li>시트는 이 화면의 내용을 그대로 옮겨 적은 것입니다. 시트에서 직접 고친 내용은 다음 저장 때 이 화면의 내용으로 다시 바뀝니다. 시트는 내 드라이브에 만들어지며 나만 볼 수 있습니다.</li>
     </ul>
   </section>
   <!-- Ladder game -->
@@ -11414,6 +11561,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { id: "sign",    name: "서명 만들기",     desc: "투명 배경 서명 PNG",        category: "document", tint: "sky",    icon: "pen",     short: "서명", ready: true },
     { id: "notice",  name: "알림장",          desc: "쓰는 대로 구글 시트에 쌓이는 알림장", category: "class", tint: "green", icon: "notice", short: "알림장", ready: true },
     { id: "submit",  name: "체크리스트",       desc: "안내장과 과제 제출을 체크해 시트에 기록", category: "class", tint: "orange", icon: "checks", short: "체크리스트", ready: true },
+    { id: "stamp",   name: "성장판",          desc: "도장을 모아 학생마다 캐릭터를 키우기", category: "class", tint: "pink", icon: "stamp", short: "성장판", ready: true },
     { id: "groups",  name: "모둠 편성",       desc: "덜 만난 친구끼리 골고루 나누기", category: "class", tint: "lilac", icon: "users", short: "모둠 편성", ready: true },
     { id: "seat",    name: "자리 배치",       desc: "지난 짝을 피해 자리 뽑기", category: "class", tint: "sky", icon: "layout", short: "자리 배치", ready: true },
     { id: "ladder",  name: "사다리타기",      desc: "순서와 당번 공정하게",      category: "class",    tint: "teal",   icon: "ladder",  short: "사다리", ready: true },
@@ -11467,6 +11615,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
         scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
     game: '<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="13.8" r=".9"/>',
     users: '<circle cx="8.5" cy="8" r="3.2"/><path d="M2.5 20v-1a6 6 0 0 1 12 0v1"/><circle cx="17" cy="9" r="2.6"/><path d="M15.2 13.6A4.8 4.8 0 0 1 21.5 18.2V20"/>',
+    stamp: '<path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6Z"/><path d="M7 21h10"/>',
     checks: '<path d="M4 6.5l1.8 1.8L9 5M4 13.5l1.8 1.8L9 12M13 7h7M13 14h7M4.5 20h15"/>',
     layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -11806,7 +11955,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     else if (current === "extract") openExtract(files);
     else if (current === "capture") openCapture(files);
     else if (current === "vcut") openVcut(files);
-    else if (current === "home" || current === "guide" || current === "break" || current === "myclass" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer" || current === "notice" || current === "groups" || current === "seat" || current === "submit") return;
+    else if (current === "home" || current === "guide" || current === "break" || current === "myclass" || current === "facesort" || current === "convert" || current === "sign" || current === "ladder" || current === "roulette" || current === "exam" || current === "timer" || current === "notice" || current === "groups" || current === "seat" || current === "submit" || current === "stamp") return;
     else addMosaic(files);
   });
 })();
@@ -13608,6 +13757,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     { k: "toolbox-notice", name: "이 기기에 둔 알림장 내용" },
     { k: "toolbox-groups", name: "모둠 편성의 명단, 조건, 기록" },
     { k: "toolbox-seat", name: "자리 배치의 명단, 책상 모양, 조건, 기록" },
+    { k: "toolbox-stamp", name: "성장판의 명단, 목표, 도장 기록" },
     { k: "toolbox-submit", name: "체크리스트의 명단, 분류, 체크한 내용" }
   ];
   function kept(k) { var v = get(k); return !!v && v !== "[]" && v !== "{}"; }
@@ -16084,6 +16234,786 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     S.gone[it.id] = Date.now();
     openId = null;
     changed(it.room, it.cat); draw();
+  });
+
+  function enter() {
+    if (location.hash.slice(1) !== PANEL) return;
+    if (!started) {
+      started = true;
+      if (window.TTAuth) TTAuth.onChange(function () { st.err = ""; fileRead = false; fileId = null; draw(); });
+    }
+    draw();
+    if (linked()) { fileRead = fileDirty ? fileRead : false; sync(); }
+  }
+  window.addEventListener("hashchange", enter);
+  enter();
+})();
+</script>
+<script>
+/* 성장판: 목표(발표, 독서 등)마다 도장을 모아 학생마다 캐릭터(나무, 강아지 등)를 키웁니다.
+   기기에는 toolbox-stamp 로 두고, 구글에 연결하면 (1) 드라이브의 숨은 앱 폴더(stamp-data.json)에 그대로 보관해 다른 기기와 맞추고
+   (2) 학년도마다 구글 시트 하나에 "전체 기록" 탭(도장 하나가 한 줄)과 학급마다 탭 하나(학생별 도장 수와 단계)를 다시 적습니다.
+   시트는 내보낸 결과입니다. 시트에서 고친 내용은 읽어 오지 않습니다. */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("panel-stamp")) return;
+  var PANEL = "stamp", KEY = "toolbox-stamp", FILE = "stamp-data.json", LOG = "전체 기록";
+  var SCOPES = ["https://www.googleapis.com/auth/drive.file", "https://www.googleapis.com/auth/drive.appdata"];
+  var SHEETS = "https://sheets.googleapis.com/v4/spreadsheets", DRIVE = "https://www.googleapis.com/drive/v3";
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var toastT = 0;
+  function toast(msg) {
+    var t = $("toast"); if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 4200);
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function today() { return ymd(new Date()); }
+  function md(s) { return s ? (+s.slice(5, 7)) + "/" + (+s.slice(8, 10)) : ""; }
+  function schoolYear() { var d = new Date(); return String(d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1); }
+  function isDate(s) { return typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s); }
+  function weekStart() { var d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); }   // this Monday
+  function daysSince(s) { return Math.floor((Date.now() - new Date(s + "T00:00:00").getTime()) / 864e5); }
+  /* ---- pictures: six stages per theme, drawn here until real pictures arrive ----
+     To use picture files later, put e.g. IMG.tree = "img/stamp/tree-" and add tree-1.png ... tree-6.png to the site. */
+  var IMG = {};
+  var THEMES = [
+    { id: "tree",   name: "나무",   verb: "나무 키우기",   st: ["씨앗", "새싹", "묘목", "나무", "꽃 핀 나무", "열매 나무"] },
+    { id: "pet",    name: "강아지", verb: "강아지 키우기", st: ["알", "깨어나는 알", "아기 강아지", "꼬마 강아지", "멋진 강아지", "왕관 강아지"] },
+    { id: "flower", name: "꽃",     verb: "꽃 피우기",     st: ["씨앗", "싹", "꽃봉오리", "꽃 한 송이", "꽃 세 송이", "꽃 화분"] },
+    { id: "star",   name: "별",     verb: "별 모으기",     st: ["작은 별", "별 세 개", "별자리", "토끼자리", "달과 별자리", "은하"] },
+    { id: "house",  name: "집",     verb: "집 짓기",       st: ["빈 터", "오두막", "작은 집", "2층집", "큰 집", "성"] }
+  ];
+  // 이/가 after a word: "꽃이", "나무가"
+  function iga(w) { var c = w.charCodeAt(w.length - 1); return w + (c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? "이" : "가"); }
+  function theme(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return THEMES[0]; }
+  var O = "#3d3a4b";
+  function sp(x, y, s) { var a = s * .28; return '<path stroke="none" fill="#ffd34d" d="M' + x + " " + (y - s) + "L" + (x + a) + " " + (y - a) + "L" + (x + s) + " " + y + "L" + (x + a) + " " + (y + a) + "L" + x + " " + (y + s) + "L" + (x - a) + " " + (y + a) + "L" + (x - s) + " " + y + "L" + (x - a) + " " + (y - a) + 'Z"/>'; }
+  function star(x, y, r, fill, sw) {
+    var p = [];
+    for (var i = 0; i < 10; i++) { var a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; p.push((x + rr * Math.cos(a)).toFixed(1) + " " + (y + rr * Math.sin(a)).toFixed(1)); }
+    return '<path d="M' + p.join("L") + 'Z" fill="' + fill + '" stroke-width="' + (sw || 1.6) + '"/>';
+  }
+  function petals(x, y, r, c, mid) {
+    var h = "";
+    for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i; h += '<circle cx="' + (x + r * 1.15 * Math.cos(a)).toFixed(1) + '" cy="' + (y + r * 1.15 * Math.sin(a)).toFixed(1) + '" r="' + r + '" fill="' + c + '" stroke-width="1.8"/>'; }
+    return h + '<circle cx="' + x + '" cy="' + y + '" r="' + (r * .85).toFixed(1) + '" fill="' + (mid || "#f29e4c") + '" stroke-width="1.8"/>';
+  }
+  var SOIL = '<path d="M16 88 Q50 72 84 88 Z" fill="#c99a6b"/>';
+  var TRUNK = '<path d="M44 88 L46 58 L54 58 L56 88 Z" fill="#a8744f"/>';
+  var CROWN = '<path d="M27 52 C16 48 18 32 30 31 C30 18 46 13 53 21 C62 12 79 19 76 32 C87 35 85 52 73 53 C70 62 32 62 27 52 Z" fill="#7cc47a"/><path stroke="none" fill="#a6dca0" d="M34 33 C34 25 44 22 49 27 C44 27 39 30 38 36 Z"/>';
+  function egg(crack) {
+    return '<ellipse stroke="none" cx="50" cy="90" rx="19" ry="3.5" fill="#e6e3f0"/><ellipse cx="50" cy="60" rx="21" ry="27" fill="#fff6e0"/>' +
+      '<g stroke="none" fill="#ecd2a6"><ellipse cx="42" cy="48" rx="4" ry="3"/><ellipse cx="58" cy="66" rx="5" ry="3.5"/><ellipse cx="45" cy="74" rx="3" ry="2.2"/><ellipse cx="60" cy="45" rx="2.6" ry="2"/></g>' +
+      (crack ? '<path d="M30 58 L37 52 L43 60 L50 52 L57 60 L63 52 L70 58" fill="none"/><g stroke="#ffc93c" stroke-width="3"><path d="M50 22 V14M33 30 L28 24M67 30 L72 24"/></g>' : "");
+  }
+  function pup(s, o) {
+    var h = '<g transform="translate(50 92) scale(' + s + ') translate(-50 -92)">';
+    if (o.cape) h += '<path d="M35 60 L24 90 L76 90 L65 60 Z" fill="#f05a5a"/>';
+    if (o.tail) h += '<path d="M64 78 C76 76 78 66 72 60" fill="none" stroke-width="5"/><path d="M64 78 C76 76 78 66 72 60" fill="none" stroke="#f6e3c2" stroke-width="2.4"/>';
+    h += '<ellipse cx="50" cy="74" rx="17" ry="15" fill="#f6e3c2"/><ellipse cx="42" cy="88" rx="6" ry="3.6" fill="#f6e3c2"/><ellipse cx="58" cy="88" rx="6" ry="3.6" fill="#f6e3c2"/>';
+    if (o.scarf) h += '<path d="M35 61 Q50 70 65 61 L64 67 Q50 75 36 67 Z" fill="#f05a5a"/><path d="M57 67 L61 78 L54 76 Z" fill="#f05a5a"/>';
+    h += head(50, 47, 1, o);
+    return h + "</g>";
+  }
+  function head(x, y, k, o) {
+    var t = function (dx, dy) { return (x + dx * k).toFixed(1) + " " + (y + dy * k).toFixed(1); };
+    var h = '<ellipse cx="' + (x - 15 * k) + '" cy="' + (y - 2 * k) + '" rx="' + 6 * k + '" ry="' + 10.5 * k + '" fill="#d9b38a" transform="rotate(18 ' + t(-15, -2) + ')"/>' +
+      '<ellipse cx="' + (x + 15 * k) + '" cy="' + (y - 2 * k) + '" rx="' + 6 * k + '" ry="' + 10.5 * k + '" fill="#d9b38a" transform="rotate(-18 ' + t(15, -2) + ')"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + 17 * k + '" fill="#f6e3c2"/>' +
+      '<g stroke="none"><circle cx="' + (x - 6 * k) + '" cy="' + y + '" r="' + 2.6 * k + '" fill="' + O + '"/><circle cx="' + (x + 6 * k) + '" cy="' + y + '" r="' + 2.6 * k + '" fill="' + O + '"/>' +
+      '<circle cx="' + (x - 5.2 * k) + '" cy="' + (y - 1 * k) + '" r="' + .9 * k + '" fill="#fff"/><circle cx="' + (x + 6.8 * k) + '" cy="' + (y - 1 * k) + '" r="' + .9 * k + '" fill="#fff"/>' +
+      '<circle cx="' + (x - 10 * k) + '" cy="' + (y + 6 * k) + '" r="' + 3 * k + '" fill="#ffc2c2"/><circle cx="' + (x + 10 * k) + '" cy="' + (y + 6 * k) + '" r="' + 3 * k + '" fill="#ffc2c2"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y + 5 * k) + '" rx="' + 2.6 * k + '" ry="' + 2 * k + '" fill="' + O + '"/></g>' +
+      (o.tongue ? '<path d="M' + t(-1.6, 9) + " Q" + t(0, 14.5) + " " + t(1.6, 9) + 'Z" fill="#ff8a9a" stroke-width="1.4"/>' : "") +
+      '<path d="M' + t(-4, 8) + " Q" + t(0, 11) + " " + t(4, 8) + '" fill="none" stroke-width="1.6"/>';
+    if (o.crown) h += '<path d="M' + t(-10, -14) + "L" + t(-8, -26) + "L" + t(-3, -19) + "L" + t(0, -29) + "L" + t(3, -19) + "L" + t(8, -26) + "L" + t(10, -14) + 'Z" fill="#ffd34d"/>';
+    return h;
+  }
+  var POT = '<path d="M33 72 H67 L62 93 H38 Z" fill="#e7926a"/><rect x="30" y="65" width="40" height="9" rx="3" fill="#f0a27c"/>';
+  function stem(x1, y1, x2, y2) { return '<path d="M' + x1 + " " + y1 + " Q" + ((x1 + x2) / 2 + (x2 > x1 ? -4 : 4)) + " " + ((y1 + y2) / 2) + " " + x2 + " " + y2 + '" fill="none" stroke="#4e9a4a" stroke-width="3"/>'; }
+  function leaf(x, y, rot) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="7.5" ry="4.2" fill="#8fd18a" stroke-width="1.8" transform="rotate(' + rot + " " + x + " " + y + ')"/>'; }
+  var SKY = '<circle cx="50" cy="50" r="44" fill="#2f3566"/><g stroke="none" fill="#8b93d6"><circle cx="24" cy="30" r="1"/><circle cx="76" cy="70" r="1"/><circle cx="30" cy="74" r="1.2"/><circle cx="70" cy="22" r="1"/><circle cx="82" cy="46" r="1"/><circle cx="18" cy="54" r="1"/></g>';
+  var RABBIT = [[36, 20], [42, 40], [56, 22], [54, 40], [48, 53], [37, 67], [61, 70], [70, 56]];
+  function cons(pts, links, r) {
+    var h = '<g stroke="#9fa8e8" stroke-width="1.4" fill="none">';
+    links.forEach(function (l) { h += '<path d="M' + pts[l[0]][0] + " " + pts[l[0]][1] + "L" + pts[l[1]][0] + " " + pts[l[1]][1] + '"/>'; });
+    h += "</g>";
+    pts.forEach(function (p) { h += star(p[0], p[1], r, "#ffe07a", 1.2); });
+    return h;
+  }
+  var GRASS = '<ellipse cx="50" cy="85" rx="42" ry="9" fill="#a7dc8f"/>';
+  function art(th, s) {
+    if (IMG[th]) return '<img src="' + IMG[th] + (s + 1) + '.png" alt="">';
+    var b = "";
+    if (th === "tree") {
+      if (s === 0) b = SOIL + '<ellipse cx="50" cy="76" rx="8" ry="5.5" fill="#8a5a3b" transform="rotate(-18 50 76)"/><ellipse stroke="none" cx="47" cy="74.5" rx="2.4" ry="1.3" fill="#b98463" transform="rotate(-18 47 74.5)"/>';
+      else if (s === 1) b = SOIL + '<path d="M50 81 V60" fill="none" stroke="#4e9a4a" stroke-width="3.2"/>' + '<ellipse cx="40" cy="57" rx="10" ry="5.5" fill="#8fd18a" transform="rotate(22 40 57)"/><ellipse cx="60" cy="57" rx="10" ry="5.5" fill="#8fd18a" transform="rotate(-22 60 57)"/>';
+      else if (s === 2) b = SOIL + '<path d="M48 84 L48.5 44 L51.5 44 L52 84 Z" fill="#a8744f"/><path d="M50 62 L39 52 M50 54 L61 45" fill="none" stroke="#a8744f" stroke-width="2.6"/>' + leaf(37, 50, 30) + leaf(63, 43, -30) + leaf(42, 38, 35) + leaf(58, 33, -35) + leaf(50, 27, 90) + leaf(35, 60, 10);
+      else {
+        b = SOIL + TRUNK + CROWN;
+        if (s === 4) [[34, 40], [46, 28], [62, 26], [70, 42], [56, 44], [40, 52], [64, 54], [50, 36]].forEach(function (p) { b += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.6" fill="#ffc2d4" stroke-width="1.3"/><circle stroke="none" cx="' + p[0] + '" cy="' + p[1] + '" r="1.3" fill="#ff7fa3"/>'; });
+        if (s === 5) { [[36, 42], [50, 30], [64, 28], [70, 46], [52, 48], [40, 26]].forEach(function (p) { b += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#f0645a" stroke-width="1.8"/><circle stroke="none" cx="' + (p[0] - 1.6) + '" cy="' + (p[1] - 1.6) + '" r="1.4" fill="#ffd0c8"/>'; }); b += sp(14, 22, 6) + sp(86, 14, 5) + sp(88, 66, 4); }
+      }
+    } else if (th === "pet") {
+      if (s === 0) b = egg(false);
+      else if (s === 1) b = egg(true);
+      else if (s === 2) b = '<ellipse stroke="none" cx="50" cy="91" rx="20" ry="3.5" fill="#e6e3f0"/>' + head(50, 50, .95, {}) + '<path d="M28 64 L34 58 L40 64 L46 58 L52 64 L58 58 L64 64 L72 60 Q73 90 50 90 Q27 90 28 64 Z" fill="#fff6e0"/><g stroke="none" fill="#ecd2a6"><ellipse cx="40" cy="78" rx="4" ry="3"/><ellipse cx="60" cy="74" rx="3" ry="2.2"/></g>';
+      else if (s === 3) b = pup(.82, { tongue: 1, scarf: 1 });
+      else if (s === 4) b = pup(.95, { tongue: 1, scarf: 1, tail: 1 }) + sp(84, 30, 4);
+      else b = pup(1, { tongue: 1, cape: 1, crown: 1, tail: 1 }) + sp(14, 26, 6) + sp(86, 20, 5) + sp(88, 64, 4);
+    } else if (th === "flower") {
+      b = POT;
+      if (s === 0) b += '<ellipse cx="50" cy="62" rx="5" ry="3.4" fill="#8a5a3b"/>';
+      else if (s === 1) b += stem(50, 65, 50, 52) + leaf(43, 52, 25) + leaf(57, 52, -25);
+      else if (s === 2) b += stem(50, 65, 50, 34) + leaf(43, 52, 25) + leaf(57, 46, -25) + '<ellipse cx="50" cy="28" rx="6.5" ry="9" fill="#ffb3c7"/><path d="M43 33 Q50 40 57 33 Q50 36 43 33 Z" fill="#8fd18a" stroke-width="1.8"/>';
+      else if (s === 3) b += stem(50, 65, 50, 34) + leaf(43, 52, 25) + leaf(57, 46, -25) + petals(50, 28, 6.4, "#ffe07a");
+      else {
+        var fl = s === 4 ? [[34, 36, "#ffb3c7"], [50, 26, "#ffe07a"], [66, 36, "#c9b3ff"]] : [[28, 40, "#c9b3ff"], [40, 26, "#ffb3c7"], [52, 18, "#ffe07a"], [64, 28, "#ffb3c7"], [74, 42, "#ffe07a"]];
+        fl.forEach(function (f) { b += stem(50, 65, f[0], f[1] + 4); });
+        b += leaf(42, 56, 25) + leaf(58, 54, -25);
+        fl.forEach(function (f) { b += petals(f[0], f[1], s === 4 ? 5.6 : 5, f[2]); });
+        if (s === 5) b += '<g transform="translate(80 14)"><path d="M0 0 C-8 -9 -11 2 -2 3 C-10 6 -6 13 0 6 C6 13 10 6 2 3 C11 2 8 -9 0 0 Z" fill="#9fd8ff" stroke-width="1.6"/></g>' + sp(14, 22, 5) + sp(88, 62, 4);
+      }
+    } else if (th === "star") {
+      b = SKY;
+      if (s === 0) b += star(50, 50, 13, "#ffe07a");
+      else if (s === 1) b += star(34, 40, 9, "#ffe07a") + star(63, 33, 10, "#ffe07a") + star(56, 65, 8, "#ffe07a");
+      else if (s === 2) b += cons([[22, 60], [36, 40], [54, 46], [68, 28], [74, 62]], [[0, 1], [1, 2], [2, 3], [2, 4]], 6);
+      else {
+        var L = [[0, 1], [2, 3], [1, 4], [3, 4], [4, 5], [5, 6], [6, 7], [7, 4]];
+        if (s === 5) b += '<g fill="none" stroke-linecap="round" stroke="none"><path d="M18 62 C30 30 72 24 84 44" stroke="#c9b3ff" stroke-width="9" opacity=".45"/><path d="M20 40 C40 72 70 74 82 60" stroke="#ffb3c7" stroke-width="7" opacity=".4"/></g><g stroke="none" fill="#fff"><circle cx="28" cy="48" r="1.3"/><circle cx="66" cy="38" r="1.2"/><circle cx="76" cy="52" r="1.3"/><circle cx="44" cy="62" r="1"/><circle cx="58" cy="30" r="1"/></g>';
+        b += cons(RABBIT, L, s === 3 ? 5 : 4.4);
+        if (s >= 4) b += '<path d="M82 18 A12 12 0 1 0 82 40 A9 9 0 1 1 82 18 Z" fill="#ffe9a8" stroke-width="1.6"/>';
+        if (s === 5) b += sp(8, 14, 6) + sp(94, 84, 5) + sp(12, 86, 4);
+      }
+    } else {
+      b = GRASS;
+      if (s === 0) b += '<rect x="48" y="58" width="4.5" height="27" fill="#a8744f"/><rect x="35" y="50" width="30" height="15" rx="2.5" fill="#e8c28f"/><path d="M40 56 H60 M40 60 H54" stroke="#c49a66" stroke-width="1.6"/>';
+      else if (s === 1) b += '<rect x="35" y="62" width="30" height="22" fill="#e8c28f"/><path d="M28 64 L50 42 L72 64 Z" fill="#f4d06f"/><path d="M36 58 L50 46 M44 60 L52 52" stroke="#d6ae4a" stroke-width="1.6"/><rect x="46" y="70" width="8" height="14" fill="#a8744f"/>';
+      else if (s === 2) b += '<rect x="31" y="56" width="38" height="28" fill="#fff3e3"/><path d="M25 58 L50 34 L75 58 Z" fill="#f07a6a"/><rect x="44" y="68" width="11" height="16" rx="1.5" fill="#a8744f"/><rect x="58" y="63" width="8" height="8" fill="#bfe3ff"/><rect x="34" y="63" width="7" height="8" fill="#bfe3ff"/>';
+      else if (s === 3) b += '<rect x="59" y="24" width="7" height="14" fill="#c9786c"/><rect x="29" y="44" width="42" height="40" fill="#fff3e3"/><path d="M23 46 L50 22 L77 46 Z" fill="#f07a6a"/><rect x="35" y="51" width="9" height="9" fill="#bfe3ff"/><rect x="56" y="51" width="9" height="9" fill="#bfe3ff"/><rect x="56" y="67" width="9" height="9" fill="#bfe3ff"/><rect x="36" y="68" width="11" height="16" rx="1.5" fill="#a8744f"/><path d="M8 84 V76 M14 84 V76 M20 84 V76 M6 79 H22 M80 84 V76 M86 84 V76 M92 84 V76 M78 79 H94" stroke="#c49a66" stroke-width="2"/>';
+      else if (s === 4) b += '<rect x="76" y="64" width="5" height="20" fill="#a8744f"/><circle cx="78.5" cy="56" r="12" fill="#7cc47a"/><rect x="18" y="40" width="52" height="44" fill="#fff3e3"/><path d="M12 42 L44 16 L76 42 Z" fill="#7aa7f0"/><rect x="24" y="48" width="10" height="10" fill="#bfe3ff"/><rect x="54" y="48" width="10" height="10" fill="#bfe3ff"/><rect x="51" y="59" width="16" height="3" fill="#a8744f"/><g stroke="none"><circle cx="25" cy="58.5" r="2" fill="#ff8fb0"/><circle cx="30" cy="58.5" r="2" fill="#ffd34d"/><circle cx="55" cy="58.5" r="2" fill="#ffd34d"/><circle cx="60" cy="58.5" r="2" fill="#ff8fb0"/></g><rect x="24" y="66" width="10" height="9" fill="#bfe3ff"/><rect x="39" y="66" width="11" height="18" rx="5.5" fill="#a8744f"/>';
+      else b += '<rect x="34" y="44" width="32" height="40" fill="#f2eaff"/><path d="M34 44 V39 H39 V44 H45 V39 H50 V44 H55 V39 H61 V44 H66" fill="none"/><rect x="16" y="38" width="16" height="46" fill="#f2eaff"/><rect x="68" y="38" width="16" height="46" fill="#f2eaff"/><path d="M14 39 L24 16 L34 39 Z" fill="#c9b3ff"/><path d="M66 39 L76 16 L86 39 Z" fill="#c9b3ff"/><path d="M24 16 V8 L31 11 L24 14" fill="#ffd34d" stroke-width="1.6"/><path d="M76 16 V8 L83 11 L76 14" fill="#ffd34d" stroke-width="1.6"/><path d="M42 84 V68 A8 8 0 0 1 58 68 V84 Z" fill="#a8744f"/><rect x="21" y="48" width="6" height="9" rx="3" fill="#bfe3ff"/><rect x="73" y="48" width="6" height="9" rx="3" fill="#bfe3ff"/><circle cx="50" cy="54" r="4.5" fill="#ffb3c7"/>' + sp(50, 22, 6) + sp(8, 58, 4) + sp(93, 60, 4);
+    }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="' + O + '" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">' + b + "</g></svg>";
+  }
+
+  /* ---- growing: a goal needs `target` stamps from the first stage to the last ----
+     early stages come quickly, later ones slowly (10%, 25%, 45%, 70%, 100% of the target).
+     When the target changes, the progress made so far is kept (base) and only new stamps count at the new pace. */
+  var STEP = [0, .1, .25, .45, .7, 1];
+  var PERIODS = [{ id: "m", name: "한 달", n: 10, days: 30 }, { id: "s", name: "한 학기", n: 30, days: 120 }, { id: "y", name: "1년", n: 60, days: 240 }];
+  function period(id) { for (var i = 0; i < PERIODS.length; i++) if (PERIODS[i].id === id) return PERIODS[i]; return null; }
+  function progress(g, key, n) {
+    var b = g.base[key];
+    var p = b ? b[1] + (n - b[0]) / g.target : n / g.target;
+    return p > 0 ? p : 0;
+  }
+  // done: characters completed so far; stage 0..5; full: just completed (shown as the last stage until the next stamp)
+  function level(g, key, n) {
+    var p = progress(g, key, n) + 1e-9, done = Math.floor(p), f = p - done;
+    if (f < 2e-9 && done > 0) return { done: done, stage: 5, full: true, need: Math.max(1, Math.ceil(STEP[1] * g.target - 1e-9)), pct: 100 };
+    var s = 0; for (var i = 1; i < 5; i++) if (f >= STEP[i]) s = i;
+    var need = Math.max(1, Math.ceil((STEP[s + 1] - f) * g.target - 1e-6));
+    return { done: done, stage: s, full: false, need: need, pct: Math.round((f - STEP[s]) / (STEP[s + 1] - STEP[s]) * 100) };
+  }
+  function rank(l) { return l.done * 10 + l.stage + (l.full ? 0 : 0); }
+
+  /* ---- what is kept ---- */
+  // rooms: [{ id, name, label, roster: [{ no, name }], rt }]   room: the one on screen
+  // goals: [{ id, name, theme, target, period, d, base: { "room|name": [stamps then, progress then] }, rt }]  shared by every class
+  // stamps: [{ id, room, goal, who, d, t, memo }]  one per stamp
+  // gone: { id: time } goals, classes and stamps deleted here, so another device does not bring them back
+  var DEF_GOALS = [
+    { id: "g1", name: "발표", theme: "tree", target: 30, period: "s", d: "", base: {}, rt: 0 },
+    { id: "g2", name: "배려", theme: "pet", target: 30, period: "s", d: "", base: {}, rt: 0 },
+    { id: "g3", name: "독서", theme: "flower", target: 30, period: "s", d: "", base: {}, rt: 0 }
+  ];
+  var S = { rooms: [{ id: "r1", name: "", label: "", roster: [], rt: 0 }], room: "r1", goals: JSON.parse(JSON.stringify(DEF_GOALS)), goal: "g1", stamps: [], gone: {}, dirty: {}, ren: [], sheet: null };
+  function cleanRoster(a) {
+    var seen = {};
+    return (Array.isArray(a) ? a : []).map(function (p) {
+      var name = p && typeof p.name === "string" ? p.name.trim().slice(0, 20) : "";
+      if (!name || seen[name]) return null;
+      seen[name] = 1;
+      return { no: String(p.no == null ? "" : p.no).slice(0, 4), name: name };
+    }).filter(Boolean).slice(0, 60);
+  }
+  function cleanRoom(o) {
+    if (!o || typeof o.id !== "string" || !o.id) return null;
+    return { id: o.id, name: String(o.name || "").trim().slice(0, 10), label: String(o.label || "").slice(0, 60), roster: cleanRoster(o.roster), rt: +o.rt || 0 };
+  }
+  function cleanGoal(o) {
+    if (!o || typeof o.id !== "string" || typeof o.name !== "string" || !o.name.trim()) return null;
+    var base = {};
+    if (o.base && typeof o.base === "object") Object.keys(o.base).forEach(function (k) { var v = o.base[k]; if (Array.isArray(v) && isFinite(v[0]) && isFinite(v[1])) base[k] = [+v[0], +v[1]]; });
+    return { id: o.id, name: o.name.trim().slice(0, 12), theme: theme(o.theme).id, target: Math.min(500, Math.max(5, Math.round(+o.target) || 30)), period: period(o.period) ? o.period : "c", d: isDate(o.d) ? o.d : today(), base: base, rt: +o.rt || 0 };
+  }
+  function cleanStamp(o) {
+    if (!o || typeof o.id !== "string" || typeof o.who !== "string" || typeof o.goal !== "string" || typeof o.room !== "string") return null;
+    return { id: o.id, room: o.room, goal: o.goal, who: o.who.slice(0, 20), d: isDate(o.d) ? o.d : today(), t: +o.t || 0, memo: String(o.memo || "").slice(0, 40) };
+  }
+  function roomsOf(raw) { return (Array.isArray(raw.rooms) ? raw.rooms : []).map(cleanRoom).filter(Boolean).slice(0, 12); }
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && typeof raw === "object") {
+      var rs = roomsOf(raw); if (rs.length) S.rooms = rs;
+      if (Array.isArray(raw.goals)) S.goals = raw.goals.map(cleanGoal).filter(Boolean).slice(0, 8);
+      S.stamps = (Array.isArray(raw.stamps) ? raw.stamps : []).map(cleanStamp).filter(Boolean);
+      if (raw.gone && typeof raw.gone === "object") Object.keys(raw.gone).forEach(function (k) { if (+raw.gone[k]) S.gone[k] = +raw.gone[k]; });
+      if (typeof raw.room === "string") S.room = raw.room;
+      if (typeof raw.goal === "string") S.goal = raw.goal;
+      if (raw.dirty && typeof raw.dirty === "object") Object.keys(raw.dirty).forEach(function (k) { S.dirty[k] = 1; });
+      if (Array.isArray(raw.ren)) S.ren = raw.ren.filter(function (r) { return r && typeof r.a === "string" && typeof r.b === "string"; }).slice(-40);
+      if (raw.sheet && typeof raw.sheet.id === "string") S.sheet = { email: String(raw.sheet.email || ""), id: raw.sheet.id, year: String(raw.sheet.year || ""), name: String(raw.sheet.name || "") };
+    }
+  } catch (e) {}
+  S.goals.forEach(function (g) { if (!g.d) g.d = today(); });
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("이 기기의 저장 공간이 가득 찼습니다."); } }
+  function room(id) { for (var i = 0; i < S.rooms.length; i++) if (S.rooms[i].id === id) return S.rooms[i]; return null; }
+  function R() { return room(S.room) || S.rooms[0]; }
+  function goal(id) { for (var i = 0; i < S.goals.length; i++) if (S.goals[i].id === id) return S.goals[i]; return null; }
+  function G() { return goal(S.goal) || S.goals[0] || null; }
+  function roomName(r) { return r.name || "학급 " + (S.rooms.indexOf(r) + 1); }
+  function isBlank(r) { return !r.name && !r.roster.length && !S.stamps.some(function (s) { return s.room === r.id; }); }
+  function noClass() { return S.rooms.length === 1 && isBlank(S.rooms[0]); }
+  function freeName() { var n = 1; while (S.rooms.some(function (r) { return r.name === "학급 " + n; })) n++; return "학급 " + n; }
+  function fix() {
+    if (S.rooms.length > 1) { var real = S.rooms.filter(function (r) { return !isBlank(r); }); S.rooms = real.length ? real : S.rooms.slice(0, 1); }
+    S.rooms.forEach(function (r) { if (!r.name && !isBlank(r)) { r.name = freeName(); r.rt += 1; } });
+    if (!room(S.room)) S.room = S.rooms[0].id;
+    if (!goal(S.goal) && S.goals.length) S.goal = S.goals[0].id;
+  }
+  fix();
+
+  /* ---- counting ---- */
+  var CNT = null;
+  function counts() {
+    if (CNT) return CNT;
+    CNT = {};
+    S.stamps.forEach(function (s) { var k = s.room + "|" + s.goal + "|" + s.who; CNT[k] = (CNT[k] || 0) + 1; });
+    return CNT;
+  }
+  function nOf(rid, gid, who) { return counts()[rid + "|" + gid + "|" + who] || 0; }
+  function lv(g, rid, who) { return level(g, rid + "|" + who, nOf(rid, g.id, who)); }
+  function noOf(p, i) { return p.no || String(i + 1); }
+  function stageName(g, l) { return (l.stage + 1) + "단계 " + theme(g.theme).st[l.stage]; }
+
+  /* ---- Google ---- */
+  var st = { busy: false, err: "" }, syncP = null, again = false, saveT = 0, fileId = null, fileRead = false, fileDirty = false, changedSince = {};
+  function user() { return window.TTAuth ? TTAuth.user() : null; }
+  function linked() { return !!(user() && window.TTDrive && TTDrive.ready()); }
+  function fail(code) { var e = new Error(code); e.code = code; return e; }
+  async function call(url, opts) {
+    var t = TTAuth.tokenFor(SCOPES);
+    if (!t) throw fail("auth");
+    opts = opts || {};
+    opts.headers = Object.assign({ Authorization: "Bearer " + t }, opts.body ? { "Content-Type": "application/json; charset=UTF-8" } : {});
+    var r;
+    try { r = await fetch(url, opts); } catch (e) { throw fail("network"); }
+    if (r.status === 401) { TTAuth.dropToken(); throw fail("auth"); }
+    if (!r.ok) {
+      var txt = ""; try { txt = await r.text(); } catch (e) {}
+      if (r.status === 403 && /SERVICE_DISABLED|has not been used in project|accessNotConfigured/i.test(txt)) throw fail("apioff");
+      if (r.status === 403 && /insufficient|ACCESS_TOKEN_SCOPE/i.test(txt)) { TTAuth.dropToken(); throw fail("auth"); }
+      if (r.status === 404) throw fail("notfound");
+      if (r.status === 429) throw fail("busy");
+      throw fail("api");
+    }
+    return r.json();
+  }
+  function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  async function ensureSheet() {
+    var u = user(), year = schoolYear(), label = "";
+    try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    var j = await call(DRIVE + "/files?" + qs({
+      q: "appProperties has { key='ttool' and value='stamp' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
+      fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
+    }));
+    var f = (j.files || [])[0], made = false;
+    if (!f) {
+      var name = (label || year + "학년도") + " 성장판";
+      var c = await call(SHEETS + "?fields=spreadsheetId", { method: "POST", body: JSON.stringify({
+        properties: { title: name, locale: "ko_KR", timeZone: "Asia/Seoul" },
+        sheets: [{ properties: { title: LOG, gridProperties: { rowCount: 2000, columnCount: 8, frozenRowCount: 1 } } }]
+      }) });
+      await call(DRIVE + "/files/" + encodeURIComponent(c.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "stamp", year: year } }) });
+      f = { id: c.spreadsheetId, name: name }; made = true;
+    }
+    S.sheet = { email: u.email, id: f.id, year: year, name: f.name };
+    S.dirty = {}; S.rooms.forEach(function (r) { if (r.name) S.dirty[r.id] = 1; });
+    keep();
+    if (made) toast("내 드라이브에 \"" + f.name + "\" 시트를 만들었습니다.");
+    return f.id;
+  }
+  function num(v) { return /^\d+$/.test(v) ? +v : v; }
+  function a1(tab) { return "'" + tab.replace(/'/g, "''") + "'"; }
+  // every stamp as one row, for pivot tables and charts
+  function logRows() {
+    var rows = [["날짜", "시각", "학급", "목표", "번호", "이름", "메모"]];
+    S.stamps.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (s) {
+      var r = room(s.room), g = goal(s.goal); if (!r || !g) return;
+      var i = -1; r.roster.some(function (p, k) { if (p.name === s.who) { i = k; return true; } return false; });
+      var d = new Date(s.t || 0);
+      rows.push([s.d, s.t ? pad(d.getHours()) + ":" + pad(d.getMinutes()) : "", roomName(r), g.name, i >= 0 ? num(noOf(r.roster[i], i)) : "", s.who, s.memo]);
+    });
+    return rows;
+  }
+  // one tab per class: a row per student; per goal the stamps, the stage and the characters completed
+  function matrix(r) {
+    var head = ["번호", "이름"];
+    S.goals.forEach(function (g) { head.push(g.name + " 도장", g.name + " 단계", g.name + " 완성"); });
+    head.push("도장 합계", "마지막 도장");
+    var rows = [head];
+    r.roster.forEach(function (p, i) {
+      var row = [num(noOf(p, i)), p.name], sum = 0, last = "";
+      S.goals.forEach(function (g) { var n = nOf(r.id, g.id, p.name), l = lv(g, r.id, p.name); sum += n; row.push(n, stageName(g, l), l.done); });
+      S.stamps.forEach(function (s) { if (s.room === r.id && s.who === p.name && s.d > last) last = s.d; });
+      rows.push(row.concat([sum, last]));
+    });
+    return rows;
+  }
+  function liveRooms() { return Object.keys(S.dirty).filter(function (k) { return room(k) && room(k).name; }); }
+  async function writeTabs(id, rids) {
+    var sid = encodeURIComponent(id), rs = rids.map(room);
+    var meta = await call(SHEETS + "/" + sid + "?fields=" + encodeURIComponent("sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))"));
+    var have = {}; (meta.sheets || []).forEach(function (s) { have[s.properties.title] = s.properties; });
+    var moves = [];
+    S.ren.forEach(function (m) { if (m.a && have[m.a] && !have[m.b]) { moves.push({ updateSheetProperties: { properties: { sheetId: have[m.a].sheetId, title: m.b }, fields: "title" } }); have[m.b] = have[m.a]; delete have[m.a]; } });
+    if (moves.length) await call(SHEETS + "/" + sid + ":batchUpdate", { method: "POST", body: JSON.stringify({ requests: moves }) });
+    S.ren = []; keep();
+    var data = [{ tab: LOG, values: logRows() }].concat(rs.map(function (r) { return { tab: r.name, values: matrix(r) }; }));
+    var reqs = [];
+    data.forEach(function (d, i) {
+      var rows = d.values.length + 50, cols = Math.max(8, d.values[0].length + 2), p = have[d.tab];
+      if (!p) reqs.push({ addSheet: { properties: { title: d.tab, gridProperties: { rowCount: Math.max(rows, 100), columnCount: Math.max(cols, 12), frozenRowCount: 1, frozenColumnCount: i ? 2 : 0 } } } });
+      else {
+        if (p.gridProperties.rowCount < d.values.length) reqs.push({ appendDimension: { sheetId: p.sheetId, dimension: "ROWS", length: rows - p.gridProperties.rowCount } });
+        if (p.gridProperties.columnCount < d.values[0].length) reqs.push({ appendDimension: { sheetId: p.sheetId, dimension: "COLUMNS", length: cols - p.gridProperties.columnCount } });
+      }
+    });
+    if (reqs.length) await call(SHEETS + "/" + sid + ":batchUpdate", { method: "POST", body: JSON.stringify({ requests: reqs }) });
+    await call(SHEETS + "/" + sid + "/values:batchClear", { method: "POST", body: JSON.stringify({ ranges: data.map(function (d) { return a1(d.tab); }) }) });
+    await call(SHEETS + "/" + sid + "/values:batchUpdate", { method: "POST", body: JSON.stringify({ valueInputOption: "RAW", data: data.map(function (d) { return { range: a1(d.tab) + "!A1", values: d.values }; }) }) });
+  }
+  // bring together what this device and the Drive copy hold: per class and goal the newer one wins, stamps are added up, deletions are remembered
+  function merge(remote) {
+    var changedHere = false;
+    var gone = remote.gone && typeof remote.gone === "object" ? remote.gone : {};
+    Object.keys(gone).forEach(function (k) { if (+gone[k] && !S.gone[k]) S.gone[k] = +gone[k]; });
+    Object.keys(S.gone).forEach(function (k) { if (!gone[k]) changedHere = true; });
+    function both(mine, theirs, cleanFn, onSwap) {
+      var have = {}, seen = {};
+      mine.forEach(function (x) { have[x.id] = x; });
+      (Array.isArray(theirs) ? theirs : []).map(cleanFn).filter(Boolean).forEach(function (x) {
+        seen[x.id] = 1;
+        if (!have[x.id]) { have[x.id] = x; mine.push(x); }
+        else if (x.rt > have[x.id].rt) { if (onSwap) onSwap(have[x.id], x); mine[mine.indexOf(have[x.id])] = x; have[x.id] = x; }
+        else if (have[x.id].rt > x.rt) changedHere = true;
+      });
+      mine.forEach(function (x) { if (!seen[x.id]) changedHere = true; });
+      return mine.filter(function (x) { return !(S.gone[x.id] && S.gone[x.id] >= x.rt); });
+    }
+    var rs = both(S.rooms, remote.rooms, cleanRoom, function (a, b) { if (a.name !== b.name) { S.ren.push({ a: a.name, b: b.name }); } S.dirty[b.id] = 1; });
+    S.rooms = (rs.length ? rs : S.rooms.slice(0, 1)).slice(0, 12);
+    S.goals = both(S.goals, remote.goals, cleanGoal, function () { S.rooms.forEach(function (r) { S.dirty[r.id] = 1; }); }).slice(0, 8);
+    var mine = {}; S.stamps.forEach(function (s) { mine[s.id] = s; });
+    var theirs = {};
+    (Array.isArray(remote.stamps) ? remote.stamps : []).map(cleanStamp).filter(Boolean).forEach(function (s) {
+      theirs[s.id] = 1;
+      if (!mine[s.id]) { mine[s.id] = s; S.dirty[s.room] = 1; }
+    });
+    S.stamps = Object.keys(mine).map(function (k) { return mine[k]; }).filter(function (s) {
+      if (!theirs[s.id]) changedHere = true;
+      if (S.gone[s.id]) { S.dirty[s.room] = 1; return false; }
+      return goal(s.goal) && !S.gone[s.goal];
+    });
+    CNT = null;
+    fix();
+    return changedHere;
+  }
+  function pack() { return { v: 1, rooms: S.rooms, goals: S.goals, stamps: S.stamps, gone: S.gone }; }
+  async function syncOnce() {
+    if (!fileRead) {
+      var f = await TTDrive.readAppJson(FILE);
+      fileRead = true;
+      if (f) { fileId = f.id; if (f.data && merge(f.data)) fileDirty = true; }
+      else if (S.stamps.length || !noClass()) fileDirty = true;
+      keep();
+    }
+    if (fileDirty) { fileDirty = false; try { fileId = await TTDrive.writeAppJson(FILE, pack(), fileId); } catch (e) { fileDirty = true; throw e; } }
+    var id = await ensureSheet();
+    var rids = liveRooms();
+    if (!rids.length) return;
+    try { await writeTabs(id, rids); }
+    catch (e) {
+      if (e.code !== "notfound") throw e;
+      S.sheet = null; keep(); id = await ensureSheet();
+      rids = liveRooms();
+      await writeTabs(id, rids);
+    }
+    rids.forEach(function (k) { if (!changedSince[k]) delete S.dirty[k]; });
+    Object.keys(S.dirty).forEach(function (k) { if (!room(k) || !room(k).name) delete S.dirty[k]; });
+    keep();
+  }
+  function sync() {
+    if (!linked()) return Promise.resolve();
+    if (syncP) { again = true; return syncP; }
+    st.busy = true; st.err = ""; changedSince = {}; drawSync();
+    syncP = syncOnce().then(function () {}, function (e) { st.err = (e && e.code) || "api"; }).then(function () {
+      syncP = null; st.busy = false;
+      draw();
+      if (again && !st.err) { again = false; return sync(); }
+      again = false;
+    });
+    return syncP;
+  }
+  function connect() { if (window.TTDrive) TTDrive.connect().then(function () { return sync(); }, function () {}); }
+  // something changed: remember which class tabs to write again, and send it soon
+  function changed(rids) {
+    CNT = null;
+    (rids === true ? S.rooms.map(function (r) { return r.id; }) : rids).forEach(function (k) { S.dirty[k] = 1; changedSince[k] = 1; });
+    fileDirty = true;
+    keep();
+    if (linked()) { clearTimeout(saveT); saveT = setTimeout(sync, 2000); }
+    drawSync();
+  }
+
+  /* ---- the screen ---- */
+  var started = false, multi = false, picked = {}, oneWho = null, last = null, cheerT = 0;
+  var ICO = '<span class="nt-sync-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></span>';
+  function sheetLink() { return S.sheet ? "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(S.sheet.id) + "/edit" : ""; }
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function isFull() { return fsEl() === $("spStage"); }
+  function drawSync() {
+    var box = $("spSync"), u = user(), cls = "nt-sync", h = ICO, pending = Object.keys(S.dirty).length;
+    if (!window.TTAuth || !window.TTDrive) h += '<div class="nt-sync-txt"><b>이 기기에만 저장됩니다</b><small>구글 로그인 기능을 불러오지 못했습니다.</small></div>';
+    else if (!u) {
+      cls += " is-off";
+      h += '<div class="nt-sync-txt"><b>구글로 로그인하면 도장 기록이 내 구글 시트에 쌓입니다</b><small>지금은 이 기기에만 저장됩니다. 로그인하면 도장 하나가 시트에 한 줄씩 적히고, 다른 기기에서도 이어서 찍을 수 있습니다.</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-sp="connect">구글 로그인하고 시트에 저장</button></div>';
+    } else if (!linked()) {
+      cls += " is-off";
+      h += '<div class="nt-sync-txt"><b>구글 시트에 연결해 주세요</b><small>' + (pending ? "아직 시트로 보내지 않은 내용이 있습니다. " : "") + '버튼을 누르면 도장을 찍는 대로 내 구글 시트에 적습니다.</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-sp="connect">구글 시트 연결</button>' + (S.sheet && S.sheet.email === u.email ? '<a class="btn" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>";
+    } else if (st.err) {
+      cls += " is-err";
+      var msg = st.err === "apioff" ? "구글 시트 기능이 아직 켜져 있지 않습니다. 사이트 관리자가 구글 클라우드에서 Google Sheets API를 사용 설정해야 합니다." :
+        st.err === "network" ? "인터넷 연결을 확인해 주세요. 찍은 도장은 이 기기에 남아 있습니다." :
+        st.err === "auth" ? "구글 연결이 끊겼습니다. 다시 연결해 주세요." :
+        st.err === "busy" ? "요청이 많아 잠시 멈췄습니다. 잠시 뒤 다시 해 주세요." : "찍은 도장은 이 기기에 남아 있습니다.";
+      h += '<div class="nt-sync-txt"><b>구글 시트에 저장하지 못했습니다</b><small>' + msg + '</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-sp="' + (st.err === "auth" ? "connect" : "retry") + '">다시 시도</button></div>';
+    } else {
+      cls += " is-on";
+      h += '<div class="nt-sync-txt"><b>' + (st.busy || pending ? "내 구글 시트에 저장하는 중..." : "내 구글 시트에 저장됨") + "</b><small>" + esc(S.sheet ? S.sheet.name : "성장판 시트") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>";
+    }
+    box.className = cls; box.innerHTML = h;
+  }
+  function drawRooms() {
+    var none = noClass();
+    ["spRoster", "spGoalsEdit", "spTools", "spStage", "spTeacher"].forEach(function (id) { $(id).hidden = none; });
+    if (none) { $("spLast").hidden = true; $("spRooms").innerHTML = '<div class="sb-start"><b>먼저 학급을 추가하세요</b><span>학급마다 명단과 도장 기록을 따로 둡니다. 여러 반을 가르치는 선생님은 반마다 추가하면 됩니다. 목표는 모든 반이 함께 씁니다.</span><button type="button" class="btn primary" data-room-add="1">+ 학급 추가</button></div>'; return; }
+    $("spRooms").innerHTML = S.rooms.map(function (r) { return '<button type="button" class="sb-cat sb-room" data-room="' + esc(r.id) + '" aria-pressed="' + (r.id === S.room ? "true" : "false") + '">' + esc(roomName(r)) + "<small>" + r.roster.length + "명</small></button>"; }).join("") +
+      '<button type="button" class="btn small" data-room-add="1">+ 학급 추가</button>';
+  }
+  function drawRoster() {
+    var r = R();
+    drawRooms();
+    if (document.activeElement !== $("spRoomName")) $("spRoomName").value = r.name;
+    $("spRosterSum").textContent = r.roster.length ? r.roster.length + "명" + (r.label ? " · " + r.label : "") : "아직 없음. 눌러서 넣으세요.";
+    if (document.activeElement !== $("spNames")) $("spNames").value = r.roster.map(function (p) { return (p.no ? p.no + " " : "") + p.name; }).join("\n");
+  }
+  function themeOpts(sel) { return THEMES.map(function (t) { return '<option value="' + t.id + '"' + (t.id === sel ? " selected" : "") + ">" + esc(t.verb) + "</option>"; }).join(""); }
+  // after three weeks, compare how fast the class is going with the period the goal was meant for
+  function pace(g) {
+    var r = R(), from = g.bd && g.bd > g.d ? g.bd : g.d, days = daysSince(from);
+    if (days < 21 || !r.roster.length) return null;
+    var n = S.stamps.filter(function (s) { return s.goal === g.id && s.room === r.id && s.d >= from; }).length;
+    if (!n) return null;
+    var per = n / r.roster.length / days, want = (period(g.period) || PERIODS[1]).days, takes = g.target / per;
+    var sug = Math.max(5, Math.round(per * want / 5) * 5);
+    if (takes < want * .5 && sug > g.target) return { warn: true, txt: "지금 속도면 대부분 약 " + Math.max(1, Math.round(takes / 7)) + "주 만에 완성합니다.", sug: sug };
+    if (takes > want * 2 && sug < g.target) return { warn: true, txt: "지금 속도면 완성까지 약 " + Math.round(takes / 7) + "주가 걸립니다.", sug: sug };
+    return { warn: false, txt: "지금 속도면 약 " + Math.round(takes / 7) + "주 만에 완성합니다. 알맞습니다." };
+  }
+  function drawGoalsEdit() {
+    $("spGTheme").innerHTML = themeOpts("tree");
+    $("spGPeriod").innerHTML = PERIODS.map(function (p) { return '<option value="' + p.id + '"' + (p.id === "s" ? " selected" : "") + ">" + p.name + " (" + p.n + "개)</option>"; }).join("");
+    if (!$("spGoalsEdit").open) return;
+    $("spGList").innerHTML = S.goals.map(function (g) {
+      var pc = pace(g);
+      return '<div class="sp-grow" data-g="' + esc(g.id) + '"><span class="sp-goal-ico">' + art(g.theme, 3) + '</span><input type="text" maxlength="12" value="' + esc(g.name) + '" data-gf="name" aria-label="목표 이름"><select data-gf="theme" aria-label="키울 것">' + themeOpts(g.theme) + '</select><label>완성까지 <input type="number" min="5" max="500" step="1" value="' + g.target + '" data-gf="target" aria-label="완성까지 도장 수">개</label><button type="button" class="btn small" data-gdel="1">지우기</button>' +
+        (pc ? '<p class="sp-gnote' + (pc.warn ? " is-warn" : "") + '">' + esc(pc.txt) + (pc.sug ? '<button type="button" class="btn small" data-gsug="' + pc.sug + '">' + pc.sug + "개로 바꾸기</button>" : "") + "</p>" : '<p class="sp-gnote">단계마다 필요한 도장: ' + STEP.slice(1).map(function (f, i) { return (i + 2) + "단계 " + Math.ceil(f * g.target - 1e-9) + "개"; }).join(", ") + "</p>") + "</div>";
+    }).join("") || '<p class="sb-hint">목표가 없습니다. 아래에서 넣어 주세요.</p>';
+  }
+  function kidCard(g, r, p, i) {
+    var l = lv(g, r.id, p.name), n = nOf(r.id, g.id, p.name), th = theme(g.theme);
+    return '<button type="button" class="sp-kid' + (picked[p.name] ? " is-pick" : "") + '" data-kid="' + i + '" aria-pressed="' + (multi ? (picked[p.name] ? "true" : "false") : "false") + '" aria-label="' + esc(p.name + ", " + g.name + " 도장 " + n + "개, " + stageName(g, l)) + '">' +
+      '<span class="sp-no">' + esc(noOf(p, i)) + "</span>" +
+      '<span class="sp-art">' + art(th.id, l.stage) + "</span><b>" + esc(p.name) + '</b><span class="sp-cnt">' + n + "<small>개</small></span>" + (l.done ? '<span class="sp-done">완성 ' + l.done + "</span>" : "") +
+      '<span class="sp-dots">' + [0, 1, 2, 3, 4, 5].map(function (k) { return '<i class="' + (k <= l.stage ? "on" : "") + '"></i>'; }).join("") + "</span>" +
+      '<span class="sp-next">' + (l.full ? "완성! 새 " + esc(th.name) + " 시작" : "다음 단계까지 " + l.need + "개") + "</span>" +
+      '<span class="sp-zoom" role="button" tabindex="0" data-zoom="' + i + '" aria-label="' + esc(p.name) + ' 크게 보기"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span></button>';
+  }
+  function drawStage() {
+    var g = G(), r = R(), full = isFull();
+    var chips = S.goals.map(function (x) { return '<button type="button" class="sb-cat" data-goal="' + esc(x.id) + '" aria-pressed="' + (g && x.id === g.id ? "true" : "false") + '"><span class="sp-goal-ico">' + art(x.theme, 3) + "</span>" + esc(x.name) + "</button>"; }).join("");
+    $("spStageHead").innerHTML = '<h3>' + (oneWho ? "" : g ? esc(g.name) + "<small>" + esc(theme(g.theme).verb) + " · 완성까지 " + g.target + "개</small>" : "목표를 넣어 주세요") + '</h3><div class="sb-cats" role="group" aria-label="목표">' + chips + "</div>" + (full ? '<button type="button" class="btn small" data-sp-full="1">작게 보기</button>' : "");
+    $("spFull").textContent = full ? "작게 보기" : "크게 보기";
+    if (oneWho != null) { $("spGrid").hidden = true; drawOne(); return; }
+    $("spOne").hidden = true; $("spGrid").hidden = false;
+    if (!g) { $("spGrid").innerHTML = '<p class="sp-empty">"목표 고치기"에서 목표를 먼저 넣어 주세요.</p>'; return; }
+    $("spGrid").innerHTML = r.roster.map(function (p, i) { return kidCard(g, r, p, i); }).join("") || '<p class="sp-empty">명단이 없습니다. 위의 "명단"을 눌러 학생을 넣어 주세요.</p>';
+  }
+  function drawOne() {
+    var r = R(), i = -1;
+    r.roster.some(function (p, k) { if (p.name === oneWho) { i = k; return true; } return false; });
+    if (i < 0) { oneWho = null; drawStage(); return; }
+    var p = r.roster[i];
+    var h = '<div class="sp-one-head"><button type="button" class="btn small" data-one-back="1">◀ 모두 보기</button><h3><small>' + esc(noOf(p, i)) + "번</small>" + esc(p.name) + "</h3></div>";
+    h += '<div class="sp-one-goals">' + S.goals.map(function (g) {
+      var l = lv(g, r.id, p.name), n = nOf(r.id, g.id, p.name), th = theme(g.theme), dex = "";
+      for (var k = 0; k < Math.min(l.done, 12); k++) dex += '<span class="sp-art">' + art(th.id, 5) + "</span>";
+      return '<div class="sp-og"><h4>' + esc(g.name) + '</h4><span class="sp-art">' + art(th.id, l.stage) + '</span><span class="sp-stg">' + esc(stageName(g, l)) + '</span><span class="sp-cnt">' + n + '개</span><span class="sp-bar"><i style="width:' + (l.full ? 100 : l.pct) + '%"></i></span><span class="sp-next">' + (l.full ? "완성! 다음 도장부터 새 " + esc(iga(th.name)) + " 자랍니다." : "다음 단계까지 " + l.need + "개") + "</span>" +
+        (l.done ? '<span class="sp-dex-t">도감 ' + l.done + '</span><span class="sp-dex">' + dex + "</span>" : "") +
+        '<button type="button" class="btn small primary" data-one-stamp="' + esc(g.id) + '" style="margin-top:6px">도장 찍기</button></div>';
+    }).join("") + "</div>";
+    var mine = S.stamps.filter(function (s) { return s.room === r.id && s.who === p.name; }).sort(function (a, b) { return b.t - a.t; });
+    h += '<details class="sp-teacher"' + (isFull() ? " hidden" : "") + '><summary>도장 기록 <small>' + mine.length + "개, 잘못 찍은 도장은 여기서 지웁니다</small></summary>" +
+      (mine.length ? '<ul class="sp-log" style="margin-top:10px">' + mine.slice(0, 80).map(function (s) { var g = goal(s.goal); return "<li><span><b>" + esc(g ? g.name : "") + "</b> " + esc(s.memo) + "</span><small>" + md(s.d) + '</small><button type="button" data-unstamp="' + esc(s.id) + '">지우기</button></li>'; }).join("") + "</ul>" : '<p class="sb-hint" style="margin-top:8px">아직 도장이 없습니다.</p>') + "</details>";
+    $("spOne").innerHTML = h; $("spOne").hidden = false;
+  }
+  function drawQuiet() {
+    if (!$("spTeacher").open) { $("spQuiet").innerHTML = ""; return; }
+    var r = R(), ws = weekStart(), got = {}, gGot = {}, g = G();
+    S.stamps.forEach(function (s) { if (s.room === r.id && s.d >= ws) { got[s.who] = 1; if (g && s.goal === g.id) gGot[s.who] = 1; } });
+    var none = r.roster.filter(function (p) { return !got[p.name]; }), noneG = g ? r.roster.filter(function (p) { return !gGot[p.name]; }) : [];
+    var chip = function (a) { return a.length ? '<div class="sp-quiet">' + a.map(function (p) { return "<span>" + esc(p.name) + "</span>"; }).join("") + "</div>" : '<p class="sb-hint" style="margin-top:8px">모두 받았습니다.</p>'; };
+    $("spQuiet").innerHTML = '<p class="sb-hint" style="margin-top:10px"><b>모든 목표</b> 이번 주(' + md(ws) + "부터) 도장이 하나도 없는 학생 " + none.length + "명</p>" + chip(none) +
+      (g ? '<p class="sb-hint" style="margin-top:12px"><b>' + esc(g.name) + "</b> 이번 주 이 목표 도장이 없는 학생 " + noneG.length + "명</p>" + chip(noneG) : "");
+  }
+  function drawLast() {
+    var box = $("spLast");
+    if (!last || noClass()) { box.hidden = true; return; }
+    var g = goal(last.goal);
+    box.hidden = false;
+    box.innerHTML = "<span>" + esc(last.names.length > 3 ? last.names.slice(0, 3).join(", ") + " 외 " + (last.names.length - 3) + "명" : last.names.join(", ")) + " · " + esc(g ? g.name : "") + " 도장 1개씩 찍음</span>" + '<button type="button" class="btn small" data-undo="1">취소</button>';
+  }
+  function drawMulti() {
+    $("spMulti").setAttribute("aria-pressed", multi ? "true" : "false");
+    $("spMulti").classList.toggle("primary", multi);
+    $("spMulti").textContent = multi ? "여러 명 고르기 끝" : "여러 명 고르기";
+    var n = Object.keys(picked).length;
+    $("spMultiGo").hidden = !multi; $("spMultiGo").disabled = !n;
+    $("spMultiGo").textContent = n ? "고른 " + n + "명에게 도장" : "학생을 골라 주세요";
+  }
+  function draw() { CNT = null; drawSync(); drawRoster(); drawGoalsEdit(); drawMulti(); drawStage(); drawLast(); drawQuiet(); }
+
+  /* ---- stamping ---- */
+  function cheer(g, name, l) {
+    var stg = $("spStage"), old = stg.querySelector(".sp-cheer");
+    if (old) old.remove();
+    var th = theme(g.theme), el = document.createElement("div");
+    el.className = "sp-cheer";
+    el.innerHTML = '<span class="sp-art">' + art(th.id, l.stage) + "</span><b>" + (l.full ? esc(name) + "의 " + esc(th.name) + " 완성!" : esc(name) + "의 " + esc(iga(th.name)) + " 자랐어요") + "</b><small>" + (l.full ? "도감에 담겼어요. 이제 새 " + esc(iga(th.name)) + " 자랍니다." : esc(stageName(g, l))) + "</small>";
+    stg.appendChild(el);
+    clearTimeout(cheerT); cheerT = setTimeout(function () { el.remove(); }, 2700);
+  }
+  function give(names) {
+    var g = G(), r = R(); if (!g || !names.length) return;
+    var memo = $("spMemo").value.trim().slice(0, 40), now = Date.now(), d = today(), ids = [], up = [];
+    names.forEach(function (name, k) {
+      var before = lv(g, r.id, name);
+      var s = { id: "p" + now.toString(36) + k.toString(36) + Math.random().toString(36).slice(2, 5), room: r.id, goal: g.id, who: name, d: d, t: now, memo: memo };
+      S.stamps.push(s); ids.push(s.id); CNT = null;
+      var after = lv(g, r.id, name);
+      if (rank(after) > rank(before) || (after.full && !before.full)) up.push({ name: name, l: after });
+    });
+    last = { ids: ids, names: names.slice(), goal: g.id };
+    changed([r.id]);
+    drawStage(); drawLast(); drawQuiet();
+    names.forEach(function (name) {
+      var i = -1; r.roster.some(function (p, k) { if (p.name === name) { i = k; return true; } return false; });
+      var el = $("spGrid").querySelector('[data-kid="' + i + '"]');
+      if (el) el.classList.add(up.some(function (u) { return u.name === name; }) ? "is-up" : "is-plus");
+    });
+    if (up.length === 1) cheer(g, up[0].name, up[0].l);
+    else if (up.length > 1) toast(up.length + "명의 " + iga(theme(g.theme).name) + " 자랐습니다.");
+  }
+  function unstamp(ids) {
+    var ch = $("spStage").querySelector(".sp-cheer"); if (ch) ch.remove();
+    var set = {}; ids.forEach(function (id) { set[id] = 1; });
+    var now = Date.now(), rids = {};
+    S.stamps = S.stamps.filter(function (s) { if (set[s.id]) { S.gone[s.id] = now; rids[s.room] = 1; return false; } return true; });
+    changed(Object.keys(rids));
+  }
+
+  /* ---- events ---- */
+  $("spSync").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sp]"); if (!b) return;
+    if (b.dataset.sp === "connect") connect(); else sync();
+  });
+  ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
+    $("spSync").addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-sp="connect"]') && window.TTDrive) TTDrive.preload(); }, { passive: true });
+  });
+  function badName(v) { return v === LOG || /[\[\]*?:\/\\']/.test(v); }
+  function rename(r, v) {
+    if (r.name === v) return;
+    S.ren.push({ a: r.name, b: v });
+    r.name = v; r.rt = Date.now();
+    changed([r.id]);
+  }
+  $("spRooms").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-room]"), add = e.target.closest("[data-room-add]");
+    if (b) { S.room = b.dataset.room; oneWho = null; picked = {}; last = null; keep(); draw(); return; }
+    if (!add) return;
+    if (S.rooms.length >= 12) { toast("학급은 12개까지 넣을 수 있습니다."); return; }
+    var nr = { id: "r" + Date.now().toString(36), name: freeName(), label: "", roster: [], rt: Date.now() };
+    if (noClass()) S.rooms = [nr]; else S.rooms.push(nr);
+    S.room = nr.id; oneWho = null; picked = {}; last = null;
+    changed([nr.id]); draw();
+    $("spRoster").open = true; $("spRoomName").focus(); $("spRoomName").select();
+  });
+  $("spRoomName").addEventListener("change", function () {
+    var r = R(), v = this.value.trim().slice(0, 10);
+    if (!v) { this.value = r.name; toast("학급 이름을 적어 주세요."); return; }
+    if (badName(v)) { this.value = r.name; toast("이 이름은 쓸 수 없습니다. 기호를 빼고 써 주세요."); return; }
+    if (S.rooms.some(function (x) { return x !== r && x.name === v; })) { this.value = r.name; toast("같은 이름의 학급이 있습니다."); return; }
+    rename(r, v); draw();
+  });
+  $("spRoomDel").addEventListener("click", function () {
+    var r = R(), n = S.stamps.filter(function (s) { return s.room === r.id; }).length;
+    if (!window.confirm("\"" + roomName(r) + "\" 학급을 지울까요?" + (n ? " 이 학급의 도장 " + n + "개도 함께 지워집니다." : "") + "\n구글 시트에 이미 적힌 탭은 그대로 남습니다.")) return;
+    var now = Date.now();
+    S.stamps = S.stamps.filter(function (s) { if (s.room === r.id) { S.gone[s.id] = now; return false; } return true; });
+    S.gone[r.id] = now;
+    S.rooms.splice(S.rooms.indexOf(r), 1);
+    if (!S.rooms.length) S.rooms = [{ id: "r" + now.toString(36), name: "", label: "", roster: [], rt: 0 }];
+    S.room = S.rooms[0].id; oneWho = null; last = null;
+    $("spRoster").open = false;
+    changed([]); draw();
+  });
+  function parseNames(text) {
+    return cleanRoster(String(text).split(/\r?\n/).map(function (line) {
+      var m = line.trim().match(/^(\d{1,3})\s*번?[\s.,)\t]+(.+)$/);
+      return m ? { no: m[1], name: m[2].trim() } : { no: "", name: line.trim() };
+    }));
+  }
+  $("spNames").addEventListener("change", function () {
+    var next = parseNames(this.value), r = R();
+    if (JSON.stringify(next) === JSON.stringify(r.roster)) return;
+    r.roster = next; r.label = ""; r.rt = Date.now();
+    changed([r.id]); draw();
+  });
+  $("spClass").addEventListener("click", function () {
+    if (!window.TTClass) { toast("명단을 불러오지 못했습니다. 새로고침해 주세요."); return; }
+    TTClass.pick().then(function (c) {
+      if (!c) return;
+      if (!c.students.length) { toast("내 학급에 학생이 없습니다. 프로필 메뉴의 \"내 학급\"에서 먼저 넣어 주세요."); return; }
+      var r = R(), m = String(c.label || "").match(/(\d+)\s*학년\s*(\d+)\s*반/), short = m ? m[1] + "-" + m[2] : "";
+      r.roster = cleanRoster(c.students.map(function (s) { return { no: s.no, name: s.name }; }));
+      r.label = c.label || ""; r.rt = Date.now();
+      if (short && /^학급 \d+$/.test(r.name) && !S.rooms.some(function (x) { return x !== r && x.name === short; })) rename(r, short);
+      changed([r.id]); draw();
+      toast("명단 " + r.roster.length + "명을 넣었습니다.");
+    }, function () { toast("명단을 불러오지 못했습니다."); });
+  });
+
+  // goals
+  $("spGoalsEdit").addEventListener("toggle", drawGoalsEdit);
+  $("spGList").addEventListener("change", function (e) {
+    var f = e.target.closest("[data-gf]"), row = e.target.closest("[data-g]"); if (!f || !row) return;
+    var g = goal(row.dataset.g); if (!g) return;
+    var k = f.dataset.gf, v = f.value;
+    if (k === "name") {
+      v = v.trim().slice(0, 12);
+      if (!v) { f.value = g.name; return; }
+      if (S.goals.some(function (x) { return x !== g && x.name === v; })) { f.value = g.name; toast("같은 이름의 목표가 있습니다."); return; }
+      g.name = v;
+    } else if (k === "theme") g.theme = theme(v).id;
+    else if (k === "target") { setTarget(g, +v); }
+    g.rt = Date.now();
+    changed(true); draw();
+  });
+  function setTarget(g, t) {
+    t = Math.min(500, Math.max(5, Math.round(t) || g.target));
+    if (t === g.target) return;
+    // keep everyone's progress so far; only stamps from now on count at the new pace
+    S.rooms.forEach(function (r) { r.roster.forEach(function (p) { var key = r.id + "|" + p.name, n = nOf(r.id, g.id, p.name); g.base[key] = [n, progress(g, key, n)]; }); });
+    g.target = t; g.period = "c"; g.bd = today();
+    PERIODS.forEach(function (p) { if (p.n === t) g.period = p.id; });
+  }
+  $("spGList").addEventListener("click", function (e) {
+    var row = e.target.closest("[data-g]"); if (!row) return;
+    var g = goal(row.dataset.g); if (!g) return;
+    if (e.target.closest("[data-gsug]")) { setTarget(g, +e.target.closest("[data-gsug]").dataset.gsug); g.rt = Date.now(); changed(true); draw(); toast("\"" + g.name + "\"의 완성 도장 수를 " + g.target + "개로 바꿨습니다. 지금까지 자란 단계는 그대로입니다."); return; }
+    if (!e.target.closest("[data-gdel]")) return;
+    var n = S.stamps.filter(function (s) { return s.goal === g.id; }).length;
+    if (!window.confirm("\"" + g.name + "\" 목표를 지울까요?" + (n ? " 모든 학급에서 이 목표의 도장 " + n + "개가 함께 지워집니다." : ""))) return;
+    var now = Date.now();
+    S.stamps = S.stamps.filter(function (s) { if (s.goal === g.id) { S.gone[s.id] = now; return false; } return true; });
+    S.gone[g.id] = now;
+    S.goals.splice(S.goals.indexOf(g), 1);
+    if (S.goal === g.id && S.goals.length) S.goal = S.goals[0].id;
+    last = null;
+    changed(true); draw();
+  });
+  $("spGAdd").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("spGName").value.trim().slice(0, 12);
+    if (!v) { $("spGName").focus(); return; }
+    if (S.goals.some(function (x) { return x.name === v; })) { toast("이미 있는 목표입니다."); return; }
+    if (S.goals.length >= 8) { toast("목표는 8개까지 넣을 수 있습니다."); return; }
+    var p = period($("spGPeriod").value) || PERIODS[1];
+    var g = { id: "g" + Date.now().toString(36), name: v, theme: theme($("spGTheme").value).id, target: p.n, period: p.id, d: today(), base: {}, rt: Date.now() };
+    S.goals.push(g); S.goal = g.id; oneWho = null;
+    $("spGName").value = "";
+    changed(true); draw();
+  });
+
+  // the board
+  $("spStage").addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.closest("[data-sp-full]")) { toggleFull(); return; }
+    var gb = t.closest("[data-goal]");
+    if (gb) { S.goal = gb.dataset.goal; keep(); drawStage(); drawQuiet(); return; }
+    if (t.closest("[data-undo]")) { if (last) { unstamp(last.ids); toast("방금 찍은 도장을 취소했습니다."); last = null; drawStage(); drawLast(); drawQuiet(); } return; }
+    if (t.closest("[data-one-back]")) { oneWho = null; drawStage(); return; }
+    var os = t.closest("[data-one-stamp]");
+    if (os) { var keepG = S.goal; S.goal = os.dataset.oneStamp; give([oneWho]); S.goal = keepG; return; }
+    var un = t.closest("[data-unstamp]");
+    if (un) { unstamp([un.dataset.unstamp]); last = null; drawStage(); drawLast(); drawQuiet(); return; }
+    var z = t.closest("[data-zoom]"), r = R();
+    if (z) { var pz = r.roster[+z.dataset.zoom]; if (pz) { oneWho = pz.name; drawStage(); } return; }
+    var k = t.closest("[data-kid]"); if (!k) return;
+    var p = r.roster[+k.dataset.kid]; if (!p) return;
+    if (multi) { if (picked[p.name]) delete picked[p.name]; else picked[p.name] = 1; k.classList.toggle("is-pick", !!picked[p.name]); k.setAttribute("aria-pressed", picked[p.name] ? "true" : "false"); drawMulti(); return; }
+    give([p.name]);
+  });
+  $("spStage").addEventListener("keydown", function (e) {
+    var z = e.target.closest && e.target.closest("[data-zoom]");
+    if (z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); var p = R().roster[+z.dataset.zoom]; if (p) { oneWho = p.name; drawStage(); } }
+  });
+  $("spMulti").addEventListener("click", function () { multi = !multi; picked = {}; oneWho = null; drawMulti(); drawStage(); });
+  $("spMultiGo").addEventListener("click", function () {
+    var r = R(), names = r.roster.filter(function (p) { return picked[p.name]; }).map(function (p) { return p.name; });
+    if (!names.length) return;
+    picked = {}; give(names); drawMulti();
+  });
+  $("spTeacher").addEventListener("toggle", drawQuiet);
+  function toggleFull() {
+    var stage = $("spStage");
+    if (isFull()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    var req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    if (!req) { toast("이 브라우저는 크게 보기를 지원하지 않습니다."); return; }
+    try { var p = req.call(stage); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  $("spFull").addEventListener("click", toggleFull);
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+    document.addEventListener(ev, function () { $("spStage").classList.toggle("is-full", isFull()); if (location.hash.slice(1) === PANEL) drawStage(); });
   });
 
   function enter() {
