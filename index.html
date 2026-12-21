@@ -13962,13 +13962,11 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
 
   async function sheetName(year) {
     var label = "";
-    try { if (window.TTClass && TTClass.label) label = await TTClass.label(); } catch (e) {}
+    try { if (window.TTClass && TTClass.label && (await TTClass.year()) === year) label = await TTClass.label(); } catch (e) {}
     return label ? label + " 알림장" : year + "학년도 알림장";
   }
-  async function classYear() {
-    try { if (window.TTClass && TTClass.year) return (await TTClass.year()) || schoolYear(); } catch (e) {}
-    return schoolYear();
-  }
+  // the school year of today, the same on every device (not the year of the class shown in 내 학급 on this device)
+  async function classYear() { return schoolYear(); }
   async function findSheet(year) {
     var j = await call(DRIVE + "/files?" + qs({
       q: "appProperties has { key='ttool' and value='notice' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
@@ -13989,12 +13987,15 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     await call(DRIVE + "/files/" + encodeURIComponent(j.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "notice", year: year } }) });
     return { id: j.spreadsheetId, name: name };
   }
+  // the sheet id this page has already checked against Drive; a remembered id from an earlier visit is checked again,
+  // so every device ends up on the same (oldest) sheet even if one of them once made its own
+  var sheetSeen = "";
   async function ensureSheet() {
     var u = user(), year = await classYear();
-    if (D.sheet && D.sheet.email === u.email && D.sheet.year === year) return D.sheet.id;
+    if (D.sheet && D.sheet.email === u.email && D.sheet.year === year && sheetSeen === D.sheet.id) return D.sheet.id;
     var f = await findSheet(year);
     var made = f ? null : await createSheet(year);
-    D.sheet = { email: u.email, id: f ? f.id : made.id, year: year, name: f ? f.name : made.name };
+    D.sheet = { email: u.email, id: f ? f.id : made.id, year: year, name: f ? f.name : made.name }; sheetSeen = D.sheet.id;
     keep();
     if (made) toast("내 드라이브에 \"" + made.name + "\" 시트를 만들었습니다.");
     return D.sheet.id;
@@ -14711,15 +14712,20 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return r.json();
   }
   function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  // the sheet id this page has already checked against Drive; a remembered id from an earlier visit is checked again,
+  // so every device ends up on the same (oldest) sheet even if one of them once made its own
+  var sheetSeen = "", sheetOthers = [];
   async function ensureSheet() {
     var u = user(), year = schoolYear(), label = "";
-    try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
-    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    try { if (window.TTClass && (await TTClass.year()) === year) label = await TTClass.label(); } catch (e) {}
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year && sheetSeen === S.sheet.id) return S.sheet.id;
     var j = await call(DRIVE + "/files?" + qs({
       q: "appProperties has { key='ttool' and value='groups' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
-      fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
+      fields: "files(id,name)", orderBy: "createdTime", pageSize: 10, spaces: "drive"
     }));
+    // the oldest one is the record; any later ones (made by another device) are read once more and folded in
     var f = (j.files || [])[0], made = false;
+    sheetOthers = (j.files || []).slice(1).map(function (x) { return x.id; });
     if (!f) {
       var name = (label || year + "학년도") + " 모둠 편성 기록";
       var cell = function (v) { return { userEnteredValue: { stringValue: v }, userEnteredFormat: { textFormat: { bold: true }, backgroundColor: { red: .9, green: .97, blue: .93 } } }; };
@@ -14731,7 +14737,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       await call(DRIVE + "/files/" + encodeURIComponent(c.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "groups", year: year } }) });
       f = { id: c.spreadsheetId, name: name }; made = true;
     }
-    S.sheet = { email: u.email, id: f.id, year: year, name: f.name }; keep();
+    S.sheet = { email: u.email, id: f.id, year: year, name: f.name }; sheetSeen = f.id; keep();
     if (made) toast("내 드라이브에 \"" + f.name + "\" 시트를 만들었습니다.");
     return f.id;
   }
@@ -14760,7 +14766,14 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       S.sheet = null; keep(); id = await ensureSheet(); remote = await readHist(id);
     }
     var have = {}; remote.forEach(function (h) { have[h.id] = 1; });
-    var send = S.hist.filter(function (h) { return S.pending.indexOf(h.id) >= 0 && !have[h.id]; });
+    // runs that only a later duplicate sheet holds (another device once made its own) are copied into the record
+    var extra = [], known = Object.assign({}, have);
+    for (var oi = 0; oi < sheetOthers.length; oi++) {
+      var other;
+      try { other = await readHist(sheetOthers[oi]); } catch (e) { if (e.code !== "notfound") throw e; other = []; }
+      other.forEach(function (h) { if (!known[h.id]) { known[h.id] = 1; extra.push(h); } });
+    }
+    var send = extra.concat(S.hist.filter(function (h) { return S.pending.indexOf(h.id) >= 0 && !known[h.id]; }));
     if (send.length) {
       var rows = []; send.forEach(function (h) { rows = rows.concat(rowsOf(h)); });
       await call(SHEETS + "/" + encodeURIComponent(id) + "/values/" + encodeURIComponent("A1:E1") + ":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS", { method: "POST", body: JSON.stringify({ values: rows }) });
@@ -14769,6 +14782,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     // the sheet is the record: rows deleted there are forgotten here too; runs confirmed meanwhile are kept
     var later = S.hist.filter(function (h) { return S.pending.indexOf(h.id) >= 0 && sentIds.indexOf(h.id) < 0 && !have[h.id]; });
     S.hist = remote.concat(send, later);
+    if (extra.length) S.hist = S.hist.map(function (h, i) { return [h, i]; }).sort(function (a, b) { return a[0].d < b[0].d ? -1 : a[0].d > b[0].d ? 1 : a[1] - b[1]; }).map(function (x) { return x[0]; });
     S.pending = later.map(function (h) { return h.id; });
     keep();
     await syncRules();
@@ -15308,15 +15322,20 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return r.json();
   }
   function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  // the sheet id this page has already checked against Drive; a remembered id from an earlier visit is checked again,
+  // so every device ends up on the same (oldest) sheet even if one of them once made its own
+  var sheetSeen = "", sheetOthers = [];
   async function ensureSheet() {
     var u = user(), year = schoolYear(), label = "";
-    try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
-    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    try { if (window.TTClass && (await TTClass.year()) === year) label = await TTClass.label(); } catch (e) {}
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year && sheetSeen === S.sheet.id) return S.sheet.id;
     var j = await call(DRIVE + "/files?" + qs({
       q: "appProperties has { key='ttool' and value='seat' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
-      fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
+      fields: "files(id,name)", orderBy: "createdTime", pageSize: 10, spaces: "drive"
     }));
+    // the oldest one is the record; any later ones (made by another device) are read once more and folded in
     var f = (j.files || [])[0], made = false;
+    sheetOthers = (j.files || []).slice(1).map(function (x) { return x.id; });
     if (!f) {
       var name = (label || year + "학년도") + " 자리 배치 기록";
       var cell = function (v) { return { userEnteredValue: { stringValue: v }, userEnteredFormat: { textFormat: { bold: true }, backgroundColor: { red: .95, green: .93, blue: 1 } } }; };
@@ -15328,7 +15347,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       await call(DRIVE + "/files/" + encodeURIComponent(c.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "seat", year: year } }) });
       f = { id: c.spreadsheetId, name: name }; made = true;
     }
-    S.sheet = { email: u.email, id: f.id, year: year, name: f.name }; keep();
+    S.sheet = { email: u.email, id: f.id, year: year, name: f.name }; sheetSeen = f.id; keep();
     if (made) toast("내 드라이브에 \"" + f.name + "\" 시트를 만들었습니다.");
     return f.id;
   }
@@ -15355,7 +15374,14 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       S.sheet = null; keep(); id = await ensureSheet(); remote = await readHist(id);
     }
     var have = {}; remote.forEach(function (h) { have[h.id] = 1; });
-    var send = S.hist.filter(function (h) { return S.pending.indexOf(h.id) >= 0 && !have[h.id]; });
+    // runs that only a later duplicate sheet holds (another device once made its own) are copied into the record
+    var extra = [], known = Object.assign({}, have);
+    for (var oi = 0; oi < sheetOthers.length; oi++) {
+      var other;
+      try { other = await readHist(sheetOthers[oi]); } catch (e) { if (e.code !== "notfound") throw e; other = []; }
+      other.forEach(function (h) { if (!known[h.id]) { known[h.id] = 1; extra.push(h); } });
+    }
+    var send = extra.concat(S.hist.filter(function (h) { return S.pending.indexOf(h.id) >= 0 && !known[h.id]; }));
     if (send.length) {
       var rows = []; send.forEach(function (h) { rows = rows.concat(rowsOf(h)); });
       await call(SHEETS + "/" + encodeURIComponent(id) + "/values/" + encodeURIComponent("A1:F1") + ":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS", { method: "POST", body: JSON.stringify({ values: rows }) });
@@ -15363,6 +15389,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     var sentIds = send.map(function (h) { return h.id; });
     var later = S.hist.filter(function (h) { return S.pending.indexOf(h.id) >= 0 && sentIds.indexOf(h.id) < 0 && !have[h.id]; });
     S.hist = remote.concat(send, later);
+    if (extra.length) S.hist = S.hist.map(function (h, i) { return [h, i]; }).sort(function (a, b) { return a[0].d < b[0].d ? -1 : a[0].d > b[0].d ? 1 : a[1] - b[1]; }).map(function (x) { return x[0]; });
     S.pending = later.map(function (h) { return h.id; });
     keep();
     // the rules live in the hidden app folder, never in the sheet; the newer side wins
@@ -15832,10 +15859,13 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return r.json();
   }
   function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  // the sheet id this page has already checked against Drive; a remembered id from an earlier visit is checked again,
+  // so every device ends up on the same (oldest) sheet even if one of them once made its own
+  var sheetSeen = "";
   async function ensureSheet() {
     var u = user(), year = schoolYear(), label = "";
-    try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
-    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    try { if (window.TTClass && (await TTClass.year()) === year) label = await TTClass.label(); } catch (e) {}
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year && sheetSeen === S.sheet.id) return S.sheet.id;
     var j = await call(DRIVE + "/files?" + qs({
       q: "appProperties has { key='ttool' and value='submit' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
       fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
@@ -15850,7 +15880,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       await call(DRIVE + "/files/" + encodeURIComponent(c.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "submit", year: year } }) });
       f = { id: c.spreadsheetId, name: name }; made = true;
     }
-    S.sheet = { email: u.email, id: f.id, year: year, name: f.name };
+    // the same sheet as before, only checked again: nothing to rewrite
+    if (S.sheet && S.sheet.email === u.email && S.sheet.id === f.id) { S.sheet.year = year; S.sheet.name = f.name; sheetSeen = f.id; keep(); return f.id; }
+    S.sheet = { email: u.email, id: f.id, year: year, name: f.name }; sheetSeen = f.id;
     // a sheet this device has not written yet gets every tab
     S.dirty = {};
     S.rooms.forEach(function (r) { S.cats.forEach(function (c2) { if (inCat(c2, r.id).length) S.dirty[r.id + "|" + c2] = 1; }); });
@@ -16572,10 +16604,13 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return r.json();
   }
   function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  // the sheet id this page has already checked against Drive; a remembered id from an earlier visit is checked again,
+  // so every device ends up on the same (oldest) sheet even if one of them once made its own
+  var sheetSeen = "";
   async function ensureSheet() {
     var u = user(), year = schoolYear(), label = "";
-    try { if (window.TTClass) { year = (await TTClass.year()) || year; label = await TTClass.label(); } } catch (e) {}
-    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year) return S.sheet.id;
+    try { if (window.TTClass && (await TTClass.year()) === year) label = await TTClass.label(); } catch (e) {}
+    if (S.sheet && S.sheet.email === u.email && S.sheet.year === year && sheetSeen === S.sheet.id) return S.sheet.id;
     var j = await call(DRIVE + "/files?" + qs({
       q: "appProperties has { key='ttool' and value='stamp' } and appProperties has { key='year' and value='" + year + "' } and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
       fields: "files(id,name)", orderBy: "createdTime", pageSize: 1, spaces: "drive"
@@ -16590,7 +16625,9 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       await call(DRIVE + "/files/" + encodeURIComponent(c.spreadsheetId) + "?fields=id", { method: "PATCH", body: JSON.stringify({ appProperties: { ttool: "stamp", year: year } }) });
       f = { id: c.spreadsheetId, name: name }; made = true;
     }
-    S.sheet = { email: u.email, id: f.id, year: year, name: f.name };
+    // the same sheet as before, only checked again: nothing to rewrite
+    if (S.sheet && S.sheet.email === u.email && S.sheet.id === f.id) { S.sheet.year = year; S.sheet.name = f.name; sheetSeen = f.id; keep(); return f.id; }
+    S.sheet = { email: u.email, id: f.id, year: year, name: f.name }; sheetSeen = f.id;
     S.dirty = {}; S.rooms.forEach(function (r) { if (r.name) S.dirty[r.id] = 1; });
     keep();
     if (made) toast("내 드라이브에 \"" + f.name + "\" 시트를 만들었습니다.");
