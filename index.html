@@ -12759,7 +12759,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     var el = $("fsDriveRow"), html;
     if (!window.TTDrive) { el.hidden = true; return; }
     if (S.owner === "guest" || !S.owner) html = "<span>로그인하면 명단을 내 구글 드라이브에 보관해 다른 기기에서도 이어 쓸 수 있습니다.</span>";
-    else if (S.drive.on && !S.drive.err) html = '<span class="ok">구글 드라이브에 보관 중입니다. 바뀔 때마다 자동으로 저장합니다.</span>';
+    else if (S.drive.on && !S.drive.err) html = '<span class="ok">구글 드라이브에 보관 중입니다. 바뀔 때마다 자동으로 저장합니다.</span><button type="button" class="btn small" data-fs="pull">새로 불러오기</button>';
     else if (S.drive.err) html = '<span class="err">' + esc(driveWhy(S.drive.err)) + '</span><button type="button" class="btn small" data-fs="drive">다시 연결</button>';
     else html = '<span>명단을 내 구글 드라이브에도 보관하면 다른 기기에서 이어 쓸 수 있습니다.</span><button type="button" class="btn small" data-fs="drive">구글 드라이브에 연결</button>';
     el.innerHTML = html; el.hidden = false;
@@ -13441,6 +13441,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (!el) return;
     var act = el.dataset.fs, st = studentOf(el.dataset.id);
     if (act === "retry") { loadFaceApi().catch(function () {}); return; }
+    if (act === "pull") { el.disabled = true; TTDrive.connect().then(syncRoster).catch(function () {}).then(function () { drawDrive(); if (S.drive.on && !S.drive.err) toast("구글 드라이브의 명단과 맞췄습니다."); }); return; }
     if (act === "drive") { el.disabled = true; connectDrive().catch(function () {}).then(function () { drawDrive(); }); return; }
     if (!st) return;
     if (act === "addref") { refTarget = st; $("fsRefInput").value = ""; $("fsRefInput").click(); }
@@ -13748,7 +13749,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (st.fresh) body = '<span class="ok">다른 기기에서 보관한 설정을 불러왔습니다. 새로고침하면 적용됩니다.</span><button type="button" class="btn small" data-sync="reload">새로고침해서 적용</button>';
     else if (st.busy) body = "<span>설정을 맞추고 있습니다…</span>";
     else if (st.err) body = '<span class="err">' + esc(why(st.err)) + '</span><button type="button" class="btn small" data-sync="on">다시 연결</button>';
-    else if (st.on) body = '<span class="ok">켜짐. 도구 설정을 내 구글 드라이브에 보관합니다.</span>';
+    else if (st.on) body = '<span class="ok">켜짐. 도구 설정을 내 구글 드라이브에 보관합니다.</span><button type="button" class="btn small" data-sync="again">새로 불러오기</button>';
     else body = '<span>꺼짐. 연결하면 도구 설정을 다른 기기에서도 그대로 씁니다.</span><button type="button" class="btn small" data-sync="on">구글 드라이브에 연결</button>';
     return '<div class="acct-sync"><strong>설정 동기화</strong>' + body + "</div>";
   }
@@ -13758,6 +13759,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     var el = e.target.closest ? e.target.closest("[data-sync]") : null;
     if (!el) return;
     if (el.dataset.sync === "reload") { location.reload(); return; }
+    if (el.dataset.sync === "again") { el.disabled = true; if (TTDrive.ready()) run(); else { st.on = false; redraw(); } return; }
     el.disabled = true;
     st.err = "";
     TTDrive.connect().then(run, function () { st.err = "auth"; redraw(); }).then(function () { return window.TTClass && TTClass.sync(); }).then(loadFolder, loadFolder);
@@ -14958,7 +14960,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   });
   $("gpSync").addEventListener("click", function (e) {
     var b = e.target.closest("[data-gp]"); if (!b || !window.TTDrive) return;
-    if (b.dataset.gp === "connect") TTDrive.connect().then(sync, function () {}); else sync();
+    if (b.dataset.gp === "connect") TTDrive.connect().then(sync, function () {}); else { if (!syncP) rulesLoaded = false; sync(); }   // the rules are read again too
   });
   $("gpRunBtn").addEventListener("click", function () {
     if (present().length < 2) return;
@@ -15563,7 +15565,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   });
   $("stSync").addEventListener("click", function (e) {
     var b = e.target.closest("[data-st]"); if (!b || !window.TTDrive) return;
-    if (b.dataset.st === "connect") TTDrive.connect().then(sync, function () {}); else sync();
+    if (b.dataset.st === "connect") TTDrive.connect().then(sync, function () {}); else { if (!syncP) rulesLoaded = false; sync(); }   // the rules are read again too
   });
   $("stRunBtn").addEventListener("click", function () {
     if (S.names.length < 2 || seats().length < S.names.length) return;
@@ -16030,6 +16032,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return syncP;
   }
   function connect() { if (window.TTDrive) TTDrive.connect().then(function () { return sync(); }, function () {}); }
+  // read what another device has stored once more (what was changed here meanwhile is merged, not lost)
+  function reload() { if (!linked() || syncP) return; fileRead = false; sync(); }
   // something changed: remember it, and send it soon
   function changed(rid, cat, all) {
     (all ? S.cats : [cat]).forEach(function (c) { if (c) { S.dirty[rid + "|" + c] = 1; changedSince[rid + "|" + c] = 1; } });
@@ -16062,7 +16066,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       h += '<div class="nt-sync-txt"><b>구글 시트에 저장하지 못했습니다</b><small>' + msg + '</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-sb="' + (st.err === "auth" ? "connect" : "retry") + '">다시 시도</button></div>';
     } else {
       cls += " is-on";
-      h += '<div class="nt-sync-txt"><b>' + (st.busy || pending ? "내 구글 시트에 저장하는 중..." : "내 구글 시트에 저장됨") + "</b><small>" + esc(S.sheet ? S.sheet.name : "체크리스트 시트") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>";
+      h += '<div class="nt-sync-txt"><b>' + (st.busy || pending ? "내 구글 시트에 저장하는 중..." : "내 구글 시트에 저장됨") + "</b><small>" + esc(S.sheet ? S.sheet.name : "체크리스트 시트") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + '<button type="button" class="btn" data-sb="reload"' + (st.busy ? " disabled" : "") + ">새로 불러오기</button></div>";
     }
     box.className = cls; box.innerHTML = h;
   }
@@ -16177,7 +16181,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
 
   $("sbSync").addEventListener("click", function (e) {
     var b = e.target.closest("[data-sb]"); if (!b) return;
-    if (b.dataset.sb === "connect") connect(); else sync();
+    if (b.dataset.sb === "connect") connect(); else if (b.dataset.sb === "reload") reload(); else sync();
   });
   ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
     $("sbSync").addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-sb="connect"]') && window.TTDrive) TTDrive.preload(); }, { passive: true });
@@ -16307,6 +16311,10 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (linked()) { fileRead = fileDirty ? fileRead : false; sync(); }
   }
   window.addEventListener("hashchange", enter);
+  // coming back to the tab: pick up what another device has stored
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && location.hash.slice(1) === PANEL && !fileDirty) reload();
+  });
   enter();
 })();
 </script>
@@ -16783,6 +16791,8 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     return syncP;
   }
   function connect() { if (window.TTDrive) TTDrive.connect().then(function () { return sync(); }, function () {}); }
+  // read what another device has stored once more (what was changed here meanwhile is merged, not lost)
+  function reload() { if (!linked() || syncP) return; fileRead = false; sync(); }
   // something changed: remember which class tabs to write again, and send it soon
   function changed(rids) {
     CNT = null;
@@ -16817,7 +16827,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
       h += '<div class="nt-sync-txt"><b>구글 시트에 저장하지 못했습니다</b><small>' + msg + '</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-sp="' + (st.err === "auth" ? "connect" : "retry") + '">다시 시도</button></div>';
     } else {
       cls += " is-on";
-      h += '<div class="nt-sync-txt"><b>' + (st.busy || pending ? "내 구글 시트에 저장하는 중..." : "내 구글 시트에 저장됨") + "</b><small>" + esc(S.sheet ? S.sheet.name : "성장판 시트") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>";
+      h += '<div class="nt-sync-txt"><b>' + (st.busy || pending ? "내 구글 시트에 저장하는 중..." : "내 구글 시트에 저장됨") + "</b><small>" + esc(S.sheet ? S.sheet.name : "성장판 시트") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + '<button type="button" class="btn" data-sp="reload"' + (st.busy ? " disabled" : "") + ">새로 불러오기</button></div>";
     }
     box.className = cls; box.innerHTML = h;
   }
@@ -17002,7 +17012,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
   /* ---- events ---- */
   $("spSync").addEventListener("click", function (e) {
     var b = e.target.closest("[data-sp]"); if (!b) return;
-    if (b.dataset.sp === "connect") connect(); else sync();
+    if (b.dataset.sp === "connect") connect(); else if (b.dataset.sp === "reload") reload(); else sync();
   });
   ["pointerover", "focusin", "touchstart"].forEach(function (ev) {
     $("spSync").addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-sp="connect"]') && window.TTDrive) TTDrive.preload(); }, { passive: true });
@@ -17200,6 +17210,10 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (linked()) { fileRead = fileDirty ? fileRead : false; sync(); }
   }
   window.addEventListener("hashchange", enter);
+  // coming back to the tab: pick up what another device has stored
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && location.hash.slice(1) === PANEL && !fileDirty) reload();
+  });
   enter();
 })();
 </script>
