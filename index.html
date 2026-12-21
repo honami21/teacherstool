@@ -14826,7 +14826,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     else if (st.err) {
       cls += " is-err";
       h += '<div class="nt-sync-txt"><b>구글 시트와 주고받지 못했습니다</b><small>' + (st.err === "apioff" ? "구글 시트 기능이 아직 켜져 있지 않습니다." : st.err === "network" ? "인터넷 연결을 확인해 주세요." : st.err === "auth" ? "구글 연결이 끊겼습니다. 다시 연결해 주세요." : "잠시 뒤 다시 해 주세요.") + ' 기록은 이 기기에 남아 있습니다.</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-gp="' + (st.err === "auth" ? "connect" : "retry") + '">다시 시도</button></div>';
-    } else { cls += " is-on"; h += '<div class="nt-sync-txt"><b>내 구글 시트에 기록 중</b><small>' + esc(S.sheet ? S.sheet.name : "모둠 편성 기록") + (st.busy ? " · 주고받는 중..." : "") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>"; }
+    } else { cls += " is-on"; h += '<div class="nt-sync-txt"><b>내 구글 시트에 기록 중</b><small>' + esc(S.sheet ? S.sheet.name : "모둠 편성 기록") + (st.busy ? " · 주고받는 중..." : "") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + '<button type="button" class="btn" data-gp="retry"' + (st.busy ? " disabled" : "") + ">새로 불러오기</button></div>"; }
     box.className = cls; box.innerHTML = h;
   }
   function planText() {
@@ -15096,6 +15096,10 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (linked()) sync();
   }
   window.addEventListener("hashchange", enter);
+  // coming back to the tab: pick up what another device has added to the sheet
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && location.hash.slice(1) === PANEL && view === "prep" && linked() && !syncP) sync();
+  });
   enter();
 })();
 </script>
@@ -15423,7 +15427,7 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     else if (st.err) {
       cls += " is-err";
       h += '<div class="nt-sync-txt"><b>구글 시트와 주고받지 못했습니다</b><small>' + (st.err === "apioff" ? "구글 시트 기능이 아직 켜져 있지 않습니다." : st.err === "network" ? "인터넷 연결을 확인해 주세요." : st.err === "auth" ? "구글 연결이 끊겼습니다. 다시 연결해 주세요." : "잠시 뒤 다시 해 주세요.") + ' 기록은 이 기기에 남아 있습니다.</small></div><div class="nt-sync-acts"><button type="button" class="btn primary" data-st="' + (st.err === "auth" ? "connect" : "retry") + '">다시 시도</button></div>';
-    } else { cls += " is-on"; h += '<div class="nt-sync-txt"><b>내 구글 시트에 기록 중</b><small>' + esc(S.sheet ? S.sheet.name : "자리 배치 기록") + (st.busy ? " · 주고받는 중..." : "") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + "</div>"; }
+    } else { cls += " is-on"; h += '<div class="nt-sync-txt"><b>내 구글 시트에 기록 중</b><small>' + esc(S.sheet ? S.sheet.name : "자리 배치 기록") + (st.busy ? " · 주고받는 중..." : "") + '</small></div><div class="nt-sync-acts">' + (S.sheet ? '<a class="btn primary" href="' + esc(sheetLink()) + '" target="_blank" rel="noopener">시트 열기</a>' : "") + '<button type="button" class="btn" data-st="retry"' + (st.busy ? " disabled" : "") + ">새로 불러오기</button></div>"; }
     box.className = cls; box.innerHTML = h;
   }
   function drawEdit() {
@@ -15712,6 +15716,10 @@ button.fs-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
     if (linked()) sync();
   }
   window.addEventListener("hashchange", enter);
+  // coming back to the tab: pick up what another device has added to the sheet
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && location.hash.slice(1) === PANEL && view === "prep" && linked() && !syncP) sync();
+  });
   enter();
 })();
 </script>
